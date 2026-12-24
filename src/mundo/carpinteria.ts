@@ -61,7 +61,7 @@ export function ventanaR(mm: Malla, m: Malla, P: Pared, h: Hueco, o: OpVentana) 
   if (!o.metal && alto > 1.5) m.con(mat, () => P.caja(m, a + 0.05, b - 0.05, y0 + alto * 0.36, y0 + alto * 0.36 + 0.05, d, 0.05 + d, o.carp));
   if (visillo) m.con(MAT.tela, () => { for (const [q, r] of [[a + 0.06, a + w * 0.3], [b - w * 0.3, b - 0.06]]) P.plano(m, q, r, y0 + 0.06, y1 - 0.06, -D + 0.006, '#b9b6ad'); });
   if (o.persiana) {
-    const cp = o.colorPersiana ?? BLANCO, baja = Math.max(0.12, (alto - 0.06) * o.persiana), dp = Math.min(-0.03, d + 0.075);
+    const cp = o.colorPersiana ?? BLANCO, baja = Math.max(0.12, (alto - 0.06) * o.persiana), dp = Math.min(-0.03, d + 0.1);
     lamas(m, P, a + 0.02, b - 0.02, y1 - baja, y1, dp, cp);
     m.con(MAT.plastico, () => P.caja(m, a + 0.02, b - 0.02, y1 - baja - 0.035, y1 - baja, dp, dp + 0.022, tono(cp, 0.85)));
   }

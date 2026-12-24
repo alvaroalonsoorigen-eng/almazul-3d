@@ -296,7 +296,7 @@ export const comunes = { uT: { value: 0 }, u2k: { value: 0 }, tGrano2: { value: 
 /** Un único material para todo lo que sale de Malla. `capa` separa superficies casi coplanares. */
 export function materialMuros(mats: Materiales, capa = 0) {
   const m = new MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, side: DoubleSide });
-  if (capa) { m.polygonOffset = true; m.polygonOffsetFactor = -capa; m.polygonOffsetUnits = -capa; }
+  if (capa) { m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -capa * 4; } // sin factor de pendiente: hacía asomar los cantos a través de otras piezas
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, comunes);
     s.uniforms.tGrano = { value: mats.grano };

@@ -1,4 +1,5 @@
 // Revisión física del pueblo: piezas flotantes, hundidas o en la calzada, farolas sin pared y cables sin apoyo o que atraviesan casas.
+// También: umbrales de puerta a más de 25 cm sobre el suelo o a más de 4 cm por debajo, y peldaños, muros o firmes que tapan un hueco.
 // Uso: node scripts/revisar.mjs   (no cambia nada; lista x, z, altura y motivo)
 import { createServer } from 'vite'; import { existsSync, readFileSync } from 'node:fs';
 const R = process.cwd();
@@ -42,17 +43,28 @@ const info = (g) => { let y0 = Infinity, y1 = -Infinity, x0 = Infinity, x1 = -In
 const dueño = new Map(), todas = new Rej(1);
 for (const [r, g] of grupos) for (const t of g) { dueño.set(todas.t.length, r); todas.mete(t); }
 const toca = (p) => { for (const t of p.g.slice(0, 300)) for (let q = 0; q < 9; q += 3) for (const k of todas.cerca(t[q], t[q + 2], 0.15)) if (dueño.get(k) !== p.r && dTri([t[q], t[q + 1], t[q + 2]], todas.t[k]) < 0.15) return true; return false; };
+// Piezas comprobadas en foto que la calle rodea de verdad, y rebajes hechos a propósito.
+const VISTAS = [[-88.9, -134], [-95.8, -137.5], [-96, -55.8]]; // pilar de la cruz, poyo de Castillo 24, plataforma baja de la fuente
 const I = [...grupos].map(([r, g]) => ({ r, g, ...info(g) })), mal = [], f = (v) => v.toFixed(1);
 const rios = []; for (const c of d.cauces ?? []) for (let k = 0; k + 3 < c.p.length; k += 3) rios.push([c.p[k], c.p[k + 2], c.p[k + 3], c.p[k + 5]]);
 const enRio = (x, z) => rios.some(([ax, az, bx, bz]) => { const ex = bx - ax, ez = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(ax + ex * t - x, az + ez * t - z) < 7; });
 for (const p of I) {
   if (p.y1 - p.y0 < 0.6 && enRio(...p.m)) continue; // espuma y cantos del agua
+  if (VISTAS.some(([a, b]) => Math.hypot(p.m[0] - a, p.m[1] - b) < 0.6)) continue;
   const [x, z] = p.m, dondeV = `x ${f(x)}, z ${f(z)}, tamaño ${f(p.x1 - p.x0)} x ${f(p.y1 - p.y0)} x ${f(p.z1 - p.z0)}`;
   const hueco = Math.min(...p.pie.slice(0, 40).map((q) => q[1] - piso(q[0], q[2], q[1] + 0.06)));
-  if (hueco > 0.05) {
-    let cerca = Infinity; for (const t of p.g.slice(0, 400)) { for (let q = 0; q < 9 && cerca > 0.12; q += 3) cerca = Math.min(cerca, aFijo([t[q], t[q + 1], t[q + 2]])); if (cerca <= 0.12) break; }
+  if (hueco > 0.04) {
+    let cerca = Infinity; for (const t of p.g.slice(0, 400)) { for (let q = 0; q < 9 && cerca > 0.12; q += 3) { const w = (q + 3) % 9, n = Math.max(1, Math.ceil(Math.hypot(t[w] - t[q], t[w + 1] - t[q + 1], t[w + 2] - t[q + 2]) / 0.2)); for (let e = 0; e < n && cerca > 0.12; e++) cerca = Math.min(cerca, aFijo([0, 1, 2].map((c) => t[q + c] + ((t[w + c] - t[q + c]) * e) / n))); } if (cerca <= 0.12) break; }
     if (cerca > 0.12) { if (toca(p)) continue; mal.push([hueco > 2 ? 'FAROLA O PIEZA SIN PARED' : 'FLOTA', `${f(hueco)} m sobre el suelo, ${cerca > 9 ? 'sin nada cerca' : 'a ' + cerca.toFixed(2) + ' m de lo más próximo'}; ${dondeV}`]); }
   } else if (p.x1 - p.x0 < 4 && p.z1 - p.z0 < 4) { const [dentro, n] = enCalzada(x, z); if (dentro > 0.35) mal.push(['EN CALZADA', `${f(dentro)} m dentro de ${n}; ${dondeV}`]); if (p.y1 - piso(x, z, p.y1) < 0.05 && p.y1 - suelo(x, z) < 0.4) mal.push(['HUNDIDA', dondeV]); }
+}
+// Huecos: umbral de las puertas y peldaños, muros o firmes delante de puertas y ventanas.
+const HUECOS = (await M('edificios')).HUECOS ?? [], obra = new Rej(2); obra.mete(pU); obra.mete(pM);
+for (const h of HUECOS) {
+  const x = h.x + h.nx * 0.3, z = h.z + h.nz * 0.3, y = piso(x, z, h.y0 + 1), en = `x ${f(h.x)}, z ${f(h.z)}`;
+  if (h.puerta && h.y0 - y > 0.25) mal.push(['PUERTA ALTA', `umbral a ${(h.y0 - y).toFixed(2)} m del suelo; ${en}`]);
+  if (h.puerta && y - h.y0 > 0.04) mal.push(['PUERTA HUNDIDA', `suelo ${(y - h.y0).toFixed(2)} m por encima del umbral; ${en}`]);
+  if (!h.puerta) for (const k of obra.cerca(x, z, 0)) { const t = obra.t[k], q = llano(t) ? alturaEn(t, x, z) : null; if (q !== null && q > h.y0 + 0.1 && q < h.y1 - 0.1) { mal.push(['HUECO TAPADO', `por una pieza a ${(q - h.y0).toFixed(2)} m sobre el alféizar; ${en}`]); break; } }
 }
 // Cables: cada extremo, pegado a pared, tapia o poste; el tendido, por encima de los tejados que cruza.
 const sueltos = new Rej(3); sueltos.mete(pU); sueltos.mete(pM);
@@ -60,4 +72,4 @@ for (const { a, b, flecha } of CABLES) {
   for (const p of [a, b]) { let c = aFijo(p, 0.6); if (c > 0.3) for (const k of sueltos.cerca(p[0], p[2], 0.5)) { const t = sueltos.t[k]; if (!deCable((t[0] + t[3] + t[6]) / 3, (t[1] + t[4] + t[7]) / 3, (t[2] + t[5] + t[8]) / 3)) c = Math.min(c, dTri(p, t)); } if (c > 0.3) mal.push(['CABLE SIN APOYO', `extremo x ${f(p[0])}, z ${f(p[2])}, a ${f(p[1] - suelo(p[0], p[2]))} m de altura`]); }
   const n = 60; let q = 0; for (let k = 3; k < n - 3; k++) { const t = k / n, x = a[0] + (b[0] - a[0]) * t, z = a[2] + (b[2] - a[2]) * t, y = a[1] + (b[1] - a[1]) * t - 4 * flecha * t * (1 - t); if (d.edificios.some((e) => D.dentro(x, z, e.p) && y < suelo(x, z) + (e.h1 - e.h0 > 1.5 ? e.h1 - e.h0 : 3 * (e.plantas || 1)))) q++; } if (q) mal.push(['CABLE ATRAVIESA CASA', `de x ${f(a[0])}, z ${f(a[2])} a x ${f(b[0])}, z ${f(b[2])}`]);
 }
-mal.sort((a, b) => a[0].localeCompare(b[0])); for (const q of mal) console.log(q.join(': ')); console.log(`\n${I.length} piezas y ${CABLES.length} cables revisados, ${mal.length} avisos.`); process.exit(0);
+mal.sort((a, b) => a[0].localeCompare(b[0])); for (const q of mal) console.log(q.join(': ')); console.log(`\n${I.length} piezas y ${CABLES.length} cables y ${HUECOS.length} huecos revisados, ${mal.length} avisos.`); process.exit(0);

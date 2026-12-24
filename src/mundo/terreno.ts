@@ -57,7 +57,8 @@ const tmp = new Color();
 export function mallaCasco(d: Datos): Malla {
   const r = d.casco, m = new Malla(), idx = indiceZonas(d.zonas);
   m.mat = MAT.tierra;
-  const v = (i: number, j: number): V3 => [r.x0 + i * r.paso, cota(r, i, j), r.z0 + j * r.paso];
+  // El patio de la fuente queda por debajo de la plaza: el terreno, tapado alrededor por el firme, se hunde ahí.
+  const v = (i: number, j: number): V3 => { const x = r.x0 + i * r.paso, z = r.z0 + j * r.paso; return [x, cota(r, i, j) - (x === -100 && (z === -55 || z === -50) ? 1.9 : 0), z]; };
   const oc = d.colorCasco, foto = new Color(), hsl = { h: 0, s: 0, l: 0 };
   const color = (a: V3, b: V3, c: V3, ks: number[]) => {
     const cx = (a[0] + b[0] + c[0]) / 3, cz = (a[2] + b[2] + c[2]) / 3;

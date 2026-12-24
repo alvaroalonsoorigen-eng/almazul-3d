@@ -29,7 +29,8 @@
 "h": "V@2.5:1.1 V@7.1:1.3/B@2.4:1.1 B@7.5:1.0"
 }
 ],
-"n": "Portón blanco grisáceo. Revoco con desconchones grises en la parte baja. Lado de la plaza: un solo balcón corrido negro de unos 8.5 m para los dos huecos, y plataforma de hormigón con escalones delante."
+"n": "Portón blanco grisáceo. Revoco con desconchones grises en la parte baja. Lado de la plaza: un solo balcón corrido negro de unos 8.5 m para los dos huecos, y plataforma de hormigón con escalones delante.",
+"cu": 1
 },
 "1230613WM7013S_part1": {
 "frente": [
@@ -692,7 +693,8 @@
 "h": "v@1.5:1.2"
 }
 ],
-"n": "El ventanuco de la calle Real es apaisado con marco de piedra."
+"n": "El ventanuco de la calle Real es apaisado con marco de piedra.",
+"cu": 1
 },
 "1230706WM7013S_part2": {
 "frente": [
@@ -770,7 +772,12 @@
 ],
 "n": "En Street View se ven tres columnas del frente largo; la primera de la izquierda (reja y ventana) sale de la foto oficial del Catastro, con posición aproximada. Esa foto muestra también dos buhardillas en el tejado. Zócalo de sillar.",
 "zc": "#c2b096",
-"zh": 1.2
+"zh": 1.2,
+"cu": 1,
+"bu": [
+4.4,
+10.5
+]
 },
 "1229401WM7013S_part1": {
 "frente": [
@@ -930,17 +937,18 @@
 3.6,
 -15.7
 ],
-"m": "m",
+"m": "r",
 "m2": "r",
-"c": "#b07a5a",
-"c2": "#b9a78e",
+"c": "#94664f",
+"c2": "#b9a285",
 "k": "#6b4a35",
 "po": "madera",
 "gw": 2.5,
 "gh": 2.4,
-"e": "mal",
+"e": "",
 "no": "5",
-"h": "G@2.5:2.5/V@2.7:1.1"
+"h": "G@2.5:2.5/V@2.7:1.1",
+"pt": 1
 },
 "1330116WM7013S_part1": {
 "frente": [
@@ -949,10 +957,10 @@
 9.8,
 -20.3
 ],
-"m": "m",
-"c": "#b5714c",
+"m": "r",
+"c": "#8f5f49",
 "k": "#8a6a4c",
-"e": "ruina",
+"e": "",
 "pt": 1,
 "no": "7"
 },
@@ -1128,8 +1136,8 @@
 -26.7
 ],
 "m": "r",
-"c": "#a88a6c",
-"k": "#7f8a3c",
+"c": "#a99a86",
+"k": "#9db85a",
 "po": "metal",
 "no": "11",
 "h": "G"
@@ -1469,7 +1477,7 @@
 },
 "1331102WM7013S_part1": {
 "frente": [
--4,
+-2.9,
 -132.9,
 2.2,
 -132.9
@@ -1480,7 +1488,7 @@
 "rc": "",
 "pt": 0,
 "no": "15",
-"h": "V@3.4:1.2/V@3.4:1.2",
+"h": "V@2.3:1.2/V@2.3:1.2",
 "zh": 0,
 "zc": ""
 },
@@ -1488,14 +1496,14 @@
 "frente": [
 -11.2,
 -132.8,
--4,
+-2.9,
 -132.9
 ],
 "m": "r",
 "c": "#d8c294",
 "rc": "",
 "kp": "#e2e0dc",
-"h": "_ V@3.3:1.2 A@6.45:1.45/_ V@3.3:1.2 V@6.45:1.1",
+"h": "_ V@3.3:1.2 A@7.0:1.45/_ V@3.3:1.2 V@7.0:0.95",
 "k": "#7a4a2c",
 "zh": 0,
 "zc": ""
@@ -1622,11 +1630,43 @@
 "id": "1231737WM7013S_part1",
 "plantas": 1
 }
+],
+"1331103WM7013S_part2": [
+{
+"id": "1331103WM7013S_part2",
+"p": [
+-10.9,
+-143.2,
+-11.2,
+-132.8,
+-2.9,
+-132.9,
+-3.4,
+-143.1,
+-10.3,
+-143.2
+]
+}
+],
+"1331102WM7013S_part1": [
+{
+"id": "1331102WM7013S_part1",
+"p": [
+-3.4,
+-143.1,
+-2.9,
+-132.9,
+2.2,
+-132.9,
+2.8,
+-142.9
+]
+}
 ]
 },
 "1331204WM7013S_part1": {
 "m": "r",
-"c": "#f0d0c0",
+"c": "#e8bba7",
 "k": "#2e2a29",
 "kp": "#f0f0ee",
 "zc": "",
@@ -1642,17 +1682,18 @@
 -173.8
 ],
 "h": "V/V/v",
-"at": 4.7,
+"at": 5.1,
 "eje": [
 0.0957,
 0.9954
 ],
 "n": "Reformada en 2024: revoco rosa, zócalo de baldosa, persianas blancas. Fachada hecha a mano en src/mundo/casa54.ts.",
-"al": "ladrillo"
+"al": "no",
+"vu": 0.3
 },
 "1331204WM7013S_part2": {
 "m": "r",
-"c": "#f0d0c0",
+"c": "#e8bba7",
 "k": "#2e2a29",
 "kp": "#f0f0ee",
 "zc": "",
@@ -1673,9 +1714,9 @@
 0.068,
 0.9977
 ],
-"ch": 1,
 "n": "Cuerpo bajo, con la puerta y el contrafuerte.",
-"al": "ladrillo"
+"al": "no",
+"vu": 0.3
 },
 "1231601WM7013S_part1": {
 "frente": [
@@ -1953,6 +1994,12 @@
 ],
 "h": "V@8.6:1.1/V@7.7:1.1"
 }
+]
+},
+"fundir": {
+"1229401WM7013S": [
+3,
+4
 ]
 }
 }

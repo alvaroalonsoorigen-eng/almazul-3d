@@ -1,76 +1,244 @@
-/** Calle las Colmenas 54, medida sobre Street View (abril de 2024): dos cuerpos revocados en rosa, con placas en resalte,
- *  zócalo de baldosa, recercados tostados, persianas blancas, contrafuerte junto a la puerta y bajantes.
- *  Los metros de cada hueco salen de proyectar la foto sobre la fachada: son aproximados. */
-import { bajante, placa, recercado, ventanaR, type Hueco } from './carpinteria';
-import { MAT, type Malla } from './malla';
-import type { Pared } from './pared';
+/** Calle las Colmenas 54 (Street View de abril de 2024, foto de cerca): revoco rosa liso con juntas finas, un paño rehundido,
+ *  zócalo de tres hiladas de baldosa, recercados tostados con filo blanco, contrafuerte de esquina, pedestal con la placa del
+ *  sol y la luna, puerta remetida, contador, tubo y canalones. Anchos del Catastro; el resto, proporcional a la foto. */
+import { bajante, ventanaR, type Hueco } from './carpinteria';
+import { MAT, type Malla, type V3 } from './malla';
+import { Pared } from './pared';
 
-const RESALTE = '#eccdbd', TOSTADO = '#c99478', BALDOSA = '#c78a6c', JUNTA = '#ecd8ca', NEGRO = '#2e2a29', BLANCO = '#eceae6';
+const TOSTADO = '#d3a084', BALDOSA = '#cf9677', LECHADA = '#e6d3c6', FILO = '#efe3da', LLAGA = '#b98a77', BLANCO = '#ece8e3', PARDO = '#3f302b', CANTO = '#c08464';
+
+/** Tubo de seis caras que sigue una lista de puntos. */
+function tubo(d: Malla, q: V3[], r: number, c: string) {
+  for (let i = 0; i + 1 < q.length; i++) {
+    const a = q[i], b = q[i + 1], v = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(v[0], v[1], v[2]) || 1, t = v.map((x) => x / l);
+    const w = Math.abs(t[1]) > 0.8 ? [1, 0, 0] : [0, 1, 0];
+    let e = [t[1] * w[2] - t[2] * w[1], t[2] * w[0] - t[0] * w[2], t[0] * w[1] - t[1] * w[0]]; const le = Math.hypot(e[0], e[1], e[2]); e = e.map((x) => x / le);
+    const f = [t[1] * e[2] - t[2] * e[1], t[2] * e[0] - t[0] * e[2], t[0] * e[1] - t[1] * e[0]];
+    const o = (p: V3, k: number): V3 => { const g = (k * Math.PI) / 3; return [0, 1, 2].map((j) => p[j] + (e[j] * Math.cos(g) + f[j] * Math.sin(g)) * r) as V3; };
+    for (let k = 0; k < 6; k++) { const g = ((k + 0.5) * Math.PI) / 3; d.quad(o(a, k), o(b, k), o(b, k + 1), o(a, k + 1), c, [0, 1, 2].map((j) => e[j] * Math.cos(g) + f[j] * Math.sin(g)) as V3); }
+  }
+}
+
+/** Canto redondeado de baldosa, de a a b, con el vuelo hacia la calle. */
+function bocel(d: Malla, P: Pared, a: number, b: number, y0: number, y1: number, d0: number, d1: number, c: string) {
+  const r = (y1 - y0) / 2, ym = (y0 + y1) / 2, n = 6;
+  P.caja(d, a, b, y0, y1, d0, d1 - r, c);
+  for (let k = 0; k < n; k++) {
+    const t0 = -Math.PI / 2 + (k * Math.PI) / n, t1 = t0 + Math.PI / n, tm = (t0 + t1) / 2, e = (s: number, t: number) => P.en(s, ym + Math.sin(t) * r, d1 - r + Math.cos(t) * r);
+    d.quad(e(a, t0), e(b, t0), e(b, t1), e(a, t1), c, [P.nx * Math.cos(tm), Math.sin(tm), P.nz * Math.cos(tm)]);
+    for (const [s, g] of [[a, -1], [b, 1]]) d.tri(P.en(s, ym, d1 - r), e(s, t0), e(s, t1), c, [P.ux * g, 0, P.uz * g]);
+  }
+}
+
+/** Piedra irregular: mampuestos achaflanados sobre un fondo de mortero. */
+function mampuestos(d: Malla, P: Pared, a: number, b: number, y0: number, y1: number, sal: number, sem: number) {
+  const rnd = (k: number) => { const v = Math.sin(sem * 91.7 + k * 47.3) * 43758.5; return v - Math.floor(v); };
+  const COL = ['#a9765a', '#b98d6b', '#9c6a52', '#c2a07c', '#8f7460', '#b07f5e', '#a68b72'];
+  P.plano(d, a, b, y0, y1, sal, '#9b8571');
+  let y = y0, k = 0;
+  while (y < y1 - 0.03) {
+    const h = Math.min(y1 - y, 0.1 + rnd(k++) * 0.15); let s = a;
+    while (s < b - 0.02) {
+      const w = Math.min(b - s, 0.1 + rnd(k++) * 0.26), j = 0.016, x0 = s + j, x1 = Math.max(x0 + 0.02, s + w - j), v0 = y + j, v1 = Math.max(v0 + 0.02, y + h - j), z = 0.018 + rnd(k++) * 0.022, c = COL[Math.floor(rnd(k++) * COL.length)];
+      const t = (q: number) => (rnd(k + q) - 0.5) * 0.05;
+      const o: [number, number][] = [[x0, v0], [x1, v0], [x1, v1], [x0, v1]], i: [number, number][] = [[x0 + 0.02 + t(1), v0 + 0.018 + t(2)], [x1 - 0.02 + t(3), v0 + 0.018 + t(4)], [x1 - 0.02 + t(5), v1 - 0.018 + t(6)], [x0 + 0.02 + t(7), v1 - 0.018 + t(8)]];
+      const O = o.map(([u, v]) => P.en(u, v, sal)), I = i.map(([u, v]) => P.en(u, v, sal + z)); k += 9;
+      d.quad(I[0], I[1], I[2], I[3], c, [P.nx, 0, P.nz]);
+      const N: V3[] = [[P.nx, -1.2, P.nz], [P.nx + P.ux, 0, P.nz + P.uz], [P.nx, 1.2, P.nz], [P.nx - P.ux, 0, P.nz - P.uz]];
+      for (let q = 0; q < 4; q++) d.quad(O[q], O[(q + 1) % 4], I[(q + 1) % 4], I[q], c, N[q]);
+      s += w;
+    }
+    y += h;
+  }
+}
+
+/** Placa redonda de metal envejecido: sol de rayos con perlas en el borde y una luna creciente en el centro. */
+function solYLuna(d: Malla, P: Pared, s: number, y: number, z: number, R: number) {
+  const n: V3 = [P.nx, 0, P.nz], e = (a: number, r: number, h: number): V3 => P.en(s - Math.cos(a) * r * R, y + Math.sin(a) * r * R, z + h);
+  const aro = (r0: number, h0: number, r1: number, h1: number, c: string | ((k: number) => string), K = 32) => {
+    for (let k = 0; k < K; k++) {
+      const a = (k * 2 * Math.PI) / K, b = ((k + 1) * 2 * Math.PI) / K, m = (a + b) / 2, g = h1 < h0 ? 1 : h1 > h0 ? -1 : 0;
+      d.quad(e(a, r0, h0), e(b, r0, h0), e(b, r1, h1), e(a, r1, h1), typeof c === 'string' ? c : c(k), [n[0] - P.ux * Math.cos(m) * g, Math.sin(m) * g, n[2] - P.uz * Math.cos(m) * g]);
+    }
+  };
+  aro(1, 0, 0.97, 0.022, '#59605b'); aro(0.97, 0.022, 0.5, 0.018, '#6f7a74');
+  // Perlas del borde
+  for (let k = 0; k < 24; k++) {
+    const a = (k * 2 * Math.PI) / 24, c = e(a, 0.86, 0.036), q = (t: number): V3 => { const o = e(a, 0.86, 0.018); return [o[0] + P.ux * Math.cos(t) * 0.075 * R, o[1] + Math.sin(t) * 0.075 * R, o[2] + P.uz * Math.cos(t) * 0.075 * R]; };
+    for (let j = 0; j < 8; j++) { const t = (j * Math.PI) / 4, u = t + Math.PI / 4, m = t + Math.PI / 8; d.tri(c, q(t), q(u), k % 2 ? '#b9b39b' : '#8d9a94', [n[0] + P.ux * Math.cos(m), Math.sin(m), n[2] + P.uz * Math.cos(m)]); }
+  }
+  // Rayos en arista, uno largo y uno corto
+  for (let k = 0; k < 24; k++) {
+    const a = ((k + 0.5) * 2 * Math.PI) / 24, w = Math.PI / 24, r = k % 2 ? 0.76 : 0.68, i0 = e(a - w, 0.46, 0.02), i1 = e(a + w, 0.46, 0.02), c = e(a, 0.46, 0.036), p = e(a, r, 0.02);
+    d.tri(c, i0, p, '#a99a72', n); d.tri(c, i1, p, '#7f7a62', n);
+  }
+  aro(0.5, 0.018, 0.47, 0.04, '#4c524e'); aro(0.47, 0.04, 0.42, 0.028, '#8b8468');
+  // Cara abombada del sol
+  for (const [r0, h0, r1, h1] of [[0.42, 0.028, 0.32, 0.042], [0.32, 0.042, 0.18, 0.051], [0.18, 0.051, 0, 0.055]]) aro(r0, h0, r1, h1, '#bfa36e', 24);
+  // Luna creciente, a la izquierda, con el perfil hacia la derecha
+  const N = 14, T: [number, number, number][] = [];
+  for (let k = 0; k <= N; k++) {
+    const v = -1 + (2 * k) / N, ext = -Math.sqrt(Math.max(0, 1 - v * v)) * 0.42, per = [-0.02, -0.09, -0.13, -0.12, -0.06, -0.08, -0.05, 0.03, -0.03, -0.09, -0.12, -0.11, -0.08, -0.03, 0][k];
+    T.push([v * 0.42, ext, Math.max(ext, per)]);
+  }
+  const pt = (u: number, v: number, h: number): V3 => P.en(s - u * R, y + v * R, z + h);
+  for (let k = 0; k < N; k++) {
+    const [v0, a0, b0] = T[k], [v1, a1, b1] = T[k + 1];
+    d.quad(pt(a0, v0, 0.034), pt(b0, v0, 0.064), pt(b1, v1, 0.064), pt(a1, v1, 0.034), '#aeb3a6', n);
+    d.quad(pt(b0, v0, 0.064), pt(b0, v0, 0.04), pt(b1, v1, 0.04), pt(b1, v1, 0.064), '#5b5f58', [-P.ux, 0, -P.uz]);
+  }
+  const rasgo = (u0: number, u1: number, v0: number, v1: number, h: number, c: string) => d.quad(pt(u0, v0, h), pt(u1, v0, h), pt(u1, v1, h), pt(u0, v1, h), c, n);
+  rasgo(-0.18, -0.12, 0.1, 0.125, 0.0655, '#4a4d47'); rasgo(0.1, 0.2, 0.1, 0.13, 0.056, '#5d4d33'); rasgo(0.02, 0.16, -0.17, -0.145, 0.056, '#6b5433');
+}
+
+/** Revoco liso, con el mismo material que el resto del muro. */
+const revoco = (m: Malla, P: Pared, g: number, f: () => void) => { m.marco = { ox: P.x, oz: P.z, ux: P.ux, uz: P.uz, tipo: 3, L: P.L, g }; f(); m.marco = null; };
 
 /** m: malla general. d: malla de detalle. g: rasante en el centro. */
-export function casa54(m: Malla, d: Malla, P: Pared, g: number, ale: number, cortes: Hueco[]) {
-  const L = P.L, izquierda = L < 4.9;
+export function casa54(m: Malla, d: Malla, P: Pared, g: number, ale: number, cortes: Hueco[], pared: string) {
+  const L = P.L, izquierda = L < 4.9, Z = izquierda ? 0.93 : 0.86;
   // Las medidas van de izquierda a derecha según se mira desde la calle.
   const H = (a: number, b: number, y0: number, y1: number): Hueco => ({ a: L - b, b: L - a, y0: g + y0, y1: g + y1 });
   const caja = (a: number, b: number, y0: number, y1: number, d0: number, d1: number, c: string) => P.caja(d, L - b, L - a, g + y0, g + y1, d0, d1, c);
-  const ventana = (a: number, b: number, y0: number, y1: number, pers = 1) => {
-    const h = H(a, b, y0, y1); cortes.push(h);
-    recercado(d, P, h, 0.13, TOSTADO, false, 0.03);
-    ventanaR(m, d, P, h, { carp: BLANCO, pared: TOSTADO, prof: 0.14, sem: 7 + a * 3 + y0, metal: true, persiana: pers, colorPersiana: '#f0f0ee', alfeizar: TOSTADO });
-  };
-  /** Zócalo de baldosa con sus juntas, salvando los tramos ocupados. */
-  const zocalo = (a: number, b: number, alto: number) => {
-    d.con(MAT.enfoscado, () => caja(a, b, -0.9, alto, 0, 0.03, BALDOSA));
-    d.con(MAT.liso, () => {
-      for (const y of [alto - 0.015, alto / 2]) caja(a, b, y, y + 0.014, 0.03, 0.034, JUNTA);
-      for (let s = a + 0.55; s < b - 0.1; s += 0.62) caja(s, s + 0.014, 0, alto, 0.03, 0.034, JUNTA);
+  const liso = (a: number, b: number, y0: number, y1: number, z: number, c: string) => P.plano(d, L - b, L - a, g + y0, g + y1, z, c);
+  const X = (a: number, y: number, z: number) => P.en(L - a, g + y, z);
+  /** Juntas del revoco: una llaga fina, sin cambiar el tono del paño. */
+  const juntas = (h: [number, number, number][], v: [number, number, number][], z = 0.006) => d.con(MAT.liso, () => {
+    for (const [a, b, y] of h) liso(a, b, y - 0.008, y + 0.008, z, LLAGA);
+    for (const [s, y0, y1] of v) liso(s - 0.008, s + 0.008, y0, y1, z, LLAGA);
+  });
+  const cerco = (Q: Pared, h: Hueco, w: number, pie: boolean) => {
+    for (const [e, z, c, mt] of [[w + 0.016, 0.016, FILO, MAT.liso], [w, 0.028, TOSTADO, MAT.enfoscado]] as [number, number, string, number][]) d.con(mt, () => {
+      Q.caja(d, h.a - e, h.a, h.y0 - (pie ? 0 : 0.03), h.y1 + e, 0, z, c); Q.caja(d, h.b, h.b + e, h.y0 - (pie ? 0 : 0.03), h.y1 + e, 0, z, c); Q.caja(d, h.a, h.b, h.y1, h.y1 + e, 0, z, c);
     });
   };
-  const placas = (r: [number, number, number, number][]) => d.con(MAT.enfoscado, () => { for (const [a, b, y0, y1] of r) caja(a, b, y0, y1, 0, 0.022, RESALTE); });
+  const ventana = (Q: Pared, a: number, b: number, y0: number, y1: number, w = 0.12, pers = 1) => {
+    const h = H(a, b, y0, y1); if (Q === P) cortes.push(h);
+    cerco(Q, h, w, false);
+    ventanaR(m, d, Q, h, { carp: BLANCO, pared: TOSTADO, prof: 0.16, sem: 7 + a * 3 + y0, metal: true, persiana: pers, colorPersiana: '#f1f0ee' });
+    if (pers) d.con(MAT.plastico, () => { for (const s of [h.a + 0.012, h.b - 0.045]) Q.caja(d, s, s + 0.033, h.y0 + 0.02, h.y1, -0.09, -0.03, BLANCO); for (const f of [0.22, 0.78]) Q.caja(d, h.a + (h.b - h.a) * f - 0.02, h.a + (h.b - h.a) * f + 0.02, h.y0 + 0.02, h.y0 + 0.06, -0.09, -0.055, '#8d8d8a'); });
+    d.con(MAT.piedra, () => Q.caja(d, h.a - w - 0.03, h.b + w + 0.03, h.y0 - 0.035, h.y0 + 0.006, -0.12, 0.055, FILO));
+  };
+  /** Zócalo: tres hiladas de baldosa y rodapié, con lechada clara. */
+  const zocalo = (a: number, b: number, alto: number, z = 0.02) => {
+    d.con(MAT.enfoscado, () => { caja(a, b, 0.02, alto, 0, z, BALDOSA); caja(a, b, -1, 0.02, 0, z + 0.02, CANTO); });
+    d.con(MAT.liso, () => {
+      for (let k = 1; k <= 3; k++) liso(a, b, (alto * k) / 3 - 0.012, (alto * k) / 3, z + 0.004, LECHADA);
+      for (let s = Math.ceil((a + 0.06) / 0.52) * 0.52; s < b - 0.05; s += 0.52) liso(s - 0.006, s + 0.006, 0.02, alto, z + 0.004, LECHADA);
+    });
+  };
+  /** Canalón de media caña. */
+  const canalon = () => d.con(MAT.metal, () => {
+    const y = ale - 0.1, r = 0.075, z = 0.37;
+    for (let k = 0; k < 6; k++) { const a = Math.PI + (k * Math.PI) / 6, b = a + Math.PI / 6, t = (a + b) / 2, e = (s: number, u: number) => P.en(s, y + Math.sin(u) * r, z + Math.cos(u) * r), n: V3 = [P.nx * Math.cos(t), Math.sin(t), P.nz * Math.cos(t)]; d.quad(e(0, a), e(L, a), e(L, b), e(0, b), PARDO, n); d.quad(e(0, a), e(L, a), e(L, b), e(0, b), '#2c211e', [-n[0], -n[1], -n[2]]); }
+    for (let s = 0.4; s < L; s += 0.8) P.caja(d, s, s + 0.025, y - 0.085, y + 0.01, 0, z + r, PARDO);
+  });
 
   if (izquierda) {
-    ventana(1.5, 2.17, 3.3, 4.1);
-    // Hueco de la puerta: cortina de tiras negra, con la parte baja clara, y cerco blanco.
-    const p = H(3.05, 3.99, 0.12, 2.2); cortes.push(p);
+    ventana(P, 1.57, 2.17, 3.33, 4.07);
+    juntas([[0.18, 2.12, 2.55], [2.12, L, 2.53], [2.57, L, 3.95], [0.98, 2.07, 1.6], [2.66, 2.8, 2.08]], [[2.57, 2.53, ale - g - 0.15], [4.2, 2.53, ale - g - 0.15], [2.1, 2.3, 2.55]]);
+    // Puerta remetida, con las jambas blancas arriba y tostadas abajo.
+    const p = H(2.98, 4.2, 0.35, 2.26), D = -0.3; cortes.push(p); cerco(P, p, 0.13, true);
+    const q = H(3.12, 3.94, 0.35, 2.18);
     d.con(MAT.enfoscado, () => {
-      P.caja(d, p.a - 0.16, p.a, g, p.y1 + 0.16, 0, 0.035, TOSTADO); P.caja(d, p.b, p.b + 0.16, g, p.y1 + 0.16, 0, 0.035, TOSTADO); P.caja(d, p.a, p.b, p.y1, p.y1 + 0.16, 0, 0.035, TOSTADO);
-      P.caja(d, p.a - 0.2, p.b + 0.2, g - 0.6, p.y0, 0, 0.1, TOSTADO);
-      for (const s of [p.a, p.b]) P.lamina(d, s, p.y0, p.y1, -0.2, 0, BLANCO);
-      d.quad(P.en(p.a, p.y1, -0.2), P.en(p.b, p.y1, -0.2), P.en(p.b, p.y1, 0), P.en(p.a, p.y1, 0), BLANCO, [0, -1, 0]);
-      d.quad(P.en(p.a, p.y0, -0.2), P.en(p.b, p.y0, -0.2), P.en(p.b, p.y0, 0), P.en(p.a, p.y0, 0), TOSTADO, [0, 1, 0]);
+      for (const [y0, y1, c] of [[p.y0, g + Z, BALDOSA], [g + Z, p.y1, BLANCO]] as [number, number, string][]) {
+        for (const s of [p.a, p.b]) P.lamina(d, s, y0, y1, D, 0, c);
+        P.plano(d, p.a, q.a, y0, y1, D, c); P.plano(d, q.b, p.b, y0, y1, D, c);
+      }
+      P.plano(d, q.a, q.b, q.y1, p.y1, D, BLANCO);
+      d.quad(P.en(p.a, p.y1, D), P.en(p.b, p.y1, D), P.en(p.b, p.y1, 0), P.en(p.a, p.y1, 0), BLANCO, [0, -1, 0]);
+      // Escalón de baldosa con el canto redondo.
+      caja(2.86, 4.32, -0.7, 0.29, 0, 0.16, BALDOSA); P.caja(d, p.a, p.b, g - 0.2, p.y0 - 0.002, D - 0.05, 0.02, BALDOSA);
+      bocel(d, P, p.a - 0.1, p.b + 0.1, g + 0.29, g + 0.352, -0.02, 0.21, CANTO);
     });
-    P.plano(m, p.a, p.b, p.y0, p.y1, -0.2, NEGRO);
+    d.con(MAT.liso, () => { for (let s = 3.0; s < 4.3; s += 0.21) { liso(s, s + 0.008, -0.05, 0.29, 0.164, LECHADA); caja(s, s + 0.007, 0.345, 0.354, -0.25, 0.18, LECHADA); } });
+    // Hoja blanca detrás y cortina de tiras oscuras por delante.
+    P.plano(m, q.a, q.b, q.y0, q.y1, D - 0.02, '#1f1b1a');
+    d.con(MAT.metal, () => { P.plano(d, q.a + 0.02, q.b - 0.02, q.y0 + 0.02, q.y0 + 0.72, D + 0.004, '#cfd6da'); P.caja(d, q.a, q.b, q.y1 - 0.055, q.y1, D, D + 0.07, '#c9b9a6'); for (const s of [q.a, q.b - 0.035]) P.caja(d, s, s + 0.035, q.y0, q.y1, D, D + 0.05, BLANCO); });
     d.con(MAT.tela, () => {
-      const n = 22, w = (p.b - p.a) / n;
+      const n = 46, w = (q.b - q.a - 0.08) / n;
       for (let i = 0; i < n; i++) {
-        const s = p.a + i * w, z = -0.12 + (i % 3) * 0.012;
-        P.plano(d, s + 0.004, s + w - 0.004, p.y0 + 0.78, p.y1 - 0.04, z, i % 2 ? '#2b2625' : '#3a3331');
-        P.plano(d, s + 0.004, s + w - 0.004, p.y0 + 0.04, p.y0 + 0.78, z, i % 3 === 1 ? '#4b5358' : '#b9cbd6');
+        const s = q.a + 0.04 + i * w, u = Math.sin(i * 12.9) * 43758.5, r = u - Math.floor(u), z = D + 0.03 + (i % 3) * 0.01;
+        P.plano(d, s, s + w * (0.86 + r * 0.16), q.y0 + 0.7, q.y1 - 0.05, z, ['#2a2220', '#352b28', '#231d1c'][i % 3]);
+        if (r > 0.42) P.plano(d, s, s + w * 0.8, q.y0 + 0.03 + r * 0.03, q.y0 + 0.7, z, i % 2 ? '#2a2423' : '#3b3432');
       }
     });
-    zocalo(0, 2.02, 0.95); zocalo(2.72, 2.88, 0.95); zocalo(4.16, L, 0.85);
-    placas([[0.12, 1.2, 2.55, 4.9], [2.5, 4.2, 3.95, 4.9], [2.5, 4.2, 2.65, 3.88], [0.12, 1.95, 1.05, 2.45]]);
-    // Contrafuerte: base de piedra, cuerpo tostado con remate y adorno redondo.
-    d.con(MAT.piedra, () => caja(1.98, 2.86, -0.9, 0.62, 0, 0.62, '#b8a590'));
-    d.con(MAT.enfoscado, () => { caja(1.95, 2.89, 0.62, 0.7, 0, 0.66, TOSTADO); caja(2.05, 2.72, 0.7, 2.35, 0, 0.42, '#cf9b7f'); caja(1.99, 2.78, 2.35, 2.44, 0, 0.5, TOSTADO); });
-    d.con(MAT.metal, () => P.arco(d, L - 2.385, 0.3, g + 1.93, g + 2.08, 0.428, '#8d7a6c'));
-    d.con(MAT.metal, () => { const c = P.en(L - 2.385, g + 2.05, 0.43); for (let k = 0; k < 12; k++) { const a = (k * Math.PI) / 6, b = a + Math.PI / 6, q = (t: number) => P.en(L - 2.385 + Math.cos(t) * 0.15, g + 2.05 + Math.sin(t) * 0.15, 0.43); d.tri(c, q(a), q(b), k % 2 ? '#7f6e62' : '#94816f', [P.nx, 0, P.nz]); } });
-    // Contador, caja de conexiones y su tubo; buzón junto a la puerta.
-    d.con(MAT.plastico, () => {
-      caja(0.86, 1.14, 1.15, 1.52, 0, 0.12, '#6b655c'); caja(0.92, 1.08, 1.26, 1.42, 0.12, 0.128, '#b8b5a8');
-      caja(0.72, 0.96, 4.72, 5.02, 0, 0.1, '#c9b7a6'); caja(0.98, 1.02, 1.52, 4.85, 0, 0.04, '#4a4441');
-      caja(4.18, 4.34, 1.55, 1.95, 0.0, 0.1, '#33302f');
+    // Buzón negro de tapa curva, dentro del hueco.
+    d.con(MAT.metal, () => { const b = H(4.0, 4.16, 1.52, 1.98), bs = (b.a + b.b) / 2; P.caja(d, b.a, b.b, b.y0, b.y1 - 0.06, D, D + 0.13, '#232122'); P.arco(d, bs, b.b - b.a, b.y0, b.y1, D + 0.131, '#2b292a'); P.caja(d, b.a - 0.008, b.b + 0.008, b.y1 - 0.13, b.y1 - 0.115, D, D + 0.145, '#151414'); P.caja(d, bs - 0.012, bs + 0.012, b.y0 + 0.1, b.y0 + 0.125, D + 0.13, D + 0.14, '#b9a05a'); });
+    // Contrafuerte de la esquina, que sobresale también hacia el lateral.
+    m.con(MAT.enfoscado, () => { revoco(m, P, g, () => P.plano(m, L - 0.96, L + 0.2, g - 1, g + 2.42, 0.05, pared)); P.lamina(m, L - 0.96, g - 1, g + 2.42, 0, 0.05, pared); m.quad(P.en(L - 0.96, g + 2.42, 0), P.en(L + 0.2, g + 2.42, 0), P.en(L + 0.2, g + 2.42, 0.05), P.en(L - 0.96, g + 2.42, 0.05), pared, [0, 1, 0]); });
+    zocalo(-0.2, 0.96, Z, 0.07); zocalo(0.96, 2.08, Z); zocalo(2.63, 2.85, Z); zocalo(4.33, L, Z);
+    // Pedestal: base de piedra con tejadillo de baldosa, fuste tostado, remate y placa.
+    const a0 = L - 2.99, a1 = L - 2.07, f0 = L - 2.64, f1 = L - 2.09, lado = (s: number, dd: number, g_: number) => { const o = P.en(s, 0, g_ > 0 ? dd : 0), k = g_ > 0 ? -1 : 1; return new Pared(o[0], o[2], P.nx * k, P.nz * k, dd); };
+    d.con(MAT.piedra, () => {
+      mampuestos(d, P, a0, a1, g - 0.35, g + 0.6, 0.6, 3);
+      for (const [s, k] of [[a1, 1], [a0, -1]]) { const Q = lado(s, 0.6, k); mampuestos(d, Math.sign(Q.nx * P.ux + Q.nz * P.uz) === k ? Q : lado(s, 0.6, -k), 0, 0.6, g - 0.35, g + 0.6, 0, 5 + k); }
     });
-    placa(d, P, cortes, 54, g);
-    bajante(d, P, 0.07, g + 0.05, ale - 0.12, '#3b302d');
+    d.con(MAT.enfoscado, () => {
+      bocel(d, P, a0 - 0.02, a1 + 0.02, g + 0.6, g + 0.66, 0, 0.66, CANTO);
+      d.quad(P.en(a0, g + 0.66, 0.56), P.en(f0, g + 0.66, 0.56), P.en(f0, g + 0.86, 0), P.en(a0, g + 0.86, 0), BALDOSA, [P.nx * 0.3, 1, P.nz * 0.3]);
+      d.tri(P.en(a0, g + 0.66, 0), P.en(a0, g + 0.66, 0.56), P.en(a0, g + 0.86, 0), CANTO, [-P.ux, 0, -P.uz]);
+      P.caja(d, f0, f1, g + 0.66, g + 2.24, 0, 0.42, '#dba98c');
+      bocel(d, P, f0 - 0.05, f1 + 0.05, g + 2.24, g + 2.3, 0, 0.49, CANTO);
+      const cs = (f0 + f1) / 2, y = g + 2.3, e = [P.en(f0 - 0.05, y, 0), P.en(f0 - 0.05, y, 0.46), P.en(f1 + 0.05, y, 0.46), P.en(f1 + 0.05, y, 0)], c0 = P.en(cs, y + 0.06, 0), c1 = P.en(cs, y + 0.06, 0.4);
+      d.quad(e[0], e[1], c1, c0, BALDOSA, [-P.ux, 2, -P.uz]); d.quad(e[3], e[2], c1, c0, BALDOSA, [P.ux, 2, P.uz]); d.tri(e[1], e[2], c1, CANTO, [P.nx, 1, P.nz]);
+    });
+    d.con(MAT.liso, () => { for (const s of [a0 + 0.2, a0 + 0.43, a0 + 0.66]) P.caja(d, s, s + 0.006, g + 0.6, g + 0.662, 0.5, 0.662, LECHADA); P.caja(d, (f0 + f1) / 2 - 0.003, (f0 + f1) / 2 + 0.003, g + 2.24, g + 2.302, 0.4, 0.492, LECHADA); });
+    d.con(MAT.metal, () => solYLuna(d, P, L - 2.36, g + 1.98, 0.42, 0.145));
+    // Contador con visor, caja de conexiones, tubo con grapas y cable.
+    d.con(MAT.plastico, () => {
+      caja(1.09, 1.34, 1.16, 1.53, 0, 0.13, '#4d453f'); caja(1.07, 1.36, 1.52, 1.55, 0, 0.15, '#3a332f'); caja(1.14, 1.29, 1.24, 1.44, 0.13, 0.137, '#7d766c'); caja(1.165, 1.265, 1.35, 1.42, 0.137, 0.14, '#a9b3a0'); caja(1.2, 1.23, 1.27, 1.3, 0.137, 0.143, '#d8d4c8');
+      caja(0.7, 0.93, 4.55, 4.82, 0, 0.1, '#cbb2a4'); caja(0.72, 0.91, 4.57, 4.8, 0.1, 0.106, '#d6c0b3');
+      tubo(d, [X(0.85, 4.55, 0.05), X(0.97, 4.42, 0.04), X(0.97, 1.78, 0.04), X(1.0, 1.66, 0.045), X(1.14, 1.62, 0.05), X(1.14, 1.54, 0.06)], 0.02, '#41322d');
+      for (let y = 1.95; y < 4.3; y += 0.42) caja(0.94, 1.0, y, y + 0.018, 0, 0.066, '#b8aca2');
+      tubo(d, [0, 0.2, 0.4, 0.6, 0.8, 1].map((t): V3 => X(0.93 + (L - 0.93) * t, 4.68 - 0.1 * Math.sin(t * Math.PI) + 0.05 * t, 0.03)), 0.009, '#5a4740');
+    });
+    // Azulejo del 54, con cenefa azul.
+    d.con(MAT.baldosa, () => {
+      const s = 3.58, y = 2.55, r = 0.085; caja(s - r, s + r, y - r, y + r, 0, 0.014, '#e8e6df');
+      for (let k = 0; k < 7; k++) for (const [u, v] of [[k, 0], [k, 6], [0, k], [6, k]]) { const x = s - r + 0.012 + (u * (2 * r - 0.024)) / 6, w = y - r + 0.012 + (v * (2 * r - 0.024)) / 6; liso(x - 0.008, x + 0.008, w - 0.008, w + 0.008, 0.0155, (u + v) % 2 ? '#3f5c92' : '#8ea2c4'); }
+      const t = '#26304a', f = (a: number, b: number, c: number, e: number) => liso(s + a, s + b, y + c, y + e, 0.0165, t);
+      f(-0.044, -0.008, 0.032, 0.042); f(-0.044, -0.034, 0.0, 0.042); f(-0.044, -0.008, 0, 0.01); f(-0.017, -0.007, -0.04, 0.008); f(-0.044, -0.008, -0.042, -0.032);
+      f(0.008, 0.018, -0.012, 0.042); f(0.008, 0.046, -0.014, -0.004); f(0.031, 0.041, -0.042, 0.02);
+    });
+    // Tubo de la estufa y ventana de tejado, vistos en la cubierta.
+    const te = (a: number, z: number, h: number): V3 => { const o = P.en(L - a, 0, -z); return [o[0], ale + z * 0.26 + h, o[2]]; };
+    d.con(MAT.metal, () => { tubo(d, [te(0.85, 1.7, -0.1), te(0.85, 1.7, 0.75)], 0.085, '#a9adb0'); tubo(d, [te(0.85, 1.7, 0.75), te(0.85, 1.7, 0.8)], 0.14, '#8b8f92'); tubo(d, [te(0.85, 1.7, 0.86), te(0.85, 1.7, 0.9)], 0.13, '#9a9ea1'); });
+    d.con(MAT.metal, () => { d.quad(te(1.45, 1.0, 0.12), te(2.0, 1.0, 0.12), te(2.0, 1.55, 0.12), te(1.45, 1.55, 0.12), '#4a4a4b', [0, 1, 0]); });
+    d.con(MAT.vidrio, () => d.quad(te(1.51, 1.06, 0.13), te(1.94, 1.06, 0.13), te(1.94, 1.49, 0.13), te(1.51, 1.49, 0.13), '#5d6d78', [0, 1, 0]));
+    bajante(d, P, 0.05, g + 0.05, ale - 0.16, PARDO);
   } else {
-    ventana(1.36, 2.64, 0.95, 2.05); ventana(1.5, 2.42, 3.4, 4.42); ventana(1.86, 2.24, 5.25, 5.62, 0);
-    zocalo(0.03, L, 0.75);
-    placas([[0.12, 0.72, 2.5, 4.55], [0.78, 1.32, 2.5, 4.55], [2.6, 4.2, 3.45, 4.55], [0.78, 2.5, 2.5, 3.2], [2.56, 4.2, 2.5, 3.38], [0.12, 1.1, 0.85, 2.4], [2.85, 4.2, 0.85, 2.4]]);
-    bajante(d, P, 0.1, g + 0.05, ale - 0.12, '#3b302d');
+    // Paño rehundido de la planta alta, con el canto tostado a la derecha.
+    const pa = H(0.73, 4.42, 2.7, 4.98), R = -0.045, Q = new Pared(P.x + P.nx * R, P.z + P.nz * R, P.ux, P.uz, L), v = H(1.58, 2.5, 3.9, 4.84); cortes.push(pa);
+    m.con(MAT.enfoscado, () => revoco(m, P, g, () => {
+      Q.plano(m, pa.a, v.a, pa.y0, pa.y1, 0, pared); Q.plano(m, v.b, pa.b, pa.y0, pa.y1, 0, pared); Q.plano(m, v.a, v.b, pa.y0, v.y0, 0, pared); Q.plano(m, v.a, v.b, v.y1, pa.y1, 0, pared);
+    }));
+    d.con(MAT.enfoscado, () => { P.lamina(d, pa.a, pa.y0, pa.y1, R, 0, TOSTADO); P.lamina(d, pa.b, pa.y0, pa.y1, R, 0, pared); for (const [y, k] of [[pa.y0, 1], [pa.y1, -1]]) d.quad(P.en(pa.a, y, R), P.en(pa.b, y, R), P.en(pa.b, y, 0), P.en(pa.a, y, 0), pared, [0, k, 0]); });
+    ventana(Q, 1.58, 2.5, 3.9, 4.84, 0.1);
+    juntas([[0.73, 1.46, 3.84], [2.62, 4.42, 3.84]], [[2.58, 2.7, 3.84]], R + 0.006);
+    juntas([[0, L, 2.68]], [[4.45, Z, 2.68]]);
+    ventana(P, 1.42, 2.78, 1.0, 2.2, 0.13); ventana(P, 1.86, 2.26, 5.42, 5.8, 0.07, 0);
+    zocalo(0.03, L, Z);
+    d.con(MAT.plastico, () => tubo(d, [0, 0.25, 0.5, 0.75, 1].map((t): V3 => X(L * t, 5.12 - 0.09 * Math.sin(t * Math.PI), 0.025)), 0.009, '#5a4740'));
+    bajante(d, P, 0.08, g + 0.05, ale - 0.16, PARDO);
   }
-  // Canalón oscuro a lo largo del alero.
-  d.con(MAT.plastico, () => P.caja(d, -0.05, L + 0.05, ale - 0.12, ale - 0.03, 0.42, 0.53, '#3b302d'));
+  canalon();
+}
+
+/** Lateral norte. No hay foto de este lado: sigue el revoco, el contrafuerte y el zócalo que se ven doblar la esquina, y no lleva
+ *  huecos porque no están comprobados. s = 0 es la esquina de la calle. */
+export function lateral54(m: Malla, d: Malla, P: Pared, suelo: (s: number) => number, ale: number, pared: string) {
+  const L = P.L, alto = suelo(-0.2) + 2.5, g0 = suelo(0.4), n = Math.max(1, Math.round(L / 0.52)), w = L / n;
+  m.con(MAT.enfoscado, () => { revoco(m, P, g0, () => P.plano(m, -0.05, 0.9, g0 - 1, alto, 0.2, pared)); P.lamina(m, 0.9, g0 - 1, alto, 0, 0.2, pared); m.quad(P.en(-0.05, alto, 0), P.en(0.9, alto, 0), P.en(0.9, alto, 0.2), P.en(-0.05, alto, 0.2), pared, [0, 1, 0]); });
+  for (let i = 0; i < n; i++) {
+    const s = i * w, z = s < 0.88 ? 0.215 : 0.02, b = suelo(s + w / 2), e = Math.max(g0, Math.round((b - g0) / 0.31) * 0.31 + g0) + 0.93, b1 = s < 0.88 ? Math.min(0.92, s + w) : s + w;
+    d.con(MAT.enfoscado, () => { P.caja(d, s, b1, b - 0.8, e, 0, z, BALDOSA); });
+    d.con(MAT.liso, () => { for (let y = e; y > b + 0.03; y -= 0.31) P.plano(d, s, b1, y - 0.012, y, z + 0.004, LECHADA); P.plano(d, b1 - 0.012, b1, b - 0.02, e, z + 0.004, LECHADA); });
+  }
+  d.con(MAT.liso, () => {
+    const f = (a: number, b: number, y0: number, y1: number) => P.plano(d, a, b, y0, y1, 0.006, LLAGA);
+    f(0, L, g0 + 2.55, g0 + 2.566); for (let s = 2.9; s < L - 0.6; s += 2.9) { f(s, s + 0.016, suelo(s) + 0.95, ale - 0.02); }
+  });
 }
 
 /** Cobertizo de Colmenas 48: puerta vieja de tablas rojizas, alzada sobre un poyo de piedra. */

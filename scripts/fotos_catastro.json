@@ -665,12 +665,13 @@
 },
 "1231904WM7013S": {
 "m": "r",
-"c": "#d6a878",
+"c": "#b79274",
 "k": "#8c6340",
-"h": "V P v/V B V/_ v _",
+"h": "V@2.0:0.8 P@4.1:1.3 v@6.7:0.6/B@4.2:0.9 V@6.7:0.7/v@4.25:0.7",
 "pt": 1,
-"e": "mal",
-"n": "revoco a parches ocre, blanco y gris; la ventana alta izquierda está cegada; puerta ancha de madera de dos hojas; poyo de obra delante"
+"e": "",
+"n": "revoco a parches ocre, blanco y gris; la ventana alta izquierda está cegada; puerta ancha de madera de dos hojas; poyo de obra delante",
+"cu": 1
 },
 "1232701WM7013S": {
 "m": "r",
@@ -908,21 +909,21 @@
 },
 "1330115WM7013S": {
 "m": "r",
-"c": "#cf9f6c",
+"c": "#9a6c53",
 "k": "#8f7d62",
-"h": "_ _ P",
+"h": "P@3.1:1.0",
 "pt": 1,
 "no": 9,
-"e": "mal",
+"e": "",
 "n": "muro de adobe de perfil inclinado, más alto a la derecha, con revoco terroso a parches y una puerta de madera; a la izquierda sigue más bajo"
 },
 "1330116WM7013S": {
 "m": "r",
-"c": "#a56e50",
+"c": "#8f5f49",
 "k": "#5a4a3d",
-"h": "_ _ P",
+"h": "P@2.6:0.9",
 "pt": 1,
-"e": "mal",
+"e": "",
 "n": "muro de adobe de perfil inclinado con revoco gris a la izquierda y una puerta de tablas; no se incluyen las puertas de madera de los dos extremos, que parecen de los vecinos"
 },
 "1330121WM7013S": {

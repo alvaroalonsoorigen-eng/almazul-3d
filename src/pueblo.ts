@@ -32,8 +32,10 @@ export const PUEBLO: {
     [/Castillo/, { color: '#747270', mat: 'asfalto', sobre: 0.14 }],
     [/Soledad/, { color: '#7a7875', mat: 'asfalto', sobre: 0.14 }],
     [/Colmenas/, { color: '#706d6a', mat: 'asfalto', sobre: 0.14 }],
-    [/San Pedro/, { color: '#7d7872', mat: 'asfalto', sobre: 0.14 }],
-    [/Hospital|Plaza Mayor/, { color: '#aba396', mat: 'hormigon', sobre: 0.13 }],
+    [/San Pedro/, { color: '#7d7872', mat: 'asfalto', sobre: 0.15 }],
+    [/Carralgarbe/, { color: '#b3aea3', mat: 'hormigon', sobre: 0.11 }],
+    [/Plaza Mayor/, { color: '#aba396', mat: 'hormigon', sobre: 0.1 }],
+    [/Hospital/, { color: '#aba396', mat: 'hormigon', sobre: 0.13 }],
   ],
   aceras: [],
 };
