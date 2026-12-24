@@ -76,6 +76,8 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   if (tipo > 0.5) {
     float u = a.x, v = a.y, pie = a.w, L = 1e3;
     float esq = floor(tipo / 10.); tipo -= esq * 10.;
+    // 37: revoco deteriorado de una casa en uso, con pocas calvas; el 7 a secas es el de las ruinas.
+    bool leve = esq > 2.5; if (leve) esq = 0.;
     if (esq > 0.5) { L = a.w; pie = -999.; }
     vec2 q = vec2(u, v);
     float capa = 0., t = 2.4, f = 0.9, rel = 0.8;
@@ -98,6 +100,8 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     s.uv = q / t; s.fuerza = rel;
     bool revoco = tipo == 3. || tipo == 7.;
     vec3 g = revoco ? granoVario(s.uv, capa, 0.5) : grano(s.uv, capa, f);
+    // El sillar toma el color de la ficha: de la foto de piedra solo se queda el claroscuro, no su tono ocre.
+    if (sillar) g = 1.75 * mix(g, vec3(dot(g, vec3(0.3, 0.6, 0.1))), 0.7);
     s.c = c * g;
     s.rel = relie(s.uv, capa).rgb;
     if (revoco) {
@@ -105,7 +109,7 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
       if (tipo == 7.) {
         // Revoco viejo: asoma la mampostería por donde se ha caído, más cerca del suelo.
         float alto = pie > -900. ? clamp((v - pie) / 4., 0., 1.) : 0.6;
-        float k = nubes(q * vec2(0.9, 1.1) + 11.) + (0.16 - alto * 0.2);
+        float k = nubes(q * vec2(0.9, 1.1) + 11.) + (leve ? 0.03 - alto * 0.1 : 0.16 - alto * 0.2);
         float borde = smoothstep(0.57, 0.6, k);
         vec3 piedra = vec3(0.47, 0.36, 0.23) * grano(q / 2.3, 3., 1.);
         s.c = mix(s.c * mix(1., 0.75, smoothstep(0.5, 0.57, k)), piedra, borde);
@@ -361,7 +365,7 @@ export function materialMuros(mats: Materiales, capa = 0) {
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (sup.fuerza > 0.) normal = relieve(normal, -vViewPosition, sup.uv, sup.rel, sup.fuerza);');
   };
   if (TACTIL) m.defines = { ...m.defines, LIGERO: '' };
-  m.customProgramCacheKey = () => 'muros9';
+  m.customProgramCacheKey = () => 'muros12';
   return m;
 }
 

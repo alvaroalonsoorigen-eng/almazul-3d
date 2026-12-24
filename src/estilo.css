@@ -123,6 +123,7 @@ a.como { display: inline-block; }
 @media (max-width: 640px) and (max-height: 700px) {
   .tarjeta { padding: 12px 18px 10px; } .escudo { width: 40px; height: auto; margin-bottom: 4px; } .tarjeta h1 { font-size: 28px; }
   .tarjeta .sub { margin: 2px 0 6px; font-size: 14px; } .tarjeta .intro { margin: 0 0 10px; font-size: 15px; line-height: 1.35; } .principal { min-height: 48px; }
+  .panel { padding: 6px 16px 12px; } .panel ul { margin: 2px 0 8px; } .panel li button { min-height: 44px; padding: 2px 4px; font-size: 15px; line-height: 1.15; } .panel li span { font-size: 13px; } .panel footer button { min-height: 44px; }
   .empieza { margin: 8px 0 6px; } .lugares { gap: 6px; } .lugares button { font-size: 13.5px; line-height: 1.2; } .como { margin-top: 4px; } .tarjeta .nota { margin-top: 0; font-size: 13px; line-height: 1.4; }
 }
 @media (max-height: 340px) {

@@ -130,7 +130,7 @@ export function abeto(cerca: boolean, tono = '#5b7a55'): BufferGeometry {
 export function hierba(cerca: boolean): BufferGeometry {
   const P = new Planta(), r = semilla(31), b = new Color('#fff'), n = cerca ? 8 : 3;
   for (let k = 0; k < n; k++) {
-    const den = cerca && k > 5, a = k * (den ? 2.1 : 6.2832 / (cerca ? 6 : 3)) + r() * 0.5, tam = (cerca ? 0.46 : 0.62) * (0.88 + r() * 0.24), o = den ? 0.05 : cerca ? 0.2 : 0.08, cae = den ? -0.08 : -0.3 - r() * 0.2, alto = den ? 1.45 : 1.2;
+    const den = cerca && k > 5, a = k * (den ? 2.1 : 6.2832 / (cerca ? 6 : 3)) + r() * 0.5, tam = (cerca ? 0.46 : 0.62) * (0.88 + r() * 0.24), o = den ? 0.05 : cerca ? 0.12 : 0.06, cae = den ? -0.06 : -0.14 - r() * 0.14, alto = den ? 1.45 : 0.95 + r() * 0.4;
     P.ramo(new Vector3(Math.cos(a) * (o - cae * tam * alto), tam * alto * 0.93, Math.sin(a) * (o - cae * tam * alto)), tam, new Vector3(Math.cos(a), cae, Math.sin(a)).normalize(), 0, new Vector3(0, -1.5, 0), b, 3, alto);
   }
   return P.geo();

@@ -14,9 +14,13 @@ export type Fachada = {
   c2?: string; m2?: string; pt?: number; pv?: number; zh?: number; kp?: string;
   /** at: altura del alero sobre la rasante; vu: vuelo; pd: pendiente del tejado. */
   cb?: number; no?: number; gi?: number; cu?: number; bu?: number[]; at?: number; vu?: number; pd?: number;
- ac?: number; ub?: number; fj?: string; sol?: number[][]; kc?: string; otras?: { frente: number[]; h: string }[];
+  /** pl: 1 si la cubierta es de placa ondulada; ej: 1 si la nave respeta el caballete de «eje». */
+  /** az: terraza transitable en vez de tejado, con el color de su barandilla. kg: color del portón si no es el de las ventanas. */
+  kg?: string; az?: string; pl?: number; ej?: number; ac?: number; ub?: number; fj?: string; sol?: number[][]; kc?: string; otras?: { frente: number[]; h: string; c?: string; m?: string }[];
 };
-export type Calle = { id: number; tipo: string; nombre?: string; ancho: number; firme?: string; p: number[] };
+export type Calle = { id: number; tipo: string; nombre?: string; ancho: number; firme?: string; p: number[];
+  /** 1 si su suelo lo dibujan las piezas de `firmes` y no la franja alrededor del eje. */
+  plano?: number };
 export type Zona = { id?: number; tipo: string; nombre?: string; p: number[]; huecos?: number[][] };
 export type Poi = { nombre: string; tipo: string; x: number; y: number; z: number };
 type MetaRejilla = { x0: number; z0: number; paso: number; nx: number; nz: number; offset: number };
@@ -33,6 +37,8 @@ type Json = {
   soloVistos?: number;
   marquesinas?: number[][];
   mobiliario?: { t: string; x: number; z: number; r?: number; h?: number }[];
+  firmes?: import('./mundo/calles').PiezaFirme[];
+  parcelas?: import('./mundo/parcelas').SueloParcela[];
   attribution: { texto: string; fuentes: { nombre: string; licencia: string; url: string }[] };
 };
 export type TipoTapia = {

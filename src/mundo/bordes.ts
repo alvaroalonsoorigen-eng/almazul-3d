@@ -24,9 +24,9 @@ export function faldon(m: Malla, arriba: V3[], fuera: (k: number) => P2, suelo: 
 }
 
 /** El mismo remate para un suelo de contorno cerrado, colocado `sobre` metros por encima del terreno. */
-export function faldonCerrado(m: Malla, r: P2[], suelo: Suelo, sobre: number, color: string, mat: number, recto = false, salta?: (x: number, z: number) => boolean) {
+export function faldonCerrado(m: Malla, r: P2[], suelo: Suelo, sobre: number, color: string, mat: number, recto = false, salta?: (x: number, z: number) => boolean, hueco = false) {
   let area = 0; r.forEach((a, k) => { const b = r[(k + 1) % r.length]; area += a[0] * b[1] - b[0] * a[1]; });
-  const s = area > 0 ? 1 : -1, l: V3[] = [], n: P2[] = [];
+  const s = area > 0 === hueco ? -1 : 1, l: V3[] = [], n: P2[] = [];
   r.forEach((a, k) => { const b = r[(k + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 1e-3) return; const c = Math.max(1, Math.round(L / 1.2)); for (let i = 0; i < c; i++) { const x = a[0] + ((b[0] - a[0]) * i) / c, z = a[1] + ((b[1] - a[1]) * i) / c; l.push([x, suelo(x, z) + sobre, z]); n.push([((b[1] - a[1]) / L) * s, (-(b[0] - a[0]) / L) * s]); } });
   l.push(l[0]); n.push(n[0]);
   if (!recto) { faldon(m, l, (k) => n[k], suelo, color, mat, Math.round(r[0][0] * 3), salta); return; }
