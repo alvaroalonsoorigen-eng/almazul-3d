@@ -66,8 +66,8 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   const acera = (borde: P2[], muro: P2[], c = '#8f8a80', mat: number = MAT.hormigon, cb = '#a9a294', tosco = false) => {
     firme([...borde, ...[...muro].reverse()], FIRME + ALTO, mat, c, 1.2);
     const [cx, cz] = [muro[0], muro[muro.length - 1]].reduce((s, p) => [s[0] + p[0] / 2, s[1] + p[1] / 2], [0, 0]);
-    m.con(MAT.piedra, () => { const f = parte(borde, tosco ? 0.78 : 1), mv = (i: number): P2 => { const e = f[i], d = tosco && i > 0 && i < f.length - 1 ? (azar(i * 7 + 3) - 0.5) * 0.24 : 0; return [e.p[0] + e.u[0] * d, e.p[1] + e.u[1] * d]; };
-      for (let k = 0; k + 1 < f.length; k++) { const a = mv(k), b = mv(k + 1), u = f[k].u, an = tosco ? 0.15 + 0.13 * azar(k * 11 + 1) : 0.17, su = tosco ? (azar(k * 5 + 2) - 0.5) * 0.024 : 0, gi = tosco ? (azar(k * 9 + 4) - 0.5) * 0.05 : 0; let n: P2 = [-u[1], u[0]]; if ((cx - a[0]) * n[0] + (cz - a[1]) * n[1] > 0) n = [-n[0], -n[1]];
+    m.con(MAT.piedra, () => { const f = parte(borde, tosco ? 0.78 : 1), mv = (i: number): P2 => { const e = f[i], d = tosco && i > 0 && i < f.length - 1 ? (azar(i * 7 + 3) - 0.5) * 0.05 : 0; return [e.p[0] + e.u[0] * d, e.p[1] + e.u[1] * d]; };
+      for (let k = 0; k + 1 < f.length; k++) { const a = mv(k), b = mv(k + 1), u = f[k].u, an = tosco ? 0.18 + 0.02 * azar(k * 11 + 1) : 0.17, su = tosco ? (azar(k * 5 + 2) - 0.5) * 0.004 : 0, gi = tosco ? (azar(k * 9 + 4) - 0.5) * 0.015 : 0; let n: P2 = [-u[1], u[0]]; if ((cx - a[0]) * n[0] + (cz - a[1]) * n[1] > 0) n = [-n[0], -n[1]];
       const j = tosco ? 0.006 + 0.01 * azar(k) : 0.012, A: P2 = [a[0] + u[0] * j, a[1] + u[1] * j], B: P2 = [b[0] - u[0] * j, b[1] - u[1] * j], v = (p: P2, o: number, h: number): V3 => [p[0] + n[0] * o, suelo(...p) + FIRME + h, p[1] + n[1] * o], t = matiz(cb, azar(k * 3 + a[0]), 0.1);
       m.quad(v(A, 0, ALTO + 0.01 + su), v(B, 0, ALTO + 0.01 + su), v(B, an + gi, ALTO + su), v(A, an - gi, ALTO + su), t, ARRIBA); m.quad(v(A, an - gi, ALTO + su), v(B, an + gi, ALTO + su), v(B, an + gi + 0.02, -0.1), v(A, an - gi + 0.02, -0.1), t, [n[0], 0, n[1]]); if (tosco) for (const [q, g] of [[A, -1], [B, 1]] as [P2, number][]) m.quad(v(q, 0, -0.1), v(q, an + g * gi + 0.02, -0.1), v(q, an + g * gi, ALTO + su), v(q, 0, ALTO + su), t, [u[0] * g, 0, u[1] * g]); } });
   };
@@ -165,6 +165,8 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   firme([[-73.9, -52.4], [-75.9, -51.1], [-77.5, -50.55], [-81.1, -50.05], [-84.5, -49.15], [-88.4, -48.85], [-94.3, -48.35], [-100.2, -47.35], [-107, -46.4], [-114.5, -44], [-119, -42.7], [-122.7, -41.4], [-126, -41], [-128.3, -39.6], [-122, -29], [-117, -19.5], [-111.9, -20.5], [-111.2, -32.6], [-104.8, -35.6], [-97.8, -38.7], [-86, -44], [-80.6, -40.3], [-75.5, -42.8], [-69.8, -47.7]], 0.168, MAT.asfalto, '#7b7874', 2);
   // acera del Ayuntamiento, con bordillo de piedra
   acera([[-94.6, -78.5], [-84.55, -60.4]], [[-93.15, -79.25], [-83.15, -61.25]], '#a89d8f', MAT.hormigon, '#7d746a', true);
+  // suelo de asfalto del pasadizo del Ayuntamiento, de pared a pared (foto de 2015)
+  { const G = (s: number, v: number): P2 => [-93.1 + 0.4856 * s - 0.8742 * v, -79.3 + 0.8742 * s + 0.4856 * v]; firme([G(9.37, 0.05), G(12.67, 0.05), G(12.67, -7.45), G(9.37, -7.45)], 0.19, MAT.asfalto, '#5d5c5c', 1.2); }
   // papelera marrón del extremo izquierdo de la fachada (vista en Street View de 2024; forma y tamaño aproximados)
   { const P = frente([-93.1, -79.3], [-83.1, -61.3]), p = P.en(0.95, 0, 0.42), b = suelo(p[0], p[2]) + FIRME + ALTO; caja(P, 0.92, 0.98, b - 0.05, b + 0.98, 0.15, 0.21, '#3b2a22', MAT.metal); caja(P, 0.76, 1.14, b + 0.36, b + 0.9, 0.21, 0.5, '#6b4029', MAT.plastico); caja(P, 0.74, 1.16, b + 0.9, b + 0.94, 0.2, 0.52, '#53301f', MAT.plastico); caja(P, 0.8, 1.1, b + 0.94, b + 0.945, 0.26, 0.46, '#1d1512', MAT.plastico); choca(p[0], p[2], 0.2); }
   // rótulo del Ayuntamiento, sobre el arco
