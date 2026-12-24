@@ -354,7 +354,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         if (aMedida) aMedida.fachada(m, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale });
         else if (conFachada && a === principal && decorada && !(e.id === '1231601WM7013S_part2')) decorada(m, dm, P, suelo(p[0] + ux * L / 2 + uz * 0.6, p[1] + uz * L / 2 - ux * 0.6), ale, ctx.cortes, f.c, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6));
         else if (conFachada && e.id === '1130508WM7013S_part1' && Math.hypot(p[0] + 105.3, p[1] + 67.2) + Math.hypot(q[0] + 112, q[1] + 62.5) < 0.6 || conFachada && e.id === '1130508WM7013S_part1' && Math.hypot(q[0] + 105.3, q[1] + 67.2) + Math.hypot(p[0] + 112, p[1] + 62.5) < 0.6) centroSocial(m, dm, P, suelo(p[0] + ux * L / 2 + uz * 0.6, p[1] + uz * L / 2 - ux * 0.6), ale, ctx.cortes);
-        else if (conFachada && e.id === '1331204WM7013S_part2' && Math.abs(uz) < 0.4) lateral54(m, dm, P, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale, f.c);
+        else if (conFachada && e.id === '1331204WM7013S_part2' && Math.abs(uz) < 0.4) lateral54(m, dm, P, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ctx.cortes, f.c, lado?.c ?? f.c);
         else if (conFachada && e.id === '1231726WM7013S_part1' && P.nx < -0.8 && L > 4) pilares(m, dm, P, ctx.cortes, ale, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6));
         else if (conFachada) fachada(dm, P, ctx, a === principal);
         // Terraza transitable sobre la planta baja: barandilla en los lados sin casa más alta al lado.
