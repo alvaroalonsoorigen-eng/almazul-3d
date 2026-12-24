@@ -2,7 +2,7 @@
  *  Situado con Street View (abril de 2024 y julio de 2018), fotos del Catastro y ortofoto del IGN. Las medidas son estimadas sobre esas imágenes. */
 import { CUMBRE_SOCIAL, chimeneaSocial } from './plaza';
 import { anotaCable, faldonCerrado } from './bordes';
-import { ShapeUtils, Vector2 } from 'three';
+import { Color, ShapeUtils, Vector2 } from 'three';
 import { azar } from '../datos';
 import { MAT, matiz, type Malla, type V3 } from './malla';
 import { bajante } from './carpinteria';
@@ -470,9 +470,36 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
     const Q = frente([-95.8, -137.7], [-87.6, -138.8]), cota = (s: number) => { const p = Q.en(s, 0, 0.6); return suelo(p[0], p[2]); }, q0 = Q.en(0, 0, 0.4), q1 = Q.en(3.35, 0, 0.4);
     caja(Q, 0.02, 3.35, cota(0) - 0.4, Math.max(cota(3.3) + 0.1, cota(0) + 0.5), 0.01, 0.36, '#b3a48d', MAT.hormigon); segs.push([q0[0], q0[2], q1[0], q1[2]]);
     // revoco a parches y ventana alta cegada
-    const y = suelo(-91.7, -137.6), parche = (s: number, h: number, w: number, a: number, c: string, k: number) => m.con(MAT.enfoscado, () => { const q: P2[] = []; for (let i = 0; i < 18; i++) { const g = (i / 18) * 6.283, e = 0.82 + 0.36 * azar(i * 5 + k), l = Math.max(Math.abs(Math.cos(g)), Math.abs(Math.sin(g))); q.push([Math.max(0.05, Math.min(8.2, s + (Math.cos(g) / l) * w * e)), y + h + (Math.sin(g) / l) * a * e]); } poli(Q, q, 0.008 + k * 0.001, c); });
+    const y = suelo(-91.7, -137.6), parche = (s: number, h: number, w: number, a: number, c: string, k: number) => m.con(MAT.enfoscado, () => {
+      // Desconchado de borde comido y difuminado: cinco capas del mismo contorno irregular, de la pared al color del parche.
+      const N = 72, onda = (i: number, n: number, o: number) => { const u = (i / N) * n, b = Math.floor(u), r = u - b, z = r * r * (3 - 2 * r); return azar(o + k * 31 + (b % n)) * (1 - z) + azar(o + k * 31 + ((b + 1) % n)) * z - 0.5; };
+      for (let j = 0; j < 5; j++) {
+        const q: P2[] = [], esc = 1.14 - j * 0.07;
+        for (let i = 0; i < N; i++) { const g = (i / N) * 6.2832, e = esc * (1 + 0.42 * onda(i, 7, 100) + 0.26 * onda(i, 17, 300) + 0.16 * onda(i, 36, 500 + j * 40)); q.push([Math.max(0.05, Math.min(8.2, s + Math.cos(g) * w * 1.12 * e)), y + h + Math.sin(g) * a * 1.12 * e]); }
+        poli(Q, q, 0.006 + j * 0.0025, '#' + new Color('#b79274').lerp(new Color(c), (j + 1) / 5).getHexString());
+      }
+    });
     parche(0.55, 5.4, 0.42, 0.75, '#c3bbab', 1); parche(0.85, 1.4, 0.55, 1.1, '#bfb7a7', 2); parche(3, 2.35, 0.3, 0.55, '#c4bcac', 3); parche(5.45, 4.6, 0.42, 0.7, '#c1b9a8', 4); parche(5.7, 2.5, 0.5, 0.42, '#a96a45', 5); parche(7.55, 1.2, 0.45, 0.5, '#ae7049', 6);
     caja(Q, 1.6, 2.4, y + 4.25, y + 5.25, 0.005, 0.02, '#d9cdbd', MAT.enfoscado); caja(Q, 1.52, 2.48, y + 5.25, y + 5.33, 0, 0.05, '#a98664', MAT.enfoscado); caja(Q, 1.52, 2.48, y + 4.18, y + 4.25, 0, 0.06, '#a98664', MAT.enfoscado); }
+  // Manchas de revoco o de piedra a la vista con la forma de la foto, recortadas por los huecos (s0, s1, y0, y1) para no taparlos.
+  { const mancha = (s: number, y: number, w: number, a: number, k: number, d: number, huecos: number[][], lim: number[], pinta: (q: P2[], d: number) => void, am = 1) => {
+      const N = 64, onda = (i: number, n: number, o: number) => { const u = (i / N) * n, b = Math.floor(u), r = u - b, z = r * r * (3 - 2 * r); return azar(o + k * 37 + (b % n)) * (1 - z) + azar(o + k * 37 + ((b + 1) % n)) * z - 0.5; };
+      const borde: P2[] = Array.from({ length: N }, (_, i) => { const g = (i / N) * 6.2832, c = Math.cos(g), q = Math.sin(g), e = (1 + am * (0.3 * onda(i, 6, 900) + 0.22 * onda(i, 15, 1300) + 0.12 * onda(i, 32, 1700))) / Math.pow(Math.pow(Math.abs(c), 3) + Math.pow(Math.abs(q), 3), 1 / 3); return [s + c * w * e, y + q * a * e]; });
+      // El paramento libre, en rectángulos: entre canto y canto de hueco, y de cada tira lo que queda por encima y por debajo.
+      const xs = [lim[0], lim[1], ...huecos.flatMap((h) => [h[0], h[1]])].filter((v) => v >= lim[0] && v <= lim[1]).sort((p, q) => p - q);
+      const corta = (q: P2[], e: 0 | 1, v: number, sg: number) => { const o: P2[] = []; q.forEach((A, i) => { const B = q[(i + 1) % q.length], da = (A[e] - v) * sg, db = (B[e] - v) * sg; if (da >= 0) o.push(A); if (da * db < 0) { const f = da / (da - db); o.push([A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f]); } }); return o; };
+      for (let i = 0; i + 1 < xs.length; i++) { const x0 = xs[i], x1 = xs[i + 1]; if (x1 - x0 < 0.01) continue; let y0 = lim[2];
+        for (const h of [...huecos.filter((q) => q[0] < x1 - 0.005 && q[1] > x0 + 0.005).sort((p, q) => p[2] - q[2]), [0, 0, lim[3], lim[3]]]) { if (h[2] - y0 > 0.01) { let q = borde; for (const [e, v, g] of [[0, x0, 1], [0, x1, -1], [1, y0, 1], [1, h[2], -1]] as [0 | 1, number, number][]) q = corta(q, e, v, g); if (q.length > 2) pinta(q, d); } y0 = Math.max(y0, h[3]); } } };
+    // San Pedro 47: piedra anaranjada con revoco ocre en arco sobre la ventana baja, bandas claras en los huecos altos y cemento gris a la derecha (foto del Catastro)
+    { const P = frente([115.2, -116.8], [118.2, -123.7]), y = 6.26, L = [0.02, P.L - 0.02, y - 0.3, y + 5.2];
+      const H = [[1.42, 1.2, 1.04, 2.24], [3.57, 1.01, 0.19, 2.42], [6.74, 0.77, 1.02, 2.22], [3.53, 0.96, 3.72, 4.9], [6.57, 0.87, 3.72, 4.9], [3.57, 0.36, 2.52, 2.86]].map(([s, w, h0, h1]) => [s - w / 2 - 0.03, s + w / 2 + 0.03, y + h0 - 0.08, y + h1 + 0.03]);
+      ([[1.3, 1.5, 1.2, 1.6, '#cdb68e'], [3.5, 4.3, 0.95, 1.25, '#d6c19c'], [6.75, 4.5, 0.75, 0.9, '#d6c19c'], [5.95, 1.15, 0.9, 1.0, '#d0b48e'], [2.85, 1.3, 0.28, 1.3, '#cfb994'], [1.2, 0.2, 1.2, 0.45, '#a89d86'], [4.5, 2.7, 1.6, 0.26, '#a5a094'], [6.5, 3.0, 0.95, 0.68, '#a29e92']] as [number, number, number, number, string][])
+        .forEach(([s, h, w, a, c], k) => mancha(s, y + h, w, a, k, 0.008 + k * 0.0035, H, L, (q, d) => m.con(MAT.enfoscado, () => poli(P, q, d, c)))); }
+    // Tapia del 26 (parcela 1330107): piedra rojiza asomando entre las dos puertas y a la derecha del portón (foto del Catastro y Street View de abril de 2024)
+    { const P = frente([27.1, -61.5], [21.3, -64.3]), p = P.en(3.2, 0, 0.6), y = suelo(p[0], p[2]), H = [[0.05, 1.13, y - 1, y + 2.3], [3.45, 5.13, y - 1, y + 2.3]], L = [0.02, P.L - 0.02, y - 0.4, y + 2.1];
+      ([[2.35, 0.62, 1.0, 0.62, '#a27c5c'], [2.75, 1.2, 0.6, 0.42, '#a27c5c'], [5.8, 0.42, 0.62, 0.62, '#a27c5c'], [1.45, 0.25, 0.3, 0.3, '#a27c5c']] as [number, number, number, number, string][])
+        .forEach(([s, h, w, a, c], k) => mancha(s, y + h, w, a, k + 24, 0.258 + k * 0.003, H, L, (q, d) => { m.marco = { ox: P.x, oz: P.z, ux: P.ux, uz: P.uz, tipo: 2, L: P.L }; poli(P, q, d, c); m.marco = null; }, 1.5)); }
+  }
   // placas de las esquinas de la calle Real y del camino de la Soledad
   { const placa = (izq: P2, der: P2, s: number, h: number, l: string[], w: number, a: number, tam: number[]) => { const P = frente(izq, der), p = P.en(s, 0, 0.5), y = suelo(p[0], p[2]) + h; caja(P, s - w / 2, s + w / 2, y, y + a, 0.005, 0.035, '#2d3a80', MAT.plastico); caja(P, s - w / 2 + 0.03, s + w / 2 - 0.03, y + 0.03, y + a - 0.03, 0.03, 0.039, '#f2efe6', MAT.plastico); let q = y + a - 0.055; l.forEach((t, k) => { q -= tam[k]; texto(P, t, s, q, tam[k], 0.043, '#2d3a80'); q -= 0.03; }); };
     placa([-74.4, -52.4], [-63.5, -57.2], 0.75, 3, ['CALLE', 'REAL'], 0.52, 0.34, [0.075, 0.12]);

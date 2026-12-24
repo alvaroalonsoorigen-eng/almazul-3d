@@ -130,13 +130,13 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
         base *= 0.94 + 0.12 * nubes(q * 2.6 + 23.);
         vec3 debajo = mix(base * 0.72, vec3(0.31, 0.18, 0.1), 0.35);
         if (acabado < 4.5) {
-          // Hiladas de adobe medio tapadas por el barro: la junta se nota a ratos.
-          float hil = 0.13, vv = v + 0.025 * (ruido(q * vec2(1.6, 0.6)) - 0.5), fila = floor(vv / hil), uu = u + 0.36 * h21(vec2(fila, 2.));
-          vec2 id = vec2(floor(uu / 0.36), fila), f2 = vec2(fract(uu / 0.36) * 0.36, fract(vv / hil) * hil), bo = min(f2, vec2(0.36, hil) - f2);
-          float visto = smoothstep(0.4, 0.62, nubes(q * 0.8 + 41.)) * 0.85 + 0.1, lad = smoothstep(0.004, 0.022, min(bo.x, bo.y) + 0.008 * (ruido(q * 21.) - 0.5));
-          base *= mix(1., (0.9 + 0.18 * h21(id)) * mix(0.72, 1.02, lad), visto * nn);
-          vec2 gj = vec2(f2.x < 0.02 ? -1. : f2.x > 0.34 ? 1. : 0., f2.y < 0.02 ? -1. : f2.y > hil - 0.02 ? 1. : 0.);
-          s.rel = vec3(s.rel.xy + 0.28 * gj * visto * nn, s.rel.b); s.fuerza = 1.1;
+          // Hiladas de adobe medio tapadas por el barro: piezas de largo desigual, hilada torcida y junta ancha y blanda que solo se nota a ratos.
+          float hil = 0.13, vv = v + 0.05 * (ruido(q * vec2(1.3, 0.6)) - 0.5) + 0.014 * (ruido(q * vec2(7., 5.)) - 0.5), fila = floor(vv / hil), an = mix(0.28, 0.46, h21(vec2(fila, 5.))), uu = u + an * h21(vec2(fila, 2.)) + 0.035 * (ruido(q * vec2(3., 9.)) - 0.5);
+          vec2 id = vec2(floor(uu / an), fila), f2 = vec2(fract(uu / an) * an, fract(vv / hil) * hil), bo = min(f2, vec2(an, hil) - f2);
+          float visto = smoothstep(0.42, 0.68, nubes(q * 0.8 + 41.)) * 0.75 + 0.06, lad = smoothstep(0., 0.045, min(bo.x, bo.y) + 0.018 * (ruido(q * 17.) - 0.5));
+          base *= mix(1., (0.95 + 0.1 * h21(id)) * mix(0.84, 1.01, lad), visto * nn);
+          vec2 gj = vec2(smoothstep(0.035, 0., an - f2.x) - smoothstep(0.035, 0., f2.x), smoothstep(0.035, 0., hil - f2.y) - smoothstep(0.035, 0., f2.y));
+          s.rel = vec3(s.rel.xy + 0.13 * gj * visto * nn, s.rel.b); s.fuerza = 1.1;
         } else if (acabado > 5.5) {
           // Parches de cemento gris de borde irregular en la mitad baja.
           float kc = nubes(q * vec2(0.62, 0.85) + 3.) + 0.12 * (ruido(q * 5.) - 0.5) + mix(0.17, -0.2, smoothstep(0.6, 3.6, hp)), ce = smoothstep(0.52, 0.55, kc);
@@ -434,7 +434,7 @@ export function materialMuros(mats: Materiales, capa = 0) {
 
 // En el archivo único, `data-de` apunta a la copia ligera ya incrustada para no repetirla.
 const incrustado = (id: string): string | undefined => { const e = document.getElementById(id); return e?.dataset.de ? incrustado(e.dataset.de) : e?.textContent || undefined; };
-const ruta = (n: string) => incrustado('mat-' + n.replace(/\W/g, '-')) || `${import.meta.env.BASE_URL}mat/${n}`;
+const ruta = (n: string) => incrustado('mat-' + n.replace(/\W/g, '-')) || `${import.meta.env.BASE_URL}mat/${n}${import.meta.env.MARCA}`;
 
 async function imagen(n: string): Promise<HTMLImageElement> {
   return insiste(async () => { const i = new Image(); i.src = ruta(n); await i.decode(); return i; });

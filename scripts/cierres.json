@@ -212,28 +212,8 @@
   },
   {
    "p": [
-    21.3,
-    -64.3,
-    23.6,
-    -63.2
-   ],
-   "tipo": "encalada",
-   "alto": 2.4,
-   "color": "#a98f6d",
-   "remate": "teja",
-   "porton": "madera",
-   "porton_en": [
-    22.2,
-    -63.85
-   ],
-   "porton_w": 0.9,
-   "porton_h": 2,
-   "n": "Tapia de San Pedro 26, puerta pequeña (1330107). Alto y medidas de la puerta aproximados (foto del Catastro)."
-  },
-  {
-   "p": [
-    23.6,
-    -63.2,
+    24.8,
+    -62.61,
     27.1,
     -61.5
    ],
@@ -243,10 +223,30 @@
    "remate": "teja",
    "porton": "madera",
    "porton_en": [
-    25.2,
-    -62.4
+    26.57,
+    -61.76
    ],
-   "porton_w": 1.5,
+   "porton_w": 0.75,
+   "porton_h": 2,
+   "n": "Tapia de San Pedro 26, puerta pequeña (1330107). Alto y medidas de la puerta aproximados (foto del Catastro)."
+  },
+  {
+   "p": [
+    21.3,
+    -64.3,
+    24.8,
+    -62.61
+   ],
+   "tipo": "encalada",
+   "alto": 2.4,
+   "color": "#a98f6d",
+   "remate": "teja",
+   "porton": "madera",
+   "porton_en": [
+    23.24,
+    -63.37
+   ],
+   "porton_w": 1.35,
    "porton_h": 2,
    "n": "Tapia de San Pedro 26, puerta grande (1330107). Alto y medidas de la puerta aproximados (foto del Catastro)."
   },

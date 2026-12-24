@@ -319,7 +319,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const tipo = viejo && (TIPO[f.m] ?? 3) === 3 ? VIEJO : TIPO[f.m] ?? 3, tipo2 = f.m2 ? (viejo && f.m2 === 'r' ? VIEJO : TIPO[f.m2] ?? 3) : tipo;
     const yPiso = e.h1 + BAJA - 0.1;
     const tipoPiedra = f.pb === 2 ? 2 : 1;
-    const esquinas = !ruina && (f.q === 1 || f.m === 'm' || (!e.fachada && f.m === 'r' && rnd('q') < 0.12));
+    // Sillar en las esquinas, solo si la ficha lo pide (q: 1). Repasadas las fotos: las demás casas de piedra son de mampostería hasta el canto.
+    const esquinas = !ruina && f.q === 1;
     const esq = (r: P2[], a: number) => {
       const o = r[(a + r.length - 1) % r.length], p = r[a], q = r[(a + 1) % r.length];
       const u1 = Math.atan2(p[1] - o[1], p[0] - o[0]), u2 = Math.atan2(q[1] - p[1], q[0] - p[0]);
@@ -340,6 +341,9 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const cae = (p: P2, q: P2) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return Math.abs(((q[0] - p[0]) * k.tx + (q[1] - p[1]) * k.tz) / l) < 0.45; };
     const bordes = ext.map((p, a) => { const q = ext[(a + 1) % ext.length], v = nave || cu || cae(p, q) ? vuelo : Math.min(vuelo, 0.18); return { v, t: tramosDe(idx, p, q, v, ale) }; });
 
+    // Paredes que comparten plano con las del vecino: cada casa mete la suya 5 mm hacia dentro. En el mismo plano, las dos se pisaban y parpadeaban donde asoman sobre el tejado de al lado.
+    const meteDe = (i: number, r: P2[], k: number) => { const p = r[k], q = r[(k + 1) % r.length], en = (t: number): P2 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; return [0, 0.2, 0.4, 0.6, 0.8].some((t) => esMedianera(i, en(t), en(t + 0.2))) ? 0.005 : 0; };
+    const metes = ext.map((_, k) => meteDe(idx, ext, k));
     for (const anillo of [ext, ...huecos]) {
       for (let a = 0; a < anillo.length; a++) {
         const p = anillo[a], q = anillo[(a + 1) % anillo.length];
@@ -416,12 +420,21 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
           trozos = corte(corte(trozos, hq.s0), hq.s1);
         }
         const fuera: V3 = [uz, 0, -ux];
-        const q2 = anillo === ext && esquinas ? (esq(anillo, a) ? 10 : 0) + (esq(anillo, (a + 1) % anillo.length) ? 20 : 0) : 0;
-        // Sillar en las dos esquinas, solo si la ficha lo pide (q: 1): las fotos de las demás casas de piedra enseñan mampostería hasta el canto.
-        const qq = q2 === 30 && f.q !== 1 ? 0 : q2;
+        const qq = anillo === ext && esquinas ? (esq(anillo, a) ? 10 : 0) + (esq(anillo, (a + 1) % anillo.length) ? 20 : 0) : 0;
         // Cota de la calle en cada extremo: la suciedad del pie sigue la cuesta y no deja una franja oscura suelta.
         const gPie = suelo(p[0] + ux * 0.2 + uz * 0.6, p[1] + uz * 0.2 - ux * 0.6) + 0.1, gPie1 = suelo(q[0] - ux * 0.2 + uz * 0.6, q[1] - uz * 0.2 - ux * 0.6) + 0.1;
         let cima = (_: number) => ale;
+        const mete = anillo === ext ? metes[a] : 0, ex = -uz * mete, ez = ux * mete;
+        // Cada extremo llega a la línea ya metida de la pared contigua: así no queda rendija en las esquinas ni en los rincones.
+        const hasta = (k: number) => { if (anillo !== ext) return 0; const v0 = ext[k], v1 = ext[(k + 1) % ext.length], l = Math.hypot(v1[0] - v0[0], v1[1] - v0[1]) || 1, ix = -(v1[1] - v0[1]) / l, iz = (v1[0] - v0[0]) / l, den = ux * ix + uz * iz; return Math.abs(den) < 0.3 ? (mete > metes[k] ? 0.05 * (k === (a + 1) % ext.length ? 1 : -1) : 0) : (metes[k] - (ex * ix + ez * iz)) / den; };
+        // Donde la pared muere contra otra casa entra 2 cm en ella, para que el retranqueo del vecino no deje una rendija en el rincón.
+        // Casa vecina que sigue en línea y no está metida: la pared pasa 5 cm por detrás de la suya y tapa el escalón.
+        const sigue = (x: number, z: number, s: number) => mete > 0 && eds.some((o, i) => {
+          if (i === idx || esMonumento(o.id) || Math.abs(o.p[0] - x) > 90 || Math.abs(o.p[1] - z) > 90) return false;
+          const r = pares(o.p), px = x + ux * s * 0.06, pz = z + uz * s * 0.06;
+          return r.some((v, k) => { const w = r[(k + 1) % r.length], l = Math.hypot(w[0] - v[0], w[1] - v[1]) || 1, vx = (w[0] - v[0]) / l, vz = (w[1] - v[1]) / l, g = (px - v[0]) * vx + (pz - v[1]) * vz; return g > 0 && g < l && Math.abs(vx * uz - vz * ux) < 0.3 && vx * ux + vz * uz > 0 && Math.abs((px - v[0]) * vz - (pz - v[1]) * vx) < 0.03 && !meteDe(i, r, k); });
+        });
+        const entra = (x: number, z: number, s: number) => anillo === ext && !mete && eds.some((o, i) => i !== idx && !esMonumento(o.id) && Math.abs(o.p[0] - x) < 90 && Math.abs(o.p[1] - z) < 90 && dentro(x + ux * s * 0.06 + uz * 0.03, z + uz * s * 0.06 - ux * 0.03, o.p)) ? 0.02 : 0, en0 = entra(p[0], p[1], -1) ? -0.02 : sigue(p[0], p[1], -1) ? -0.05 : hasta((a - 1 + ext.length) % ext.length), en1 = entra(q[0], q[1], 1) ? 0.02 : sigue(q[0], q[1], 1) ? 0.05 : hasta((a + 1) % ext.length);
         const banda = (u: P2, w: P2, yu0: number, yw0: number, yu1: number, yw1: number, c: Color, tp: number) => {
           if (yu1 <= yu0 + 1e-3 && yw1 <= yw0 + 1e-3) return;
           m.marco = tp ? { ox: p[0], oz: p[1], ux, uz, tipo: tp, L, g: medianera ? undefined : gPie, g1: gPie1, alto: tp > 40 ? cima : undefined } : null;
@@ -432,7 +445,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
             const sa = xs[i], sb = xs[i + 1];
             if (sb - sa < 1e-4) continue;
             const ta = (sa - su) / (sw - su || 1), tb = (sb - su) / (sw - su || 1), mix = (x: number, y: number, t: number) => x + (y - x) * t;
-            const A = (y: number): V3 => [p[0] + ux * sa, y, p[1] + uz * sa], B = (y: number): V3 => [p[0] + ux * sb, y, p[1] + uz * sb];
+            const s0 = sa < 1e-3 ? sa + en0 : sa, s1 = sb > L - 1e-3 ? sb + en1 : sb;
+            const A = (y: number): V3 => [p[0] + ux * s0 + ex, y, p[1] + uz * s0 + ez], B = (y: number): V3 => [p[0] + ux * s1 + ex, y, p[1] + uz * s1 + ez];
             let ya = mix(yu0, yw0, ta), yb = mix(yu0, yw0, tb);
             const ta1 = mix(yu1, yw1, ta), tb1 = mix(yu1, yw1, tb), medio = (sa + sb) / 2;
             const tapa = (na: number, nb: number) => { if (na > ya + 1e-3 || nb > yb + 1e-3) m.quad(A(ya), B(yb), B(Math.max(yb, nb)), A(Math.max(ya, na)), c, fuera); };

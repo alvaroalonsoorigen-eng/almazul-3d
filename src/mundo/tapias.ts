@@ -153,13 +153,17 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
         m.quad(P(p0, v, ya + 0.08), P(p0, -v, ya + 0.08), P(p1, -v, yb + 0.08), P(p1, v, yb + 0.08), cRem, [0, 1, 0]);
         for (const s of [v, -v]) m.quad(P(p0, s, ya - 0.02), P(p1, s, yb - 0.02), P(p1, s, yb + 0.08), P(p0, s, ya + 0.08), cRem, [nx * Math.sign(s), 0, nz * Math.sign(s)]);
       } else if (remate === 'piedras') {
-        const nP = Math.max(1, Math.round(L / 0.45));
+        // La altura se decide en cada nudo y la comparten las dos piezas: el remate ondula con la pendiente, sin saltos.
+        const nP = Math.max(1, Math.round(L / 0.45)), hh = (i: number) => 0.13 + azar(id + 'r' + (acum + (i * L) / nP).toFixed(1)) * 0.08;
         for (let i = 0; i < nP; i++) {
-          const f0 = i / nP, f1 = (i + 1) / nP, r = azar(id + k + 'r' + i), hh = 0.12 + r * 0.14;
+          const f0 = i / nP, f1 = (i + 1) / nP, h0 = hh(i), h1 = hh(i + 1);
           const q0: [number, number] = [p0[0] + (p1[0] - p0[0]) * f0, p0[1] + (p1[1] - p0[1]) * f0], q1: [number, number] = [p0[0] + (p1[0] - p0[0]) * f1, p0[1] + (p1[1] - p0[1]) * f1];
           const y0 = ya + (yb - ya) * f0, y1 = ya + (yb - ya) * f1;
-          for (const s of [h, -h]) m.quad(P(q0, s * 0.9, y0), P(q1, s * 0.9, y1), P(q1, s * 0.7, y1 + hh), P(q0, s * 0.7, y0 + hh), cRem, [nx * Math.sign(s), 0.6, nz * Math.sign(s)]);
-          m.quad(P(q0, h * 0.7, y0 + hh), P(q0, -h * 0.7, y0 + hh), P(q1, -h * 0.7, y1 + hh), P(q1, h * 0.7, y1 + hh), cRem, [0, 1, 0]);
+          for (const s of [h, -h]) m.quad(P(q0, s * 0.9, y0), P(q1, s * 0.9, y1), P(q1, s * 0.7, y1 + h1), P(q0, s * 0.7, y0 + h0), cRem, [nx * Math.sign(s), 0.6, nz * Math.sign(s)]);
+          m.quad(P(q0, h * 0.7, y0 + h0), P(q0, -h * 0.7, y0 + h0), P(q1, -h * 0.7, y1 + h1), P(q1, h * 0.7, y1 + h1), cRem, [0, 1, 0]);
+          // Puntas cerradas.
+          if (i === 0 && k === 0) m.quad(P(q0, h * 0.9, y0), P(q0, -h * 0.9, y0), P(q0, -h * 0.7, y0 + h0), P(q0, h * 0.7, y0 + h0), cRem, [-ux, 0, -uz]);
+          if (i === nP - 1 && k === pts.length - 2) m.quad(P(q1, -h * 0.9, y1), P(q1, h * 0.9, y1), P(q1, h * 0.7, y1 + h1), P(q1, -h * 0.7, y1 + h1), cRem, [ux, 0, uz]);
         }
       }
     }
