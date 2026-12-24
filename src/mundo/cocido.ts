@@ -12,7 +12,7 @@ export type Pueblo = { mallas: Pieza[]; segs: Float32Array; cables: Float32Array
 
 async function lee(n: string): Promise<{ cab: Cabecera; b: Uint8Array }> {
   const id = 'coc-' + n.replace(/\W/g, '-'), dentro = document.getElementById(id)?.textContent;
-  const z = await baja(dentro ? 'data:application/octet-stream;base64,' + dentro : `${import.meta.env.BASE_URL}cocido/${n}`);
+  const z = await baja(dentro ? 'data:application/octet-stream;base64,' + dentro : `${import.meta.env.BASE_URL}cocido/${n}${import.meta.env.MARCA}`);
   const a = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), L = new DataView(a).getUint32(0, true);
   return { cab: JSON.parse(new TextDecoder().decode(new Uint8Array(a, 4, L))) as Cabecera, b: new Uint8Array(a, 4 + L) };
 }
@@ -56,7 +56,7 @@ export function cargarCelda(k: string): Promise<Pieza> {
     hilo.onerror = () => { sinHilo = true; for (const q of esperan.values()) q.mal(new Error('Sin hilo de carga')); esperan.clear(); };
     hilo.onmessage = ({ data }: MessageEvent<{ k: string; f: Ficha; l: Listas; error?: string }>) => { const q = esperan.get(data.k); esperan.delete(data.k); if (data.error) q?.mal(new Error(data.error)); else q?.ok(monta(data.f, data.l)); };
   }
-  return new Promise((ok, mal) => { esperan.set(k, { ok, mal }); hilo!.postMessage({ k, url: new URL(`${import.meta.env.BASE_URL}cocido/${n}`, location.href).href }); });
+  return new Promise((ok, mal) => { esperan.set(k, { ok, mal }); hilo!.postMessage({ k, url: new URL(`${import.meta.env.BASE_URL}cocido/${n}${import.meta.env.MARCA}`, location.href).href }); });
 }
 
 export function malla(p: Pieza, mat: Material, sombra: boolean): Mesh {

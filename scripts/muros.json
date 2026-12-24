@@ -146,12 +146,12 @@
  {
   "id": "colm1",
   "p": [
-   -19.4,
-   -173.6,
-   -18.7,
-   -169.9,
-   -12.2,
-   -168.2,
+   -19.38,
+   -174.15,
+   -18.72,
+   -169.15,
+   -12.1,
+   -168.05,
    -0.4,
    -166.3
   ],
@@ -161,11 +161,11 @@
   "remate": "teja",
   "porton": "verde",
   "porton_en": [
-   -19.1,
-   -171.9
+   -19.05,
+   -171.7
   ],
   "porton_w": 0.9,
-  "n": "Tapia de mampostería con puerta verde y escalones, a la derecha de Colmenas 54 (Street View, 2024)."
+  "n": "Tapia de mampostería con puerta verde y escalones, a la derecha de Colmenas 54 (Street View, 2024). Empieza dentro del muro de la casa (sin hueco) y sigue el lindero del Catastro."
  },
  {
   "id": "colm2",

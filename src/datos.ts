@@ -59,8 +59,8 @@ export async function cargarDatos(): Promise<Datos> {
   const dentroPagina = (id: string) => document.getElementById(id)?.textContent;
   const texto = dentroPagina('datos-pueblo'), b64 = dentroPagina('datos-terreno');
   const [json, bin] = texto && b64 ? [JSON.parse(texto) as Json, Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer] : await Promise.all([
-    baja(`${base}${import.meta.env.SSR ? 'data/pueblo.json' : 'cocido/pueblo.json'}`).then((b) => JSON.parse(new TextDecoder().decode(b)) as Json),
-    baja(`${base}data/terreno.bin`),
+    baja(`${base}${import.meta.env.SSR ? 'data/pueblo.json' : 'cocido/pueblo.json' + import.meta.env.MARCA}`).then((b) => JSON.parse(new TextDecoder().decode(b)) as Json),
+    baja(`${base}data/terreno.bin${import.meta.env.SSR ? '' : import.meta.env.MARCA}`),
   ]);
   const rejilla = (m: MetaRejilla): Rejilla => ({ ...m, v: new Int16Array(bin, m.offset, m.nx * m.nz) });
   const c = json.terreno.casco, oc = json.terreno.colorCasco;
