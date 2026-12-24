@@ -230,14 +230,19 @@ export function casa54(m: Malla, d: Malla, P: Pared, g: number, ale: number, cor
 export function lateral54(m: Malla, d: Malla, P: Pared, suelo: (s: number) => number, ale: number, pared: string) {
   const L = P.L, alto = suelo(-0.2) + 2.5, g0 = suelo(0.4), n = Math.max(1, Math.round(L / 0.52)), w = L / n;
   m.con(MAT.enfoscado, () => { revoco(m, P, g0, () => P.plano(m, -0.05, 0.9, g0 - 1, alto, 0.2, pared)); P.lamina(m, 0.9, g0 - 1, alto, 0, 0.2, pared); m.quad(P.en(-0.05, alto, 0), P.en(0.9, alto, 0), P.en(0.9, alto, 0.2), P.en(-0.05, alto, 0.2), pared, [0, 1, 0]); });
-  for (let i = 0; i < n; i++) {
-    const s = i * w, z = s < 0.88 ? 0.215 : 0.02, b = suelo(s + w / 2), e = Math.max(g0, Math.round((b - g0) / 0.31) * 0.31 + g0) + 0.93, b1 = s < 0.88 ? Math.min(0.92, s + w) : s + w;
-    d.con(MAT.enfoscado, () => { P.caja(d, s, b1, b - 0.8, e, 0, z, BALDOSA); });
-    d.con(MAT.liso, () => { for (let y = e; y > b + 0.03; y -= 0.31) P.plano(d, s, b1, y - 0.012, y, z + 0.004, LECHADA); P.plano(d, b1 - 0.012, b1, b - 0.02, e, z + 0.004, LECHADA); });
+  // Zócalo paralelo a la rasante, sin escalones, con las mismas tres hiladas que la fachada.
+  const g1 = suelo(L - 0.3), cota = (s: number) => g0 + ((g1 - g0) * Math.max(0, s - 0.4)) / (L - 0.7), nor: V3 = [P.nx, 0, P.nz];
+  const banda = (a: number, b: number, h0: number, h1: number, z: number, c: string) => d.quad(P.en(a, cota(a) + h0, z), P.en(b, cota(b) + h0, z), P.en(b, cota(b) + h1, z), P.en(a, cota(a) + h1, z), c, nor);
+  for (let i = 0; i < n; i++) for (const [a, b] of i * w < 0.92 && (i + 1) * w > 0.92 ? [[i * w, 0.92], [0.92, (i + 1) * w]] : [[i * w, (i + 1) * w]]) {
+    const z = a < 0.9 ? 0.215 : 0.02;
+    d.con(MAT.enfoscado, () => { banda(a, b, -0.8, 0.93, z, BALDOSA); d.quad(P.en(a, cota(a) + 0.93, 0), P.en(b, cota(b) + 0.93, 0), P.en(b, cota(b) + 0.93, z), P.en(a, cota(a) + 0.93, z), CANTO, [0, 1, 0]); if (b === 0.92) P.lamina(d, b, cota(b) - 0.8, cota(b) + 0.93, 0, z, BALDOSA); });
+    d.con(MAT.liso, () => { for (const h of [0.31, 0.62, 0.93]) banda(a, b, h - 0.012, h, z + 0.004, LECHADA); if (b !== 0.92) banda(b - 0.012, b, -0.02, 0.93, z + 0.004, LECHADA); });
   }
   d.con(MAT.liso, () => {
     const f = (a: number, b: number, y0: number, y1: number) => P.plano(d, a, b, y0, y1, 0.006, LLAGA);
-    f(0, L, g0 + 2.55, g0 + 2.566); for (let s = 2.9; s < L - 0.6; s += 2.9) { f(s, s + 0.016, suelo(s) + 0.95, ale - 0.02); }
+    // Paños del revoco a las mismas cotas que en la fachada, con las juntas verticales al tresbolillo.
+    for (const y of [2.55, 3.95]) f(0, L, g0 + y, g0 + y + 0.016);
+    for (let s = 2.9; s < L - 0.6; s += 2.9) { f(s, s + 0.016, cota(s) + 0.93, g0 + 2.55); f(s - 1.45, s - 1.434, g0 + 2.55, g0 + 3.95); f(s, s + 0.016, g0 + 3.95, ale - 0.02); }
   });
 }
 

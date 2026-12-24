@@ -21,7 +21,7 @@ export function centroSocial(m: Malla, d: Malla, P: Pared, g: number, ale: numbe
   const bajo = H(3.75, 7.3, 0.16, 2.95); cortes.push(bajo); cueva(bajo, 2.2, OCRE, OCRE);
   d.con(MAT.enfoscado, () => { caja(3.75, 7.3, -0.6, 0.16, 0, 0.12, '#a98f7a'); });
   P.plano(d, L - 6.9, L - 6.45, g + 1.75, g + 2.3, -2.18, NEGRO);
-  d.con(MAT.piedra, () => { for (let k = 0; k < 6; k++) caja(3.8 + k * 0.26, 5.4, 0.16 + k * 0.2, 0.36 + k * 0.2, -2.2, -1.25, LADRILLO); });
+  d.con(MAT.piedra, () => { for (let k = 0; k < 6; k++) caja(3.8 + k * 0.26, 5.4, 0.16 + k * 0.2, 0.36 + k * 0.2, -2.2, -1.25, '#8f705c'); });
   // terraza de la planta alta, con la cristalera oscura al fondo
   const sube = H(3.3, 7.2, SUELO, techo); cortes.push(sube); cueva(sube, 1.5, CREMA, CREMA);
   P.plano(d, L - 6.8, L - 4.65, g + SUELO, g + techo - 0.12, -1.47, '#33363a');
@@ -35,16 +35,22 @@ export function centroSocial(m: Malla, d: Malla, P: Pared, g: number, ale: numbe
   // ventana alta estrecha, entrepaño crema y machones de piedra
   const v = H(1.1, 1.98, 3.7, 5.35); cortes.push(v);
   ventanaR(m, d, P, v, { carp: NEGRO, pared: CREMA, prof: 0.16, sem: 11, metal: true, persiana: 0.12, colorPersiana: '#3a3a3c', alfeizar: CREMA });
-  const paño = (a: number, b: number, y0: number, y1: number) => P.plano(d, L - b, L - a, g + y0, g + y1, 0.02, PIEDRA);
-  d.con(MAT.piedra, () => { paño(0, 1.02, SUELO - 0.2, alto); paño(2.06, 3.0, SUELO, alto); });
+  const paño = (a: number, b: number, y0: number, y1: number) => { m.marco = { ox: P.x, oz: P.z, ux: P.ux, uz: P.uz, tipo: 2, L }; P.plano(m, L - b, L - a, g + y0, g + y1, 0.02, PIEDRA); m.marco = null; };
+  m.con(MAT.piedra, () => { paño(0, 1.02, SUELO - 0.2, alto); paño(2.06, 3.0, SUELO, alto); });
   d.con(MAT.enfoscado, () => { caja(1.02, 2.06, 1.75, 3.7, 0, 0.025, CREMA); caja(1.02, 2.06, 5.35, alto - 0.05, 0, 0.022, CREMA); caja(7.3, L, 0.2, 2.95, 0, 0.02, OCRE); });
+  // dos sillas rojas en el porche (vistas en 2024; número y sitio estimados)
+  d.con(MAT.plastico, () => { for (const [s, z] of [[5.75, -1.75], [6.45, -1.7]]) { const Y = 0.16; for (const a of [0, 0.38]) for (const b of [0, 0.38]) caja(s + a, s + a + 0.035, Y, Y + 0.43, z + b, z + b + 0.035, '#a32a2a'); caja(s, s + 0.415, Y + 0.43, Y + 0.46, z, z + 0.415, '#b83232'); caja(s, s + 0.415, Y + 0.46, Y + 0.88, z, z + 0.03, '#b83232'); } });
   // óculo de ladrillo, cuadro eléctrico, placa de la plaza y antena
   const disco = (s: number, y: number, r0: number, r: number, z: number, c: string) => { for (let k = 0; k < 24; k++) { const a = (k * Math.PI) / 12, b = a + Math.PI / 12, q = (t: number, e: number) => P.en(L - s + Math.cos(t) * e, g + y + Math.sin(t) * e, z); if (r0) d.quad(q(a, r0), q(b, r0), q(b, r), q(a, r), k % 2 ? c : '#91523b', [P.nx, 0, P.nz]); else d.tri(q(a, 0), q(a, r), q(b, r), c, [P.nx, 0, P.nz]); } };
   d.con(MAT.enfoscado, () => { disco(1.5, 1.2, 0, 0.27, 0.03, '#5a4a40'); disco(1.5, 1.2, 0.27, 0.42, 0.04, LADRILLO); });
   d.con(MAT.plastico, () => {
     caja(0.42, 0.95, 1.3, 1.95, 0, 0.06, '#aab0b0'); caja(1.35, 1.72, 2.85, 3.1, 0.025, 0.04, '#33407a'); caja(1.38, 1.69, 2.88, 3.07, 0.04, 0.045, '#efeee8');
-    disco(2.75, 5.45, 0, 0.36, 0.3, '#d9d8d2'); caja(2.7, 2.8, 5.4, 5.5, 0, 0.3, '#8d9296');
+    // parabólica cóncava sobre su brazo, con el receptor delante
+    { const N = 24, v = (k: number, r: number, z: number) => { const a = (k / N) * 6.2832; return P.en(L - 2.62 + Math.cos(a) * r, g + 5.3 + Math.sin(a) * r * 1.06, z + 0.1 * Math.sin(a) * r); }; for (let k = 0; k < N; k++) for (const [r0, z0, r1, z1] of [[0, 0.26, 0.2, 0.285], [0.2, 0.285, 0.37, 0.35]]) for (const e of [1, -1]) d.quad(v(k, r0, z0 - (e < 0 ? 0.006 : 0)), v(k + 1, r0, z0 - (e < 0 ? 0.006 : 0)), v(k + 1, r1, z1), v(k, r1, z1), e > 0 ? '#dcdbd6' : '#a9aaa8', [P.nx * e, 0, P.nz * e]); }
+    caja(2.59, 2.65, 5.22, 5.34, 0, 0.27, '#8d9296'); caja(2.605, 2.635, 4.93, 4.96, 0.3, 0.62, '#8d9296'); caja(2.58, 2.66, 4.95, 5.05, 0.58, 0.68, '#e4e3de');
+    // luminoso blanco y estrecho en bandera, a la derecha del balcón (sin rótulo: no se lee)
+    caja(7.5, 7.64, 4.35, 5.85, 0.14, 0.78, '#eeede8');
   });
-  // luminoso de esquina, sin marca
+  d.con(MAT.metal, () => { for (const y of [4.6, 5.6]) caja(7.54, 7.6, y, y + 0.04, 0, 0.16, '#8d9296'); });
   bajante(d, P, 0.12, g + 3, ale - 0.1, '#d8d2bd');
 }

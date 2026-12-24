@@ -14,13 +14,12 @@ export const PUEBLO: {
 } = {
   guia: './que-ver-en-almazul/',
   nombre: 'Almazul', clave: 'almazul', sub: 'Campo de Gómara, Soria', escudo: 'Emblema de Almazul 3D', creditoEscudo: 'El emblema es un dibujo propio de este proyecto, no el escudo oficial.',
-  saltos: 'la plaza Mayor, la iglesia, el frontón y otras calles',
+  saltos: 'la plaza Mayor, la iglesia y otras calles',
   inicio: { x: -101.5, z: -62.5, yaw: -62, pitch: 6 },
   lugares: [
     { nombre: 'Ayuntamiento', que: 'Plaza Mayor', x: -97.5, z: -66, yaw: -62, pitch: 9 },
     { nombre: 'Iglesia de Nuestra Señora de la Blanca', que: 'Torre, pórtico y atrio', x: -49.5, z: 8.5, yaw: -4, pitch: 19 },
     { nombre: 'Centro Social', que: 'Plaza Mayor', x: -96, z: -61, yaw: 57, pitch: 6 },
-    { nombre: 'Frontón', que: 'Junto a la iglesia', x: -27.5, z: 25.5, yaw: 12, pitch: 9 },
     { nombre: 'Parque infantil', que: 'Plaza Mayor', x: -92.5, z: -57.5, yaw: 108, pitch: 1 },
     { nombre: 'Calle las Colmenas, 54', que: 'Casa rosa de dos cuerpos', x: -37.2, z: -179.4, yaw: -92, pitch: 6 },
     { nombre: 'Pista deportiva', que: 'Calle las Colmenas', x: -119.5, z: -146, yaw: 75, pitch: 2 },
