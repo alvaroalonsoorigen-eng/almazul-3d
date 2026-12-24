@@ -1,0 +1,24 @@
+{
+ "name": "Almazul 3D",
+ "short_name": "Almazul 3D",
+ "description": "Pasea por Almazul (Soria) en 3D desde el móvil o el ordenador: plaza Mayor, Ayuntamiento, iglesia, frontón y calles. Gratis y sin instalar nada.",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#cfd9e2",
+ "theme_color": "#9c4f33",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

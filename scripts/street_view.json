@@ -1,0 +1,1541 @@
+{
+"1231723WM7013S_part1": {
+"frente": [
+-74.4,
+-52.4,
+-63.5,
+-57.2
+],
+"m": "r",
+"c": "#d9b48f",
+"k": "#7a6248",
+"kp": "#c9a184",
+"kc": "#6b5438",
+"pt": 3,
+"po": "metal",
+"gw": 2.3,
+"gh": 2.1,
+"no": 1,
+"e": "mal",
+"h": "V@2.4:1.2 P@6.2:1.1 G@8.7:2.3/V@5.4:1.1 V@9.1:1.1/v@2.8:0.5 v@6.4:0.5",
+"otras": [
+{
+"frente": [
+-78.6,
+-62.1,
+-74.4,
+-52.4
+],
+"h": "V@2.5:1.1 V@7.1:1.3/B@2.4:1.1 B@7.5:1.0"
+}
+],
+"n": "Portón blanco grisáceo. Revoco con desconchones grises en la parte baja. Lado de la plaza: un solo balcón corrido negro de unos 8.5 m para los dos huecos, y plataforma de hormigón con escalones delante."
+},
+"1230613WM7013S_part1": {
+"frente": [
+-60,
+-54.9,
+-52.5,
+-56.6
+],
+"m": "r",
+"c": "#d8c6b0",
+"zc": "#d6c49a",
+"zh": 1.1,
+"rc": "#ad622c",
+"k": "#4a3a30",
+"pt": 2,
+"no": 3,
+"h": "P@6.5:0.8",
+"otras": [
+{
+"frente": [
+-61.4,
+-62.1,
+-60,
+-54.9
+],
+"h": "v@3.4:0.9"
+}
+],
+"n": "Zócalo de piezas que imitan sillar. Lado del Castillo en revoco ocre claro, con el hastial a la vista."
+},
+"1230612WM7013S_part1": {
+"frente": [
+-52.5,
+-56.6,
+-41.1,
+-59.4
+],
+"m": "r",
+"c": "#d9cabb",
+"zc": "#d6c49a",
+"zh": 1.1,
+"rc": "#b87a35",
+"k": "#5a4636",
+"kp": "#e6e4de",
+"pt": 3,
+"kc": "#6e5a48",
+"no": 5,
+"h": "V@2.3:1.1 A@6.2:1.2 V@9.4:1.1/B@6.1:1.2 V@9.5:1.2/v@3.0:0.8 v@6.2:1.0 v@9.6:0.9",
+"n": "Sobre el tejado del nº 3 se ve el costado oeste, con balcón, ventanas y recercado naranja; no está en vistas-1.json."
+},
+"1230611WM7013S_part1": {
+"frente": [
+-41.1,
+-59.4,
+-35.2,
+-60.9
+],
+"m": "r",
+"c": "#d6b394",
+"zc": "#8d8a84",
+"zh": 0.5,
+"kp": "#c4a890",
+"pt": 3,
+"kc": "#6b5a45",
+"no": 7,
+"h": "V@0.6:1.2 P@4.0:1.2/V@1.9:1.0 V@3.0:1.1/v@2.8:0.6"
+},
+"1230610WM7013S_part2": {
+"frente": [
+-35.6,
+-62.3,
+-29.4,
+-63.5
+],
+"m": "r",
+"c": "#d6ae8c",
+"zc": "#8d8a84",
+"zh": 0.5,
+"kp": "#d2bba4",
+"pt": 3,
+"kc": "#5c4b3a",
+"no": 9,
+"h": "P@0.4:1.1 V@2.8:1.3/V@1.1:1.1 V@4.5:1.0/V@1.2:1.0 V@4.5:0.9"
+},
+"1230609WM7013S_part1": {
+"frente": [
+-29,
+-62.1,
+-18.8,
+-64.9
+],
+"m": "r",
+"c": "#cf9f78",
+"zc": "#7c8288",
+"zh": 1.1,
+"kp": "#4a2f24",
+"k": "#7d6450",
+"pt": 3,
+"no": 11,
+"h": "V@3.0:1.3 V@6.7:1.2 P@9.2:1.1/B@2.9:1.1 V@7.3:1.2/v@3.0:0.5 v@6.8:0.7",
+"n": "Persianas altas blancas, bajas marrones."
+},
+"1230608WM7013S_part1": {
+"frente": [
+-7.2,
+-68.9,
+-7.6,
+-77.3
+],
+"m": "r",
+"c": "#e4dccb",
+"zc": "piedra",
+"zh": 1.0,
+"k": "#3a4a42",
+"kp": "#dcdde0",
+"pt": 3,
+"rj": 1,
+"no": 13,
+"h": "R@1.4:0.9 P@3.8:1.2 R@7.0:1.0 R@9.5:1.0/V@1.3:0.9 B@3.9:1.1 B@7.0:1.1 V@9.6:1.0",
+"n": "Zócalo de mampostería. posiciones aproximadas."
+},
+"1330409WM7013S_part1": {
+"frente": [
+-2.4,
+-77.2,
+-1.4,
+-71.2
+],
+"m": "m",
+"m2": "r",
+"c": "#b98f68",
+"c2": "#cdb08c",
+"h": "P@2.1:1.1",
+"n": "Tapia y cobertizo de mampostería rematados con revoco.",
+"k": "#5c3a30",
+"pt": 1
+},
+"1330409WM7013S_part2": {
+"frente": [
+6.2,
+-72.9,
+11,
+-74
+],
+"m": "m",
+"c": "#b08a66",
+"h": "_",
+"n": "Hacia la calle es la misma tapia de mampostería, con trepadora por encima."
+},
+"1330408WM7013S_part1": {
+"frente": [
+11,
+-74,
+21.7,
+-76.4
+],
+"m": "r",
+"c": "#d6b08a",
+"zc": "#cfc6ba",
+"zh": 1.0,
+"rc": "#cfc8bb",
+"kp": "#7a4e36",
+"pt": 3,
+"kc": "#6b5a48",
+"no": 17,
+"ch": 1,
+"h": "V@1.7:1.2 P@4.2:1.4 V@7.0:1.2/B@1.8:1.2 V@4.3:1.2 B@7.0:1.1/v@1.9:0.8 v@4.6:0.8 v@7.1:0.8",
+"n": "Tres peldaños de ladrillo en la puerta."
+},
+"1330407WM7013S_part1": {
+"frente": [
+21.7,
+-76.4,
+28.8,
+-83.6
+],
+"m": "l",
+"c": "#cbb084",
+"k": "#a8763e",
+"pt": 0,
+"no": 19,
+"kp": "#e3ddd2",
+"zc": "piedra",
+"zh": 0.4,
+"otras": [
+{
+"frente": [
+28.8,
+-83.6,
+22.2,
+-94.1
+],
+"h": "G@0.5:3.5 R@6.6:1.2/V@2.4:0.7 V@3.8:0.7 V@6.7:1.1 V@8.8:1.0"
+}
+],
+"po": "metal",
+"gw": 3.5,
+"gh": 2.8,
+"n": "Porche con escalones a la izquierda (unos 4 m), puerta al fondo, ventana a la derecha y balcón volado curvo encima. Planta alta frontal no vista entera: sin h. Costado: posiciones aproximadas, el extremo izquierdo del portón queda cortado."
+},
+"1330406WM7013S_part2": {
+"frente": [
+30.1,
+-99.8,
+34.3,
+-102.8
+],
+"m": "m",
+"c": "#b0765a",
+"h": "_",
+"n": "Hastial ciego de piedra y adobe rojizo."
+},
+"1330419WM7013S_part1": {
+"frente": [
+38.4,
+-98.8,
+42.5,
+-104.3
+],
+"m": "m",
+"c": "#b07a5c",
+"e": "mal",
+"h": "v@3.7:0.5",
+"otras": [
+{
+"frente": [
+34.6,
+-102.5,
+38.4,
+-98.8
+],
+"h": "P@1.0:1.0"
+}
+],
+"k": "#5a3a2a",
+"pt": 1
+},
+"1330404WM7013S_part1": {
+"frente": [
+42.5,
+-104.3,
+45,
+-107.8
+],
+"m": "m",
+"c": "#b0775a",
+"e": "ruina",
+"h": "V",
+"n": "Ruina sin tejado, ventana con celosía de madera; posición aproximada."
+},
+"1330403WM7013S_part1": {
+"frente": [
+50.5,
+-114.3,
+54.8,
+-118.3
+],
+"m": "m",
+"c": "#c09078",
+"e": "mal",
+"k": "#a39483",
+"pt": 1,
+"h": "P@0.7:1.0 V@3.1:0.8"
+},
+"1331704WM7013S_part3": {
+"frente": [
+58.5,
+-121.9,
+67.1,
+-134.2
+],
+"m": "r",
+"c": "#e3cb95",
+"zc": "#a08a68",
+"zh": 0.9,
+"rc": "#d9b26e",
+"k": "#6a4228",
+"kp": "#e0d0bc",
+"pt": 1,
+"h": "V P _ V/V V _ V",
+"n": "Entre la puerta y la ventana derecha hay otra ventana a media altura, entre plantas (hueco de escalera). Orden seguro, reparto aproximado."
+},
+"1331704WM7013S_part1": {
+"frente": [
+67.1,
+-134.2,
+70.1,
+-139.8
+],
+"m": "r",
+"c": "#d8b06c",
+"po": "metal",
+"gw": 2.2,
+"gh": 2.4,
+"k": "#b9aa94",
+"h": "G@0.3:2.2 v@3.6:0.6",
+"n": "posiciones aproximadas"
+},
+"1331708WM7013S_part1": {
+"frente": [
+66.7,
+-142.2,
+63.6,
+-144.4
+],
+"m": "m",
+"m2": "l",
+"c": "#a9765a",
+"c2": "#b56f4c",
+"h": "_",
+"n": "Costado ciego que da al solar.",
+"otras": [
+{
+"frente": [
+65.4,
+-150.2,
+69.1,
+-153.8
+],
+"h": "_"
+}
+]
+},
+"1230708WM7013S_part2": {
+"frente": [
+-57.8,
+-50.5,
+-61.6,
+-49.8
+],
+"m": "m",
+"c": "#b98a66",
+"rc": "piedra",
+"rj": 1,
+"h": "R@1.7:0.8/V@1.8:0.8/v@2.0:0.5",
+"n": "Misma piedra que Soledad 1; tres filas de huecos."
+},
+"1230708WM7013S_part1": {
+"frente": [
+-48.9,
+-45.4,
+-58.9,
+-43.6
+],
+"m": "r",
+"c": "#a5835f",
+"k": "#6e5a48",
+"kp": "#8a7466",
+"rc": "#ddd6ca",
+"pt": 3,
+"kc": "#8c6a42",
+"rj": 1,
+"no": 2,
+"e": "mal",
+"h": "V@2.2:0.9 R@3.5:0.9 P@5.5:0.8 V@7.0:0.8/V@1.9:0.8 V@6.0:0.9",
+"n": "OJO: la fachada real está en la línea de la calle, aprox. de [-49.9,-52.3] a [-57.8,-50.5] (8.1 m), no en el frente retranqueado del Catastro. Las posiciones de h son sobre esa línea real."
+},
+"1330101WM7013S_part1": {
+"frente": [
+-9,
+-57.9,
+-17.3,
+-55.3
+],
+"m": "m",
+"m2": "r",
+"c": "#a9825f",
+"c2": "#cf8560",
+"rc": "#ddd8d0",
+"k": "#8a5a38",
+"h": "P@1.7:1.1/V@1.4:1.2 v@3.4:0.8/v@3.5:0.9",
+"n": "La planta baja es piedra vista; el lado derecho del frente es ciego."
+},
+"1330102WM7013S_part2": {
+"frente": [
+-5.3,
+-59,
+-9,
+-57.9
+],
+"m": "r",
+"c": "#d3c2ab",
+"rj": 1,
+"kp": "#4c6a55",
+"e": "mal",
+"h": "R@1.6:1.1/V@1.1:0.6"
+},
+"1330103WM7013S_part2": {
+"frente": [
+4.3,
+-59.6,
+-2.5,
+-55.9
+],
+"m": "r",
+"c": "#d8cbb2",
+"zc": "#8c3a3c",
+"zh": 0.7,
+"k": "#1f6b3a",
+"pt": 2,
+"po": "metal",
+"gw": 2.7,
+"gh": 2.3,
+"h": "P@1.0:1.0 G@2.7:2.7 P@6.0:1.1/V@1.1:0.9 V@3.7:0.9 V@6.3:0.7/v@1.3:0.7 v@3.7:0.7 v@6.6:0.5",
+"n": "La puerta de la derecha, en el retranqueo, es gris azulada; las otras, verdes."
+},
+"1330104WM7013S_part2": {
+"frente": [
+9.6,
+-62.6,
+4.3,
+-59.6
+],
+"m": "r",
+"c": "#dccfb0",
+"zc": "#a5452f",
+"zh": 0.7,
+"k": "#56615c",
+"kp": "#5a3a2c",
+"pt": 2,
+"rj": 1,
+"no": 20,
+"h": "R@0.5:0.8 P@2.1:0.9 R@3.7:0.8/V@0.5:0.8 V@3.7:0.8/v@0.5:0.35 v@0.95:0.35 v@3.7:0.35 v@4.15:0.35",
+"n": "Los cuatro huecos altos son óculos redondos, en dos parejas, con conchas en relieve."
+},
+"1330105WM7013S_part1": {
+"frente": [
+16.8,
+-65,
+12.2,
+-64.1
+],
+"m": "r",
+"c": "#e0d4bf",
+"zc": "#a5583f",
+"zh": 0.7,
+"rc": "#a8694c",
+"k": "#5a3d2e",
+"pt": 3,
+"h": "V@1.0:0.5 V@3.0:1.0/V@0.7:0.6 V@2.6:1.3/v@3.4:0.7",
+"otras": [
+{
+"frente": [
+12.2,
+-64.1,
+9.6,
+-62.6
+],
+"h": "P@1.7:0.9"
+}
+],
+"n": "Adornos en relieve en forma de abanico bajo el alero. La puerta está en el tramo corto de la derecha."
+},
+"1330519WM7013S_part1": {
+"frente": [
+26.4,
+-67,
+35.3,
+-62.5
+],
+"m": "s",
+"c": "#c4a578",
+"k": "#6a4028",
+"kp": "#6a4028",
+"al": "madera",
+"zc": "#54404a",
+"zh": 0.7,
+"h": "H@0.5:1.3 H@2.3:1.2 V@6.0:1.6/V@0.8:1.0 V@2.4:1.0 B@4.0:4.3/V V V V",
+"otras": [
+{
+"frente": [
+26.4,
+-67,
+35.3,
+-62.5
+],
+"h": "V V V/V V V/V V V"
+}
+],
+"n": "Los dos H son arcos de medio punto de un porche. Galería cubierta con tejadillo y barandilla en la primera planta. Jardinera de piedra al pie. posiciones aproximadas.",
+"rc": "piedra"
+},
+"1330520WM7013S_part1": {
+"frente": [
+35,
+-82.4,
+30.1,
+-74.7
+],
+"m": "m",
+"m2": "r",
+"c": "#a88462",
+"c2": "#d08a66",
+"k": "#8a4a28",
+"kp": "#3c3230",
+"pt": 0,
+"rj": 1,
+"h": "R@0.2:1.1 P@3.1:1.5 R@6.2:1.2/V@0.1:1.2 B@3.2:1.4 V@6.2:1.2/v@3.4:1.0 v@6.5:0.8",
+"n": "El posible ventanuco alto de la izquierda no se pudo ver. posiciones aproximadas."
+},
+"1330521WM7013S_part1": {
+"frente": [
+44.9,
+-97,
+35.4,
+-83
+],
+"m": "r",
+"c": "#dcd2c8",
+"po": "metal",
+"k": "#1f4a38",
+"gw": 5.8,
+"gh": 4.8,
+"h": "v@2.5:0.8 G@7.0:5.8",
+"n": "Nave. Portón verde de chapa con paños translúcidos arriba y puerta peatonal. posiciones aproximadas."
+},
+"1330522WM7013S_part1": {
+"frente": [
+52.3,
+-107.1,
+45.5,
+-98
+],
+"m": "r",
+"c": "#b48a58",
+"po": "metal",
+"k": "#9c3a36",
+"gw": 6.0,
+"gh": 4.4,
+"h": "G@2.5:6.0",
+"n": "Nave con hastial a la calle, portón rojo corredero con puerta peatonal. posiciones aproximadas."
+},
+"1330511WM7013S_part1": {
+"frente": [
+61.4,
+-117.7,
+51.7,
+-108.2
+],
+"m": "m",
+"c": "#ab6f50",
+"c2": "#b46f50",
+"e": "mal",
+"k": "#7a6a58",
+"rj": 1,
+"h": "R@3.4:0.8 R@8.4:0.9/v@5.9:0.7",
+"n": "Parte alta de adobe rojizo, no entramado. posiciones aproximadas."
+},
+"1330523WM7013S_part1": {
+"frente": [
+69.5,
+-128.7,
+61.6,
+-117.6
+],
+"m": "r",
+"m2": "l",
+"c": "#a87c50",
+"c2": "#b8683f",
+"po": "metal",
+"k": "#24305e",
+"gw": 3.2,
+"gh": 3.4,
+"h": "G@9.8:3.2/v@2.8:0.8",
+"n": "Hastial de ladrillo hueco y macizo sobre muro de barro y piedra; portón y trampilla alta azules. posiciones aproximadas."
+},
+"1330524WM7013S_part1": {
+"frente": [
+72.1,
+-134.2,
+70.3,
+-129.9
+],
+"m": "r",
+"m2": "l",
+"c": "#a87c50",
+"c2": "#b8683f",
+"k": "#24305e",
+"pt": 2,
+"no": 40,
+"h": "V@0.8:0.8 P@3.1:1.1"
+},
+"1330525WM7013S_part1": {
+"frente": [
+82.3,
+-153.7,
+72.1,
+-134.2
+],
+"m": "m",
+"m2": "r",
+"c": "#7f6a54",
+"c2": "#b08a5c",
+"h": "_",
+"e": "mal",
+"n": "Nave ciega, con una puerta tapiada hacia el norte. En el costado norte hay un portón de chapa turquesa."
+},
+"1230701WM7013S_part1": {
+"solar": true
+},
+"1230702WM7013S_part1": {
+"solar": true
+},
+"1230703WM7013S_part1": {
+"solar": true
+},
+"1230703WM7013S_part2": {
+"solar": true
+},
+"1230703WM7013S_part3": {
+"solar": true
+},
+"1230704WM7013S_part1": {
+"solar": true
+},
+"1230705WM7013S_part2": {
+"solar": true
+},
+"1230704WM7013S_part2": {
+"solar": true
+},
+"1230705WM7013S_part1": {
+"solar": true
+},
+"1230707WM7013S_part1": {
+"frente": [
+-69.7,
+-47.9,
+-67.1,
+-40.6
+],
+"m": "m",
+"c": "#b98a66",
+"rc": "piedra",
+"q": 1,
+"k": "#3f6a4c",
+"kp": "#4f7a5a",
+"pt": 3,
+"kc": "#b99a78",
+"rj": 1,
+"h": "R@2.5:1.0 P@5.9:1.2/B@2.4:1.1 B@5.9:1.2/v@2.7:0.7 v@6.3:0.7",
+"otras": [
+{
+"frente": [
+-67.1,
+-40.6,
+-65.3,
+-35.9
+],
+"h": "R@2.4:1.0/B@2.2:1.1"
+},
+{
+"frente": [
+-61.6,
+-49.8,
+-69.7,
+-47.9
+],
+"h": "v@1.5:1.2"
+}
+],
+"n": "El ventanuco de la calle Real es apaisado con marco de piedra."
+},
+"1230706WM7013S_part2": {
+"frente": [
+-65.3,
+-35.9,
+-62,
+-27.1
+],
+"m": "m",
+"m2": "r",
+"c": "#a87a5c",
+"c2": "#d8d0c4",
+"n": "Vista de lado: planta alta pintada con dos balcones y un ventanuco. No se vio entera: sin h."
+},
+"1229414WM7018S_part1": {
+"frente": [
+-104.8,
+-35.9,
+-111.3,
+-32.9
+],
+"m": "r",
+"c": "#dccb9c",
+"zc": "#c39464",
+"zh": 0.8,
+"kp": "#e4e2dc",
+"h": "V@1.7:1.2",
+"n": "Tejado a varias aguas de teja marrón."
+},
+"1229415WM7013S_part1": {
+"frente": [
+-97.8,
+-39,
+-104.8,
+-35.9
+],
+"m": "r",
+"c": "#b98d6c",
+"rc": "piedra",
+"q": 1,
+"zc": "piedra",
+"zh": 0.8,
+"k": "#4a3028",
+"kp": "#4a3028",
+"pt": 2,
+"h": "v@0.9:0.5 P@2.3:1.2 V@4.8:0.9/B@2.5:0.9 B@4.9:1.0/v@2.6:0.7 v@5.0:0.7",
+"n": "Recercados y esquinas de piedra irregular clara."
+},
+"1229401WM7013S_part3": {
+"frente": [
+-86,
+-44.3,
+-97.8,
+-39
+],
+"m": "r",
+"c": "#ece9e4",
+"rc": "piedra",
+"q": 1,
+"kp": "#b5803c",
+"rj": 1,
+"al": "madera",
+"ch": 1,
+"h": "R@1.2:0.9 R@4.5:1.3 R@7.1:1.3 R@9.8:1.2/V@1.2:0.9 B@4.8:1.1 V@7.2:1.2 B@9.9:1.1",
+"otras": [
+{
+"frente": [
+-80.7,
+-40.5,
+-86,
+-44.3
+],
+"h": "v@0.7:0.8 R@2.9:0.6 R@4.3:1.0/v@0.7:0.8 V@2.9:0.6 V@4.3:0.9"
+}
+],
+"n": "En Street View se ven tres columnas del frente largo; la primera de la izquierda (reja y ventana) sale de la foto oficial del Catastro, con posición aproximada. Esa foto muestra también dos buhardillas en el tejado. Zócalo de sillar.",
+"zc": "#c2b096",
+"zh": 1.2
+},
+"1229401WM7013S_part1": {
+"frente": [
+-75.8,
+-37,
+-80.7,
+-40.5
+],
+"m": "r",
+"c": "#e6e2da",
+"rc": "piedra",
+"k": "#26282a",
+"pt": 2,
+"rj": 1,
+"h": "R@0.7:1.5 P@3.7:1.3",
+"n": "Encima, terraza con barandilla de hierro."
+},
+"1229401WM7013S_part2": {
+"frente": [
+-67.7,
+-28.3,
+-75.8,
+-37
+],
+"m": "b",
+"c": "#e2ddd2",
+"po": "metal",
+"k": "#d5dad9",
+"n": "Bloque pintado de blanco con portón metálico claro en la mitad izquierda; tamaño sin medir con fiabilidad."
+},
+"1231724WM7013S_part1": {
+"frente": [
+-97,
+-86.2,
+-93.1,
+-79.3
+],
+"m": "r",
+"c": "#ddcfa3",
+"zc": "#77747c",
+"zh": 0.5,
+"rc": "#6c6872",
+"k": "#d8dad8",
+"pt": 3,
+"kc": "#2f4a40",
+"no": 8,
+"h": "V@2.2:1.0 P@4.1:1.3/B@4.1:1.2"
+},
+"1231706WM7013S_part2": {
+"frente": [
+-29.2,
+-137.8,
+-30.2,
+-141.1
+],
+"m": "r",
+"c": "#e0d8c8",
+"c2": "#eceae6",
+"rc": "#d9b98c",
+"kp": "#5c3a2c",
+"zc": "piedra",
+"zh": 0.4,
+"rj": 1,
+"h": "R/V",
+"n": "Franja ocre entre plantas; contraventanas marrones."
+},
+"1231706WM7013S_part3": {
+"frente": [
+-30.2,
+-141.1,
+-31.7,
+-145.7
+],
+"m": "r",
+"c": "#e0d8c8",
+"c2": "#eceae6",
+"kp": "#5c3a2c",
+"n": "Vista muy de lado: puerta abajo y ventana con contraventana arriba. Sin h."
+},
+"1231708WM7013S_part1": {
+"frente": [
+-29,
+-130.5,
+-36.3,
+-131.2
+],
+"m": "r",
+"c": "#cbbda6",
+"n": "Solo se ve el costado norte, tapado en parte por la tapia del nº 27. Sin h."
+},
+"1331104WM7013S_part1": {
+"frente": [
+-27.4,
+-145.3,
+-25.9,
+-139.5
+],
+"m": "r",
+"c": "#ddd6cc",
+"h": "_",
+"n": "Pared encalada ciega con remate de teja roja."
+},
+"1330119WM7012N_part1": {
+"frente": [
+-22.5,
+-5.2,
+-12.8,
+-6.8
+],
+"m": "r",
+"m2": "l",
+"c": "#e9e8e6",
+"c2": "#b98a5c",
+"k": "#4a3428",
+"zc": "#4a4242",
+"zh": 0.8,
+"pt": 0,
+"po": "metal",
+"gw": 3.0,
+"gh": 2.7,
+"no": "1",
+"ch": 1,
+"h": "G@3.8:3.0 P@6.9:0.8 v@8.6:0.5/M@1.6:2.4 V@6.2:1.0"
+},
+"1330118WM7012N_part1": {
+"frente": [
+-12.8,
+-6.8,
+-8.7,
+-8.7
+],
+"m": "r",
+"c": "#e9e8e6",
+"zc": "#4a4242",
+"zh": 0.8,
+"h": "V@1.7:0.9"
+},
+"1330118WM7012N_part2": {
+"frente": [
+-2.8,
+-11.4,
+-0.3,
+-13
+],
+"m": "r",
+"c": "#ebeae8",
+"zc": "#4a4242",
+"zh": 0.6,
+"h": "_"
+},
+"1330117WM7013S_part1": {
+"frente": [
+-0.3,
+-13,
+3.6,
+-15.7
+],
+"m": "m",
+"m2": "r",
+"c": "#b07a5a",
+"c2": "#b9a78e",
+"k": "#6b4a35",
+"po": "madera",
+"gw": 2.5,
+"gh": 2.4,
+"e": "mal",
+"no": "5",
+"h": "G@2.5:2.5/V@2.7:1.1"
+},
+"1330116WM7013S_part1": {
+"frente": [
+6,
+-17.4,
+9.8,
+-20.3
+],
+"m": "m",
+"c": "#b5714c",
+"k": "#8a6a4c",
+"e": "ruina",
+"pt": 1,
+"no": "7"
+},
+"1329307WM7012N_part1": {
+"frente": [
+-7.8,
+-2.6,
+-15.3,
+-0.1
+],
+"m": "r",
+"c": "#cf8a50",
+"k": "#3b2a22",
+"zc": "piedra",
+"zh": 1.0,
+"rj": 1,
+"h": "R@1.5:1.2/V@1.8:1.1/v@1.9:0.5"
+},
+"1329306WM7012N_part2": {
+"frente": [
+-14,
+4.1,
+-18.3,
+5.2
+],
+"m": "r",
+"m2": "l",
+"c": "#dedfe2",
+"c2": "#8f6248",
+"h": "_/_"
+},
+"1329301WM7012N_part1": {
+"frente": [
+8.6,
+-6.6,
+0.8,
+-5.6
+],
+"m": "r",
+"c": "#c98752",
+"k": "#4a332a",
+"zc": "piedra",
+"zh": 1.2,
+"ch": 1,
+"al": "madera",
+"po": "persiana",
+"gw": 2.5,
+"gh": 2.2,
+"h": "G@2.2:2.5 V@4.7:1.4"
+},
+"1329301WM7012N_part3": {
+"frente": [
+0.8,
+-5.6,
+-2.6,
+-4.2
+],
+"m": "r",
+"c": "#c98752",
+"zc": "piedra",
+"zh": 0.9,
+"h": "_"
+},
+"1329404WM7012N_part4": {
+"frente": [
+21.7,
+-16.3,
+15.7,
+-14.4
+],
+"m": "r",
+"c": "#c2ab90",
+"zc": "#7d7873",
+"zh": 1.2,
+"h": "_/_/_",
+"otras": [
+{
+"frente": [
+15.7,
+-14.4,
+20.1,
+-5.1
+],
+"h": "P@3.5:1.1 V@6.7:1.0/V@3.0:0.7 V@6.3:0.8/V@2.6:0.7 V@5.7:0.8"
+}
+]
+},
+"1329405WM7012N_part1": {
+"frente": [
+30.2,
+-19.3,
+23.6,
+-17
+],
+"m": "m",
+"c": "#a5704f",
+"k": "#7f9cc0",
+"ch": 1,
+"e": "mal",
+"no": "10",
+"pt": 2,
+"h": "P@2.7:0.8 v@3.5:0.4 v@6.4:0.4/V@2.5:0.8 V@4.8:0.6 v@6.5:0.5"
+},
+"1329406WM7012N_part1": {
+"frente": [
+37.6,
+-21.7,
+30.2,
+-19.3
+],
+"m": "r",
+"c": "#d6c8b6",
+"k": "#d9dcdf",
+"zc": "piedra",
+"zh": 1.1,
+"rc": "#a9a7a5",
+"pt": 2,
+"h": "P@4.2:1.1/V@4.1:0.8"
+},
+"1329401WM7012N_part1": {
+"frente": [
+42,
+-22.1,
+37.6,
+-21.7
+],
+"k": "#2f6b48",
+"po": "metal"
+},
+"1330113WM7013S_part1": {
+"frente": [
+24.5,
+-29.1,
+31.2,
+-32.8
+],
+"m": "m",
+"m2": "r",
+"c": "#ab7250",
+"c2": "#dcdcdd",
+"k": "#3a2f2c",
+"pt": 2,
+"no": "13",
+"h": "P@5.8:0.9/V@3.6:1.0"
+},
+"1330114WM7013S_part2": {
+"frente": [
+17.7,
+-25,
+20.7,
+-26.7
+],
+"m": "r",
+"c": "#a88a6c",
+"k": "#7f8a3c",
+"po": "metal",
+"no": "11",
+"h": "G"
+},
+"1330112WM7013S_part2": {
+"frente": [
+31.2,
+-32.8,
+39.9,
+-38.5
+],
+"m": "r",
+"c": "#cfccc6",
+"k": "#1f7044",
+"zc": "#a9a59f",
+"zh": 0.9,
+"po": "metal",
+"gw": 3.8,
+"h": "V@1.9:0.9:2.0 G@6.6:3.8"
+},
+"1330111WM7013S_part3": {
+"frente": [
+39.9,
+-38.5,
+53,
+-47.2
+],
+"m": "r",
+"c": "#e2e0dc",
+"k": "#5a4a40"
+},
+"1330701WM7013S_part2": {
+"frente": [
+43.7,
+-36.4,
+49.1,
+-24.7
+],
+"m": "r",
+"c": "#d3b374",
+"k": "#3a2a24",
+"zc": "#6e3c34",
+"zh": 0.7,
+"rj": 1,
+"h": "R@2.5:2.1 P@5.0:0.9 P@6.8:1.4 R@10.4:1.4/B@2.6:1.1 B@6.9:1.1 V@10.7:1.0/v@4.1:0.3 v@6.9:0.6 v@10.8:0.6",
+"otras": [
+{
+"frente": [
+60.1,
+-41.3,
+58.3,
+-44.6
+],
+"h": "R@1.8:0.9/V@1.8:0.9"
+}
+]
+},
+"1330110WM7013S_part1": {
+"frente": [
+53,
+-47.2,
+56,
+-52.2
+],
+"m": "r",
+"c": "#d8bfa6",
+"zc": "#9a4a42",
+"zh": 0.7,
+"h": "_",
+"otras": [
+{
+"frente": [
+56,
+-52.2,
+40.6,
+-56.5
+],
+"h": "V@7.6:0.7 v@12.0:0.6"
+}
+]
+},
+"1330109WM7013S_part1": {
+"frente": [
+40.6,
+-56.5,
+34.9,
+-58.1
+],
+"m": "r",
+"c": "#e6e5e3",
+"k": "#5a4034",
+"zc": "#d3a65a",
+"zh": 0.7,
+"po": "basculante",
+"gw": 3.6,
+"gh": 2.4,
+"h": "G@3.8:3.6"
+},
+"1330108WM7013S_part1": {
+"frente": [
+32.2,
+-58.9,
+27.1,
+-61.5
+],
+"m": "m",
+"m2": "r",
+"c": "#c9a672",
+"c2": "#ebebee",
+"k": "#5a3a28",
+"rc": "piedra",
+"pt": 1,
+"no": "28"
+},
+"1330518WM7013S_part1": {
+"frente": [
+35.3,
+-62.5,
+45.1,
+-60.9
+],
+"m": "m",
+"c": "#a5604a",
+"e": "mal"
+},
+"1330516WM7013S_part1": {
+"frente": [
+55.4,
+-59.2,
+60.4,
+-58.1
+],
+"m": "r",
+"c": "#e6e5e4",
+"k": "#a88a62",
+"kp": "#b09a86",
+"zc": "#aeb6c2",
+"zh": 0.7,
+"ch": 1,
+"pt": 2,
+"no": "27",
+"h": "V@1.6:1.4 P@3.8:0.8"
+},
+"1330515WM7013S_part1": {
+"frente": [
+60.4,
+-58.1,
+67.5,
+-57
+],
+"m": "r",
+"c": "#b89c7e",
+"k": "#c9c3ae",
+"po": "metal",
+"gw": 2.3,
+"gh": 2.8,
+"no": "29",
+"h": "G@2.8:2.3"
+},
+"1430204WM7013S_part1": {
+"frente": [
+69.6,
+-52.2,
+68,
+-47.9
+],
+"m": "r",
+"c": "#e8e8ea",
+"k": "#2f7a4a",
+"po": "metal",
+"gw": 4.0,
+"gh": 3.2,
+"h": "G@2.2:4.0",
+"otras": [
+{
+"frente": [
+80.2,
+-66.5,
+69.6,
+-52.2
+],
+"h": "_"
+}
+]
+},
+"1330504WM7013S_part1": {
+"frente": [
+121.1,
+-130.3,
+124.1,
+-136.8
+],
+"m": "m",
+"c": "#b0714e",
+"k": "#8a7460",
+"pt": 1,
+"h": "P@3.5:1.3 v@5.6:0.5/v@3.7:0.6"
+},
+"1330505WM7013S_part1": {
+"frente": [
+118.2,
+-123.7,
+121.1,
+-130.3
+],
+"m": "m",
+"c": "#b0714e",
+"k": "#8a7460",
+"pt": 1,
+"h": "P@2.7:1.3 v@5.7:0.7/v@2.8:0.8"
+},
+"1330506WM7013S_part2": {
+"frente": [
+115.2,
+-116.8,
+118.2,
+-123.7
+],
+"m": "r",
+"c": "#d2b7a6",
+"k": "#6fb096",
+"e": "mal",
+"h": "V@1.4:1.2 P@3.7:0.9 V@6.9:0.6/B@3.8:1.1 V@7.0:0.8"
+},
+"1330507WM7013S_part1": {
+"frente": [
+110.9,
+-110.8,
+115.2,
+-116.8
+],
+"m": "r",
+"c": "#e6e4e2",
+"k": "#7a4a34",
+"kp": "#a87850",
+"zc": "piedra",
+"zh": 0.9,
+"h": "P@0.8:1.0 R@4.6:1.2/V@1.8:1.0 V@5.3:1.0"
+},
+"1431701WM7013S_part1": {
+"frente": [
+134.4,
+-138.9,
+133.8,
+-124.4
+],
+"m": "r",
+"c": "#dcdce4",
+"k": "#7c808a",
+"po": "metal",
+"gw": 5.8,
+"gh": 3.5,
+"h": "v@3.1:1.0 G@9.3:5.8"
+},
+"1330416WM7013S_part1": {
+"frente": [
+7.9,
+-120.5,
+-0.3,
+-119.3
+],
+"m": "r",
+"c": "#d2a94e",
+"k": "#7c6350",
+"zc": "piedra",
+"zh": 0.9,
+"rc": "#e4dcd4",
+"rj": 1,
+"pt": 1,
+"h": "P@3.3:1.4 R@5.8:1.2/V@3.2:1.1 V@6.0:1.1/v@3.5:0.9"
+},
+"1330415WM7013S_part1": {
+"frente": [
+-0.3,
+-119.3,
+-6.7,
+-119.2
+],
+"m": "r",
+"c": "#d0a03c",
+"k": "#8d9096",
+"zc": "#b0603a",
+"zh": 0.8,
+"pt": 2,
+"h": "P@2.6:0.9"
+},
+"1330417WM7013S_part1": {
+"frente": [
+11.3,
+-120.7,
+7.9,
+-120.5
+],
+"k": "#2f7040",
+"po": "metal",
+"h": "G"
+},
+"1330418WM7113S_part1": {
+"frente": [
+9.4,
+-127.7,
+15.8,
+-118.5
+],
+"m": "r",
+"c": "#d6a69a",
+"rc": "#ece6e2",
+"q": 1,
+"k": "#5a4238",
+"h": "V@1.5:1.2 P@5.0:1.1 V@8.3:1.2/V@1.5:1.2 B@5.0:1.6 V@8.3:1.2"
+},
+"1230602WM7013S_part2": {
+"frente": [
+-9.7,
+-115.2,
+-10.3,
+-128.2
+],
+"m": "s",
+"m2": "r",
+"c": "#dcd6d2",
+"c2": "#e0b48c",
+"kp": "#e8e8e6",
+"rc": "#e8e2dc",
+"q": 1,
+"otras": [
+{
+"frente": [
+-10.3,
+-128.2,
+-17.8,
+-129.5
+],
+"h": "_/V@4.5:1.2/v@3.3:0.8"
+}
+]
+},
+"1331102WM7013S_part1": {
+"frente": [
+-4,
+-132.9,
+2.2,
+-132.9
+],
+"m": "r",
+"c": "#d8c294",
+"k": "#7a4a2c",
+"rc": "piedra",
+"pt": 0,
+"no": "15"
+},
+"1331103WM7013S_part2": {
+"frente": [
+-11.2,
+-132.8,
+-4,
+-132.9
+],
+"m": "r",
+"c": "#d8c294",
+"rc": "piedra",
+"kp": "#e2e0dc"
+},
+"1331905": {
+"solar": 1
+},
+"1331906": {
+"solar": 1
+},
+"1231702WM7013S_part2": {
+"m": "r",
+"c": "#f3e3b4",
+"k": "#a08a72",
+"kp": "#a5cc9c",
+"zc": "#6b453b",
+"zh": 0.9,
+"frente": [
+-40.4,
+-157.2,
+-42.6,
+-163.6
+],
+"h": "R R P/V V _"
+},
+"1231702WM7013S_part3": {
+"m": "r",
+"c": "#f3e3b4",
+"k": "#a08a72",
+"kp": "#a5cc9c",
+"zc": "#6b453b",
+"zh": 0.9,
+"frente": [
+-42.6,
+-163.6,
+-44.3,
+-168.6
+],
+"h": "R v/V _"
+},
+"1130509WM7013S_part2": {
+"m": "r",
+"c": "#eceae4",
+"k": "#a9bcc8",
+"rc": "#77787a",
+"zc": "#8b8e92",
+"zh": 0.6,
+"kp": "#8fa36a",
+"pt": 1,
+"frente": [
+-134.6,
+-60.4,
+-125.2,
+-61.3
+],
+"h": "v P/B _"
+},
+"1130509WM7013S_part1": {
+"m": "r",
+"c": "#eceae4",
+"k": "#a9bcc8",
+"rc": "#77787a",
+"zc": "#8b8e92",
+"zh": 0.6,
+"kp": "#8fa36a",
+"pt": 1,
+"frente": [
+-125.2,
+-61.3,
+-121.4,
+-61.9
+],
+"h": "P/V"
+}
+}

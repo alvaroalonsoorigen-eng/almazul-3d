@@ -1,0 +1,142 @@
+[
+ {
+  "p": [
+   -49.9,
+   -52.3,
+   -42.8,
+   -54.3,
+   -38.3,
+   -55.6,
+   -32.4,
+   -57.8,
+   -23.3,
+   -60.4,
+   -21.6,
+   -49.2,
+   -21.9,
+   -41.5
+  ],
+  "tipo": "malla",
+  "alto": 1.5,
+  "color": "#9a9c9a",
+  "murete": 0.1,
+  "reja_h": 1.4,
+  "reja_color": "#9a9c9a",
+  "porton": "no",
+  "n": "Malla con postes de acero que cierra el solar de Real 4 a 10. Alto aproximado.",
+  "remate": "nada"
+ },
+ {
+  "p": [
+   1.2,
+   -71.7,
+   6.2,
+   -72.9
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#b08a66",
+  "remate": "teja",
+  "porton": "no",
+  "n": "Tapia de Real 15, con escudo de piedra en relieve y trepadora. Alto aproximado."
+ },
+ {
+  "p": [
+   22,
+   -96,
+   30.1,
+   -99.8
+  ],
+  "tipo": "piedra",
+  "alto": 2.0,
+  "color": "#cbb5a3",
+  "remate": "teja",
+  "porton": "gris",
+  "porton_en": [
+   27.2,
+   -98.4
+  ],
+  "porton_w": 3.5,
+  "n": "Cierre al fondo del ensanche de Real 21, medidas aproximadas."
+ },
+ {
+  "p": [
+   45,
+   -107.8,
+   50.5,
+   -114.3
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#b0775a",
+  "remate": "piedras",
+  "porton": "madera",
+  "porton_en": [
+   48.4,
+   -111.8
+  ],
+  "porton_w": 1.3,
+  "n": "Muro de ruina con puerta vieja de tablas. Medidas aproximadas."
+ },
+ {
+  "p": [
+   70.1,
+   -139.8,
+   75.5,
+   -150.2
+  ],
+  "tipo": "piedra",
+  "alto": 1.0,
+  "color": "#a07860",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Murete de piedra del solar de Real 31, con un poste de madera. Final aproximado."
+ },
+ {
+  "p": [
+   75.5,
+   -150.2,
+   76.4,
+   -151.9
+  ],
+  "tipo": "sillar",
+  "alto": 2.0,
+  "color": "#c4b194",
+  "remate": "losa",
+  "porton": "no",
+  "n": "Paño de bloque que imita piedra, con el número 33. Posición aproximada."
+ },
+ {
+  "p": [
+   -29,
+   -130.5,
+   -29.2,
+   -137.8
+  ],
+  "tipo": "encalada",
+  "alto": 2.3,
+  "color": "#e6d9c9",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   -29.1,
+   -133.4
+  ],
+  "porton_w": 1.3,
+  "n": "Tapia de Castillo 27, rematada con una hilada de celosía cerámica roja; marco rojo en la puerta."
+ },
+ {
+  "p": [
+   43.6,
+   -35.9,
+   34.2,
+   -29.2
+  ],
+  "tipo": "piedra",
+  "alto": 0.6,
+  "color": "#a89c8e",
+  "remate": "nada",
+  "porton": "no",
+  "n": "murete que separa la calle San Pedro de la explanada delante del 22; extremo suroeste estimado, error de 1 a 2 m"
+ }
+]

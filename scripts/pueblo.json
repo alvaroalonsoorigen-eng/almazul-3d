@@ -1,0 +1,81 @@
+{
+ "calles": {
+  "SAN PEDRO": "Calle San Pedro",
+  "CL REAL": "Calle Real",
+  "COLMENAS": "Calle las Colmenas",
+  "HOSPITAL": "Calle del Hospital",
+  "CASTILLO": "Calle del Castillo",
+  "SOLEDAD": "Camino de la Soledad",
+  "GOMARA": "Carretera a Gómara",
+  "CARRALGARBE": "Calle Carralgarbe",
+  "PZ MAYOR": "Plaza Mayor"
+ },
+ "mobiliario": [
+  {
+   "t": "farola_pared",
+   "x": 11.2,
+   "z": -74.1
+  },
+  {
+   "t": "farola_pared",
+   "x": -18.8,
+   "z": -64.9
+  },
+  {
+   "t": "farola_pared",
+   "x": -31.6,
+   "z": -145.4
+  },
+  {
+   "t": "farola_pie",
+   "x": -104.7,
+   "z": -36.6
+  },
+  {
+   "t": "farola_pared",
+   "x": 16.9,
+   "z": -14.8
+  },
+  {
+   "t": "farola_pared",
+   "x": 19.3,
+   "z": -6.8
+  },
+  {
+   "t": "farola_pie",
+   "x": 123.7,
+   "z": -129.8
+  }
+ ],
+ "nombres": {
+  "node/8974058529": "Centro Social",
+  "way/885164054": "Ayuntamiento"
+ },
+ "nuevos": [
+  [
+   "Iglesia de Nuestra Señora de la Blanca",
+   -40,
+   -8
+  ],
+  [
+   "Frontón",
+   -30,
+   15
+  ],
+  [
+   "Pista deportiva",
+   -130,
+   -150
+  ],
+  [
+   "Parque infantil",
+   -106,
+   -52
+  ],
+  [
+   "Ermita",
+   33,
+   244
+  ]
+ ]
+}

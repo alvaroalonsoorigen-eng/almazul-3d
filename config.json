@@ -1,0 +1,19 @@
+{
+  "nombre": "Almazul",
+  "casco": {
+    "sur": 41.568,
+    "norte": 41.5785,
+    "oeste": -2.1525,
+    "este": -2.1395
+  },
+  "entorno": {
+    "sur": 41.537,
+    "norte": 41.609,
+    "oeste": -2.194,
+    "este": -2.098
+  },
+  "origen": {
+    "lat": 41.5735,
+    "lon": -2.1458
+  }
+}
