@@ -19,7 +19,6 @@ def dentro(x, z, r):
         (xa, za), (xb, zb) = r[i], r[i - 1]
         if (za > z) != (zb > z) and x < (xb - xa) * (z - za) / (zb - za) + xa: s = not s
     return s
-tramos = [((c['p'][k], c['p'][k + 2]), (c['p'][k + 3], c['p'][k + 5]), c['ancho'], c.get('nombre') or '') for c in d['calles'] if c['tipo'] not in ('track', 'path', 'footway') for k in range(0, len(c['p']) - 3, 3)]
 def funde(a, b):
     """Une dos polígonos que comparten pared."""
     def con(r, otro):
@@ -45,6 +44,15 @@ def funde(a, b):
         if ig(act[1], r[0]) and todos: return None
     # Quita los puntos que quedan en mitad de una fachada recta.
     return [p for i, p in enumerate(r) if ds(p, r[i - 1], r[(i + 1) % len(r)])[0] > .12]
+# Volúmenes que en la calle son cuerpos de distinta altura (Street View): se parten en dos o más.
+for idv, trozos in json.load(open(R + '/scripts/street_view.json')).get('partir', {}).items():
+    e = next((e for e in d['edificios'] if e['id'] == idv), None)
+    if e is None or (len(trozos) > 1 and any(q['id'] == trozos[1]['id'] for q in d['edificios'])): continue
+    i = d['edificios'].index(e); d['edificios'][i:i + 1] = [dict(json.loads(json.dumps(e)), **t_) for t_ in trozos]
+# Calles vistas en Street View y en la ortofoto que faltan en OpenStreetMap.
+for c in PC.get('calles_nuevas', []):
+    d['calles'] = [q for q in d['calles'] if q['id'] != c['id']] + [c]
+tramos = [((c['p'][k], c['p'][k + 2]), (c['p'][k + 3], c['p'][k + 5]), c['ancho'], c.get('nombre') or '') for c in d['calles'] if c['tipo'] not in ('track', 'path', 'footway') for k in range(0, len(c['p']) - 3, 3)]
 # Casas que el Catastro parte en varios volúmenes con la misma altura y que en la calle son una sola fachada (Street View).
 for ref, partes in json.load(open(R + '/scripts/street_view.json')).get('fundir', {}).items():
     g = [next((e for e in d['edificios'] if e['id'].startswith(ref) and e['id'].endswith('_part' + str(k))), None) for k in partes]
@@ -110,7 +118,7 @@ solares = [e['p'] for e in eds if es_solar(e)]
 d['edificios'] = eds = [e for e in eds if not es_solar(e)]
 for e in eds:
     ref = e['id'].split('_')[0]
-    if ref == 'fundir': continue
+    if ref in ('fundir', 'partir'): continue
     capas = [t.get(ref) or t.get(ref[:7]), sv.get(ref[:7]), sv.get(e['id'])]
     if not any(capas): continue
     f = e.setdefault('fachada', {'m': 'r', 'c': '#d8ccb8', 'k': '#6a5a48'})
@@ -118,6 +126,7 @@ for e in eds:
         for k, v in (c or {}).items():
             # Los huecos solo van en el volumen que da a la calle: el resto del solar no hereda puertas.
             if k == 'h' and not (f.get('frente') or (c or {}).get('frente')): continue
+            if k == 'eje': e['eje'] = v; continue
             if v == '' or v == 0: f.pop(k, None) if k != 'h' else f.update(h='_')
             else: f[k] = v
     n += 1

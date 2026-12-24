@@ -134,10 +134,10 @@
 },
 "1230608WM7013S_part1": {
 "frente": [
+-18.8,
+-64.9,
 -7.2,
--68.9,
--7.6,
--77.3
+-68.9
 ],
 "m": "r",
 "c": "#e4dccb",
@@ -149,7 +149,8 @@
 "rj": 1,
 "no": 13,
 "h": "R@1.4:0.9 P@3.8:1.2 R@7.0:1.0 R@9.5:1.0/V@1.3:0.9 B@3.9:1.1 B@7.0:1.1 V@9.6:1.0",
-"n": "Zócalo de mampostería. posiciones aproximadas."
+"n": "Zócalo de mampostería. posiciones aproximadas.",
+"z": 1
 },
 "1330409WM7013S_part1": {
 "frente": [
@@ -844,10 +845,12 @@
 -145.7
 ],
 "m": "r",
-"c": "#e0d8c8",
-"c2": "#eceae6",
-"kp": "#5c3a2c",
-"n": "Vista muy de lado: puerta abajo y ventana con contraventana arriba. Sin h."
+"c": "#e9e5da",
+"k": "#6b4630",
+"kp": "#6b4630",
+"pt": 3,
+"h": "P@1.8:1.0/V@0.9:0.8",
+"n": "Persianas marrones."
 },
 "1231708WM7013S_part1": {
 "frente": [
@@ -969,17 +972,39 @@
 "h": "R@1.5:1.2/V@1.8:1.1/v@1.9:0.5"
 },
 "1329306WM7012N_part2": {
+"m": "r",
+"c": "#dedfe2",
+"k": "#8b98ab",
+"kp": "#e8e8e6",
+"m2": "l",
+"c2": "#8f6248",
+"po": "metal",
+"gw": 1.2,
+"gh": 2.3,
+"pt": 0,
+"frente": [
+-18.3,
+5.2,
+-17.3,
+16.9
+],
+"no": 17,
+"zc": "#a9b4c0",
+"zh": 0.5,
+"z": 1,
+"h": "G@1.8:1.2 P@4.1:1.1 V@6.8:1.5/v@1.7:0.6 v@4.1:0.6 V@6.6:1.1",
+"otras": [
+{
 "frente": [
 -14,
 4.1,
 -18.3,
 5.2
 ],
-"m": "r",
-"m2": "l",
-"c": "#dedfe2",
-"c2": "#8f6248",
-"h": "_/_"
+"h": "_"
+}
+],
+"n": "Frente a la pista del frontón."
 },
 "1329301WM7012N_part1": {
 "frente": [
@@ -1452,9 +1477,12 @@
 "m": "r",
 "c": "#d8c294",
 "k": "#7a4a2c",
-"rc": "piedra",
+"rc": "",
 "pt": 0,
-"no": "15"
+"no": "15",
+"h": "V@3.4:1.2/V@3.4:1.2",
+"zh": 0,
+"zc": ""
 },
 "1331103WM7013S_part2": {
 "frente": [
@@ -1465,8 +1493,12 @@
 ],
 "m": "r",
 "c": "#d8c294",
-"rc": "piedra",
-"kp": "#e2e0dc"
+"rc": "",
+"kp": "#e2e0dc",
+"h": "_ V@3.3:1.2 A@6.45:1.45/_ V@3.3:1.2 V@6.45:1.1",
+"k": "#7a4a2c",
+"zh": 0,
+"zc": ""
 },
 "1331905": {
 "solar": 1
@@ -1537,5 +1569,390 @@
 -61.9
 ],
 "h": "P/V"
+},
+"partir": {
+"1331204WM7013S_part1": [
+{
+"id": "1331204WM7013S_part1",
+"p": [
+-19.6,
+-173.8,
+-7.8,
+-175.9,
+-8.36,
+-180.4,
+-20.1,
+-179
+]
+},
+{
+"id": "1331204WM7013S_part2",
+"p": [
+-8.36,
+-180.4,
+-8.9,
+-184.7,
+-20.4,
+-183.4,
+-20.1,
+-179
+],
+"plantas": 2
+}
+],
+"1231736WM7013S_part1": [
+{
+"id": "1231736WM7013S_part1",
+"p": [
+-58,
+-159.7,
+-54.8,
+-155,
+-49.9,
+-155.8,
+-52.6,
+-167,
+-60,
+-164.3
+]
+}
+],
+"1231737WM7013S_part1": [
+{
+"id": "1231737WM7013S_part1",
+"plantas": 1
+}
+]
+},
+"1331204WM7013S_part1": {
+"m": "r",
+"c": "#f0d0c0",
+"k": "#2e2a29",
+"kp": "#f0f0ee",
+"zc": "",
+"zh": 0,
+"rc": "",
+"no": 0,
+"pt": 0,
+"pd": 0.26,
+"frente": [
+-20.1,
+-179,
+-19.6,
+-173.8
+],
+"h": "V/V/v",
+"at": 4.7,
+"eje": [
+0.0957,
+0.9954
+],
+"n": "Reformada en 2024: revoco rosa, zócalo de baldosa, persianas blancas. Fachada hecha a mano en src/mundo/casa54.ts.",
+"al": "ladrillo"
+},
+"1331204WM7013S_part2": {
+"m": "r",
+"c": "#f0d0c0",
+"k": "#2e2a29",
+"kp": "#f0f0ee",
+"zc": "",
+"zh": 0,
+"rc": "",
+"no": 0,
+"pt": 0,
+"pd": 0.26,
+"frente": [
+-20.4,
+-183.4,
+-20.1,
+-179
+],
+"h": "P/V",
+"at": 4.0,
+"eje": [
+0.068,
+0.9977
+],
+"ch": 1,
+"n": "Cuerpo bajo, con la puerta y el contrafuerte.",
+"al": "ladrillo"
+},
+"1231601WM7013S_part1": {
+"frente": [
+-28.8,
+-174,
+-30.8,
+-173.5
+],
+"m": "m",
+"c": "#b49a80",
+"k": "#7a4634",
+"h": "v",
+"at": 1.9,
+"n": "Cobertizo bajo de piedra con puerta de tablas rojiza y tejadillo de chapa."
+},
+"1231601WM7013S_part2": {
+"frente": [
+-24.9,
+-174.6,
+-28.8,
+-174
+],
+"m": "r",
+"c": "#d3bb98",
+"k": "#6b747b",
+"po": "metal",
+"gw": 3.1,
+"gh": 2.9,
+"no": 48,
+"h": "G@1.75:3.1",
+"n": "Portón de chapa gris con puerta de paso (Street View, 2024)."
+},
+"1231501WM7013S_part1": {
+"frente": [
+-36.1,
+-182.6,
+-24.7,
+-182.9
+],
+"m": "r",
+"c": "#cbbd9b",
+"k": "#6d5c47",
+"kp": "#a8705a",
+"al": "ladrillo",
+"no": 37,
+"h": "R@2.4:1.2 P@4.9:1.0 R@8.9:1.0/V@3.0:1.0 V@4.9:0.7 V@9.4:0.8/v@3.0:0.6 v@9.3:0.5",
+"otras": [
+{
+"frente": [
+-37.2,
+-191.1,
+-36.1,
+-182.6
+],
+"h": "_/V@1.9:0.8"
+}
+],
+"n": "Hastial oeste con una ventana alta. Rejas azules en la planta baja."
+},
+"1231736WM7013S_part1": {
+"m": "m",
+"c": "#a8876a",
+"k": "#3a2f33",
+"kp": "#4a3a3c",
+"rc": "#c3ad92",
+"frente": [
+-60,
+-164.3,
+-58,
+-159.7
+],
+"no": 30,
+"pt": 3,
+"h": "V@1.2:1.0 P@3.5:1.3/V@2.3:1.1/v@2.3:0.75",
+"otras": [
+{
+"frente": [
+-58,
+-159.7,
+-54.8,
+-155
+],
+"h": "v@1.0:0.5 v@2.6:0.8/V@1.0:0.9 V@2.6:1.2/v@2.6:0.9"
+}
+],
+"n": "Casa de piedra con cercos claros; puerta doble oscura. Posiciones calculadas sobre Street View."
+},
+"1231737WM7013S_part1": {
+"m": "r",
+"c": "#c98a7d",
+"k": "#d8d5cf",
+"kp": "#cdbfae",
+"rc": "#eef0f2",
+"zc": "#c3cbd6",
+"zh": 0.5,
+"z": 1,
+"frente": [
+-67.6,
+-170.2,
+-61.6,
+-167.6
+],
+"h": "R@4.5:1.3",
+"at": 2.7,
+"n": "Cuerpo bajo rosa.",
+"c2": "#c98a7d",
+"m2": "r"
+},
+"1231737WM7013S_part2": {
+"m": "r",
+"c": "#c98a7d",
+"k": "#d8d5cf",
+"kp": "#cdbfae",
+"rc": "#eef0f2",
+"zc": "#c3cbd6",
+"zh": 0.5,
+"z": 1,
+"frente": [
+-61.6,
+-167.6,
+-60,
+-164.3
+],
+"no": 32,
+"pt": 3,
+"h": "P@1.5:0.95 v@2.5:0.6/V@1.85:0.9",
+"n": "Casa rosa con recercados blancos.",
+"c2": "#c98a7d",
+"m2": "r"
+},
+"1231701WM7013S_part1": {
+"m": "r",
+"c": "#c2b096",
+"k": "#2f6ea8",
+"frente": [
+-41.4,
+-169.9,
+-42.5,
+-174.4
+],
+"h": "_",
+"n": "Costado ciego."
+},
+"1231701WM7013S_part2": {
+"m": "r",
+"c": "#c2b096",
+"k": "#2f6ea8",
+"kp": "#2f6ea8",
+"frente": [
+-42.5,
+-174.4,
+-43.4,
+-178.4
+],
+"no": 0,
+"h": "V@1.25:0.9/v@1.7:0.65",
+"n": "Ventana azul; el alero es bajo."
+},
+"1231901WM7013S_part1": {
+"solar": true,
+"n": "En abril de 2024 no hay edificio: es un solar con hierba."
+},
+"1231728WM7013S_part1": {
+"m": "r",
+"c": "#eadbd0",
+"k": "#7f7c68",
+"kp": "#dfe2e4",
+"po": "metal",
+"gw": 4.4,
+"gh": 4,
+"n": "planta alta de ladrillo claro con balcón corrido que ocupa todo el frente; portón muy ancho; zócalo y jambas de piedra oscura. Costado derecho con puerta, dos ventanas pequeñas y tres huecos altos",
+"frente": [
+-90.7,
+-128.4,
+-98,
+-126.1
+],
+"no": 4,
+"c2": "#d0b48c",
+"m2": "l",
+"zc": "#4f4c4e",
+"zh": 1.2,
+"h": "_ G _/_ B V",
+"bc": 1,
+"otras": [
+{
+"frente": [
+-98,
+-126.1,
+-100.7,
+-115.3
+],
+"h": "P@2.7:1.0 V@5.1:1.0/V@9.8:1.2"
+}
+]
+},
+"1231105WM7013S_part2": {
+"m": "r",
+"c": "#e2c096",
+"k": "#2e2d29",
+"kp": "#7fa286",
+"pt": 2,
+"n": "persianas verdes; canalón y bajantes blancas; zócalo de cemento; chimenea alta sobre el tejado",
+"frente": [
+-100.5,
+-124.3,
+-99.9,
+-134.8
+],
+"no": 9,
+"zc": "#9d8e78",
+"zh": 0.6,
+"h": "R v P _ R/_ V _ V _",
+"otras": [
+{
+"frente": [
+-111,
+-132.8,
+-111.2,
+-124.5
+],
+"h": "R@5.4:1.5/B@3.9:1.2 V@6.3:1.0/v@4.1:0.6 v@6.3:0.7"
+}
+]
+},
+"1231106WM7013S_part1": {
+"m": "r",
+"c": "#ecd8a8",
+"k": "#7d8894",
+"kp": "#93b583",
+"pt": 0,
+"n": "puerta ancha gris de dos hojas con vidrios en lo alto; persiana verde en el balcón y ocre en la ventana; base desconchada; banco delante",
+"frente": [
+-103.1,
+-112.6,
+-100.5,
+-124.3
+],
+"no": 7,
+"h": "R _ P/_ B V/_ v _",
+"otras": [
+{
+"frente": [
+-111.2,
+-124.5,
+-110.1,
+-112.6
+],
+"h": "R@1.8:1.0/B@1.1:1.0"
+}
+]
+},
+"1130505WM7013S_part1": {
+"m": "r",
+"c": "#f1e8c8",
+"k": "#e9e6d8",
+"kp": "#f0efe9",
+"n": "recercados ocres; escalinata con dos pasamanos ante la puerta; balcones con barandilla negra; costado derecho con más huecos vistos muy de lado",
+"frente": [
+-109.3,
+-80.5,
+-102.3,
+-85.3
+],
+"no": 5,
+"rc": "#d0b36c",
+"h": "V P V/B B B",
+"otras": [
+{
+"frente": [
+-102.3,
+-85.3,
+-107.4,
+-96
+],
+"h": "V@8.6:1.1/V@7.7:1.1"
+}
+]
 }
 }

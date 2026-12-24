@@ -138,5 +138,81 @@
   "remate": "nada",
   "porton": "no",
   "n": "murete que separa la calle San Pedro de la explanada delante del 22; extremo suroeste estimado, error de 1 a 2 m"
+ },
+ {
+  "id": "colm1",
+  "p": [
+   -19.4,
+   -173.6,
+   -18.7,
+   -169.9,
+   -12.2,
+   -168.2,
+   -0.4,
+   -166.3
+  ],
+  "tipo": "piedra",
+  "alto": 2.1,
+  "color": "#b48d6c",
+  "remate": "teja",
+  "porton": "verde",
+  "porton_en": [
+   -19.1,
+   -171.9
+  ],
+  "porton_w": 0.9,
+  "n": "Tapia de mampostería con puerta verde y escalones, a la derecha de Colmenas 54 (Street View, 2024)."
+ },
+ {
+  "id": "colm2",
+  "p": [
+   7.6,
+   -166.4,
+   9.5,
+   -184,
+   2.6,
+   -186.6,
+   -8.7,
+   -184.8
+  ],
+  "tipo": "piedra",
+  "alto": 2.0,
+  "color": "#b9835f",
+  "remate": "teja",
+  "porton": "no",
+  "n": "Cierre de adobe y piedra del corral de Colmenas 54 y 56 (foto del Catastro y ortofoto). Alto aproximado."
+ },
+ {
+  "id": "colm3",
+  "p": [
+   -36.3,
+   -183.6,
+   -47.9,
+   -183.8,
+   -60,
+   -180.6
+  ],
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#b59b76",
+  "remate": "teja",
+  "porton": "no",
+  "n": "Tapia revocada del jardín de Colmenas 35 y 37 (Street View, 2024)."
+ },
+ {
+  "id": "colm4",
+  "p": [
+   -22.6,
+   -167.6,
+   -17,
+   -164.9,
+   -11.5,
+   -162.9
+  ],
+  "tipo": "poyete",
+  "alto": 0.8,
+  "color": "#a59b8c",
+  "porton": "no",
+  "n": "Murete de hormigón que contiene el solar en cuesta."
  }
 ]

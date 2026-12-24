@@ -64,7 +64,7 @@ function Entrada() {
         {error && <p className="fallo">Recarga la página. Si sigue igual, prueba con otro navegador actualizado.</p>}
         {!error && <>
           <p className="empieza">o empieza en</p>
-          <div className="lugares">{LUGARES.slice(1, 5).map((l) => <button key={l.nombre} disabled={!cargado} onClick={() => entrar(l)}>{l.nombre}</button>)}</div>
+          <div className="lugares">{LUGARES.slice(1, 6).map((l) => <button key={l.nombre} disabled={!cargado} onClick={() => entrar(l)}>{l.nombre}</button>)}</div>
         </>}
         <button className="como" onClick={() => abrirAyuda(true)}>Cómo jugar</button>
         <p className="nota">{TACTIL
