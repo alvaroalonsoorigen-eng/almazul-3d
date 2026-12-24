@@ -256,27 +256,32 @@ export function lateral54(m: Malla, d: Malla, P: Pared, suelo: (s: number) => nu
   d.con(MAT.plastico, () => { for (const s of [9.3, 9.46]) P.caja(d, s, s + 0.11, gv + 2.05, gv + 2.22, 0, 0.03, '#dfe2e2'); });
 }
 
-/** Cobertizo de Colmenas 48: puerta vieja de tablas rojizas, alzada sobre un poyo de piedra. */
-export function cobertizo48(m: Malla, d: Malla, P: Pared, g: number, cortes: Hueco[]) {
-  const s = P.L * 0.5, h: Hueco = { a: s - 0.42, b: s + 0.42, y0: g + 0.45, y1: g + 1.55 }; cortes.push(h);
+/** Cobertizo junto al garaje: revoco viejo con la piedra asomando abajo, puertecilla rojiza alzada y tejadillo de chapa oscura con junta alzada. */
+export function cobertizo48(m: Malla, d: Malla, P: Pared, g: number, cortes: Hueco[], ale: number, caida: number) {
+  const L = P.L, h: Hueco = { a: L - 1.4, b: L - 0.81, y0: g + 0.5, y1: g + 1.68 }; cortes.push(h);
   d.con(MAT.madera, () => {
-    P.plano(m, h.a, h.b, h.y0, h.y1, -0.1, '#7a4634');
-    for (const t of [h.a, h.b - 0.07, s - 0.035]) P.caja(d, t, t + 0.07, h.y0, h.y1, -0.1, -0.05, '#63382b');
-    for (const y of [h.y0, h.y1 - 0.08, (h.y0 + h.y1) / 2]) P.caja(d, h.a, h.b, y, y + 0.08, -0.1, -0.06, '#63382b');
+    for (let i = 0; i < 4; i++) { const w = (h.b - h.a) / 4; P.caja(d, h.a + i * w + 0.004, h.a + (i + 1) * w - 0.004, h.y0, h.y1, -0.13, -0.1, i % 2 ? '#6d2f2a' : '#74342d'); }
+    for (const t of [h.a, h.b - 0.05]) P.caja(d, t, t + 0.05, h.y0, h.y1, -0.13, -0.07, '#5a2a25'); for (const y of [h.y0, h.y1 - 0.06, h.y0 + 0.55]) P.caja(d, h.a, h.b, y, y + 0.06, -0.13, -0.075, '#5a2a25');
+    P.caja(d, h.a - 0.08, h.b + 0.08, h.y1, h.y1 + 0.09, -0.12, 0.012, '#7d5a41');
   });
-  d.con(MAT.enfoscado, () => { for (const t of [h.a, h.b]) P.lamina(d, t, h.y0, h.y1, -0.1, 0, '#a98d74'); });
-  d.con(MAT.piedra, () => P.caja(d, 0.05, P.L - 0.05, g - 0.5, g + 0.4, 0, 0.16, '#a89580'));
+  P.plano(m, h.a, h.b, h.y0 - 0.02, h.y1, -0.14, '#2a2320');
+  d.con(MAT.enfoscado, () => { for (const t of [h.a, h.b]) P.lamina(d, t, h.y0, h.y1, -0.14, 0, '#a08a72'); P.plano(d, h.a, h.b, h.y0, h.y0 + 0.001, -0.14, '#a08a72'); });
+  d.con(MAT.piedra, () => { mampuestos(d, P, 0.02, h.a - 0.12, g - 0.3, g + 0.26, 0.004, 5); mampuestos(d, P, h.a - 0.12, h.b + 0.12, g - 0.3, g + 0.47, 0.02, 11); mampuestos(d, P, h.b + 0.12, L - 0.02, g - 0.3, g + 0.36, 0.004, 23); });
+  d.con(MAT.enfoscado, () => P.caja(d, h.a - 0.12, h.b + 0.12, g + 0.46, g + 0.5, -0.13, 0.06, '#c3b59e'));
+  const y = (z: number) => ale + caida * -z + 0.03, F0 = 0.2, F1 = -2.85;
+  d.con(MAT.metal, () => {
+    d.quad(P.en(-0.02, y(F0), F0), P.en(L + 0.02, y(F0), F0), P.en(L + 0.02, y(F1), F1), P.en(-0.02, y(F1), F1), '#454e5a', [P.nx * caida, 1, P.nz * caida]);
+    d.quad(P.en(-0.02, y(F0) - 0.04, F0), P.en(L + 0.02, y(F0) - 0.04, F0), P.en(L + 0.02, y(F0), F0), P.en(-0.02, y(F0), F0), '#343b45', [P.nx, 0, P.nz]);
+    for (let i = 0; i <= 7; i++) { const s0 = -0.02 + ((L + 0.01) * i) / 7, q = (s: number, z: number, e: number) => P.en(s, y(z) + e, z); d.quad(q(s0, F0, 0.035), q(s0 + 0.03, F0, 0.035), q(s0 + 0.03, F1, 0.035), q(s0, F1, 0.035), '#59636f', [0, 1, 0]); for (const [s, v] of [[s0, -1], [s0 + 0.03, 1]]) d.quad(q(s, F0, 0), q(s, F1, 0), q(s, F1, 0.035), q(s, F0, 0.035), '#39414b', [P.ux * v, 0, P.uz * v]); }
+  });
 }
 
-/** Garaje de Colmenas 48 (Street View de abril de 2024 y foto del Catastro): portón de dos hojas de chapa grecada gris azulada
- *  con puerta de paso, a ras del revoco, y cubierta de chapa ondulada a un agua que cae hacia la calle.
- *  Proporciones medidas en las fotos sobre los 3,95 m de frente del Catastro. */
-export function garaje48(m: Malla, d: Malla, P: Pared, g: number, ale: number, cortes: Hueco[], caida: number) {
-  const L = P.L, a = L - 0.33 - 3, b = L - 0.33, y0 = g + 0.02, y1 = ale - 0.13, c = (a + b) / 2, CH = '#66717c', CH2 = '#55606b', MARCO = '#30353b', n: V3 = [P.nx, 0, P.nz];
-  cortes.push({ a, b, y0: y0 - 0.02, y1 });
+/** Portón de dos hojas de chapa grecada, con marco, pernios y puerta de paso en la hoja derecha. */
+function portonChapa(m: Malla, d: Malla, P: Pared, a: number, b: number, y0: number, y1: number, o: { ch: string; ch2: string; marco: string; muro: string; paso: number; alto: number }) {
+  const c = (a + b) / 2, CH = o.ch, CH2 = o.ch2, MARCO = o.marco, n: V3 = [P.nx, 0, P.nz];
   // Fondo oscuro y grueso del muro, para que las juntas se lean.
   P.plano(m, a, b, y0 - 0.3, y1, -0.09, '#23262a');
-  d.con(MAT.enfoscado, () => { for (const s of [a, b]) P.lamina(d, s, y0 - 0.1, y1, -0.09, 0, '#a48d6c'); P.caja(d, a, b, y1 - 0.01, y1 + 0.05, -0.09, 0.004, '#8d7a60'); });
+  d.con(MAT.enfoscado, () => { for (const s of [a, b]) P.lamina(d, s, y0 - 0.1, y1, -0.09, 0, o.muro); P.caja(d, a, b, y1 - 0.01, y1 + 0.05, -0.09, 0.004, o.muro); });
   // Chapa grecada: valle, flanco, cresta y flanco, cada 10 cm.
   const greca = (s0: number, s1: number, v0: number, v1: number, z: number) => {
     const k = Math.max(1, Math.round((s1 - s0) / 0.1)), w = (s1 - s0) / k, h = 0.018;
@@ -287,16 +292,42 @@ export function garaje48(m: Malla, d: Malla, P: Pared, g: number, ale: number, c
   d.con(MAT.metal, () => {
     greca(c + 0.045, b - 0.045, y0 + 0.05, y1 - 0.05, -0.035); tubos(c + 0.006, b - 0.01, y0 + 0.02, y1 - 0.01, -0.03, 0.04);
     // Hoja derecha, con la puerta de paso pegada al centro.
-    const w0 = c - 0.88, w1 = c - 0.05, wy = y0 + (y1 - y0) * 0.64;
+    const w0 = c - o.paso, w1 = c - 0.05, wy = y0 + (y1 - y0) * o.alto;
     greca(a + 0.045, c - 0.045, wy + 0.04, y1 - 0.05, -0.035); greca(a + 0.045, w0 - 0.02, y0 + 0.05, wy + 0.04, -0.035); greca(w0 + 0.03, w1 - 0.03, y0 + 0.07, wy - 0.02, -0.03);
     tubos(a + 0.01, c - 0.006, y0 + 0.02, y1 - 0.01, -0.03, 0.04); tubos(w0, w1, y0 + 0.05, wy, -0.022, 0.028);
     // Manilla con su bocallave, y tres pernios por lado.
     const hx = w1 - 0.1, hy = y0 + 0.98; P.caja(d, hx - 0.025, hx + 0.025, hy - 0.09, hy + 0.07, 0, 0.012, '#1d1f22'); P.caja(d, hx - 0.12, hx + 0.01, hy + 0.02, hy + 0.04, 0.03, 0.05, '#1d1f22'); P.caja(d, hx - 0.01, hx + 0.01, hy + 0.02, hy + 0.04, 0.01, 0.05, '#1d1f22');
     for (const t of [0.12, 0.5, 0.88]) { const y = y0 + (y1 - y0) * t; for (const s of [a, b]) P.caja(d, s - 0.03, s + 0.03, y - 0.06, y + 0.06, -0.005, 0.03, '#2a2d31'); }
   });
-  // Pie del revoco gastado y ennegrecido, de borde irregular, a los dos lados del portón.
+}
+
+/** Pie de revoco gastado, de borde irregular. Cada tramo: desde, hasta, alto medio y semilla. */
+function pieGastado(d: Malla, P: Pared, g: number, tramos: number[][], c: [string, string]) {
+  void c[1];
   const rz = (k: number) => { const v = Math.sin(k * 57.31) * 43758.5; return v - Math.floor(v); };
-  d.con(MAT.enfoscado, () => { for (const [s0, s1, h, q] of [[0, a, 0.34, 3], [b, L, 0.2, 40]]) { const N = 9, y = (i: number) => g + h * (0.45 + 0.75 * rz(q + i)); for (let i = 0; i < N; i++) { const x0 = s0 + ((s1 - s0) * i) / N, x1 = s0 + ((s1 - s0) * (i + 1)) / N; d.quad(P.en(x0, g - 0.4, 0.004), P.en(x1, g - 0.4, 0.004), P.en(x1, y(i + 1), 0.004), P.en(x0, y(i), 0.004), i % 2 ? '#98805f' : '#927a5b', n); } } });
+  d.con(MAT.enfoscado, () => { for (const [s0, s1, h, q] of tramos) { const N = Math.max(4, Math.round((s1 - s0) / 0.07)), y = (i: number) => g + h * (0.72 + 0.2 * Math.sin(i * 0.55 + q) + 0.13 * Math.sin(i * 1.37 + q * 2) + 0.05 * rz(q + i)); for (let i = 0; i < N; i++) { const x0 = s0 + ((s1 - s0) * i) / N, x1 = s0 + ((s1 - s0) * (i + 1)) / N; d.quad(P.en(x0, g - 0.5, 0.004), P.en(x1, g - 0.5, 0.004), P.en(x1, y(i + 1), 0.004), P.en(x0, y(i), 0.004), c[0], [P.nx, 0, P.nz]); } } });
+}
+
+/** Nave de Colmenas 46: portón verde de dos hojas con puerta de paso, pie gastado y solera de hormigón delante. */
+export function nave46(m: Malla, d: Malla, P: Pared, g: number, cortes: Hueco[], suelo: (x: number, z: number) => number) {
+  const a = 1.2, b = 5.8, y0 = g + 0.15, y1 = g + 3.72; cortes.push({ a, b, y0: y0 - 0.02, y1 });
+  portonChapa(m, d, P, a, b, y0, y1, { ch: '#1f8a4e', ch2: '#187242', marco: '#15603a', muro: '#927a5c', paso: 1.0, alto: 0.63 });
+  pieGastado(d, P, g, [[0, a, 0.38, 7], [b, P.L, 0.42, 60]], ['#9f8769', '#9b8466']);
+  // Solera: se apoya en el terreno, con el borde de fuera mordido.
+  const N = 14, F = 4, rz = (k: number) => { const v = Math.sin(k * 31.7) * 43758.5; return v - Math.floor(v); };
+  const pt = (i: number, k: number): V3 => { const s = 0.55 + (5.65 * i) / N, v = (k / F) * (1.25 + 0.16 * rz(i + 3)) * (i === 0 || i === N ? 0.86 : 1), q = P.en(s, 0, v); return [q[0], suelo(q[0], q[2]) + (k === F ? 0.1 : 0.155), q[2]]; };
+  m.con(MAT.hormigon, () => { for (let i = 0; i < N; i++) for (let k = 0; k < F; k++) m.quad(pt(i, k), pt(i + 1, k), pt(i + 1, k + 1), pt(i, k + 1), '#a39c90', [0, 1, 0]); });
+}
+
+/** Garaje de Colmenas 48 (Street View de abril de 2024 y foto del Catastro): portón de dos hojas de chapa grecada gris azulada
+ *  con puerta de paso, a ras del revoco, y cubierta de chapa ondulada a un agua que cae hacia la calle.
+ *  Proporciones medidas en las fotos sobre los 3,95 m de frente del Catastro. */
+export function garaje48(m: Malla, d: Malla, P: Pared, g: number, ale: number, cortes: Hueco[], caida: number) {
+  const L = P.L, a = L - 0.33 - 3, b = L - 0.33, y0 = g + 0.02, y1 = ale - 0.13, n: V3 = [P.nx, 0, P.nz];
+  cortes.push({ a, b, y0: y0 - 0.02, y1 });
+  portonChapa(m, d, P, a, b, y0, y1, { ch: '#66717c', ch2: '#55606b', marco: '#30353b', muro: '#a48d6c', paso: 0.88, alto: 0.64 });
+  // Pie del revoco gastado y ennegrecido, de borde irregular, a los dos lados del portón.
+  pieGastado(d, P, g, [[0, a, 0.34, 3], [b, L, 0.2, 40]], ['#c1a988', '#bea585']);
   // Cubierta ondulada, a un agua. En planta: 3,95 m delante y un ensanche detrás del cobertizo (Catastro).
   const y = (z: number) => ale + caida * -z, fondo = (s: number) => -8.43 + ((s + 1.09) * 0.53) / 5.65, R = 0.021, paso = 0.177, F = 6;
   const frente = (s: number) => (s > L + 0.04 ? -(s - L - 0.04) * 12.6 : s > 0.05 ? 0.2 : -2.95);
