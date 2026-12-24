@@ -145,9 +145,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   firme(ATRIO, 0.02, MAT.tierra, '#a98f72', 2); firme([[-48.6, -9.2], [-29.4, -11.4], [-29.2, -6.4], [-48.4, -5.4]], 0.05, MAT.hormigon, '#a99b8a', 2);
   { const sube = (x: number) => cotaAtrio(x) + 0.62, l: P2[] = [[-49.6, -3.3], [-48.5, -3.3], [-48.5, -1.2]]; const c: P2[] = [[-46.9, 2.2], [-46.4, 3.3], [-45.7, 4], [-44.8, 4.1]]; cerca([...l, ...c, [-37, 2.05], [-28.9, 0], [-29.1, -6]], (x) => sube(x), 0.5, '#a07c66', '#9c9080'); }
   for (let k = 0; k < 5; k++) { const x1 = -49.6 - k * 0.42, y = cotaAtrio(-49.6) - k * 0.16, P = frente([x1 - 0.42, -9.9], [x1 - 0.42, -3.5]); caja(P, 0, P.L, y - 1.4, y, -0.42, 0.03, matiz('#b29a80', azar(k * 3), 0.08).getStyle(), MAT.piedra); }
-  grande(-44, -1, 9.5, 3.7, 2.4, ['#4d6a30', '#5c7b38', '#46612c', '#6b8a42'], '#5c4c40', 9500, 1, 0.21); // castaño de Indias
-  cedro(-39.2, -0.9, 10, 2.9); // cedro azul
-  grande(-32.2, -1.7, 6.4, 3.6, 2.1, ['#5f8a34', '#76a043', '#4d7329', '#88ad4e'], '#6a5040', 9000, 0.86, 0.19); // árbol de copa ancha junto a la tapia
+  // El castaño, el cedro azul y el árbol de copa ancha van con el resto del arbolado: arboleda.ts.
   // rótulo de la placa de la puerta
   { const { izq, der, y } = PLACA_PARROQUIA, P = frente(izq, der), G = '#f1e6da', d = 0.054; m.con(MAT.plastico, () => { for (const [a, b, c, e] of [[0.012, P.L - 0.012, 0.012, 0.017], [0.012, P.L - 0.012, 0.283, 0.288], [0.012, 0.017, 0.012, 0.288], [P.L - 0.017, P.L - 0.012, 0.012, 0.288]]) P.plano(m, a, b, y + c, y + e, d, G); }); texto(P, 'PARROQUIA DE', P.L / 2, y + 0.205, 0.034, d, G); texto(P, 'NUESTRA SRA.', P.L / 2, y + 0.13, 0.034, d, G); texto(P, 'DE LA BLANCA', P.L / 2, y + 0.055, 0.034, d, G); }
 
@@ -257,8 +255,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
       const r = (s: number, h: number, v: number) => P.en(1.4 + s, b + h, v); for (const [a, c] of [[-0.25, 0.25]]) { m.quad(r(0, 1.2, a), r(0, 1.2, c), r(2.1, 0.28, c), r(2.1, 0.28, a), '#c4302b', ARRIBA); for (const v of [a, c]) for (const g of [1, -1]) m.quad(r(0, 1.18, v), r(2.1, 0.26, v), r(2.1, 0.42, v), r(0, 1.38, v), '#a82722', [0, 0, g]); } }); for (let k = 0; k < 5; k++) caja(P, -0.62 + k * 0.13, -0.5 + k * 0.13, b, b + 0.24 * (k + 1), -0.3, 0.3, MAD, MAT.madera); segs.push([-107.4, -55.3, -103.9, -55.3], [-107.4, -53.9, -103.9, -53.9]); }
     // balancín de muelle
     { const b = y(-102.4, -55) + 0.2; caja3(-102.4, -55, 0.16, 0.16, b, b + 0.45, '#3c3c40', MAT.metal); caja3(-102.4, -55, 0.95, 0.26, b + 0.45, b + 0.62, '#2f63ad', MAT.plastico, 0.4); caja3(-102.4, -55, 0.1, 0.24, b + 0.62, b + 0.95, '#e0a92b', MAT.plastico, 0.4); }
-    fuente();
-    grande(-118.4, -55, 14.5, 5.2, 3, ['#6f8a47', '#7f9a52', '#5e783c', '#8ba45c'], '#7d7364', 11000, 1, 0.21); grande(-117.6, -45, 12.5, 4.4, 2.8, ['#6f8a47', '#7f9a52', '#5e783c'], '#7d7364', 8000, 1, 0.21); }
+    fuente(); }
 
   // ==================== frontón ====================
   { const F: P2[] = [[-35.8, 8.9], [-27.3, 5.4], [-24.5, 14.1], [-21.1, 22.3], [-30.2, 24.15], [-34.8, 19.1]]; firme(F, 0.18, MAT.hormigon, '#a0998c', 1.8, (x, z) => z < 9.6 || (x < -33.4 && z < 19));
@@ -329,16 +326,12 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
     texto(P, 'CALLE DEL', 1.6, b + 2.74, 0.05, 0.037, '#2d3a80'); texto(P, 'HOSPITAL', 1.6, b + 2.625, 0.058, 0.037, '#2d3a80'); }
 
   // ==================== ermita: ladera de hierba, muro del camino y pino ====================
-  { const L_: P2[] = [[25.9, 250.8], [25.5, 247.4], [23.6, 239.8], [21.9, 233]], ver = ['#5f7a3a', '#6f8a42', '#4f6a31', '#87994e'];
+  { const L_: P2[] = [[25.9, 250.8], [25.5, 247.4], [23.6, 239.8], [21.9, 233]];
 // Según la ortofoto: hierba en la ladera del camino y al norte, y explanada de tierra clara ante la puerta.
     const LADERA = suelto([[26, 242.2], [28.8, 243.5], [32, 245.6], [35.2, 248.1], [36.9, 250.2], [37.6, 252.6], [38.2, 256], [36.6, 257.4], [33.2, 255.8], [29.6, 254.4], [27.2, 251.2], [26, 247.4]], 0.25), NORTE = suelto([[22, 226], [32, 225], [36.6, 230], [37.4, 233.2], [28.2, 236.2], [27.8, 240.6], [25.2, 241], [23.6, 236.4], [22.3, 232]], 0.3);
     firme(suelto([[25.6, 241.4], [28.9, 242.6], [39.6, 239.7], [38.4, 234.8], [39.6, 235.6], [41, 243], [41.2, 250], [42.4, 260], [39.6, 260.4], [38, 255.6], [37.4, 252.6], [36.7, 250.4], [35, 248.3], [31.8, 245.8], [28.6, 243.8]], 0.12), 0.06, MAT.tierra, '#b3a792', 2);
     firme(LADERA, 0.05, MAT.hierba, '#6b685a', 1.5); firme(NORTE, 0.05, MAT.hierba, '#666756', 1.5);
-    cerca(L_, (x, z) => suelo(x + 0.6, z) + 0.45 + 0.95 * Math.max(0, Math.min(1, (250.6 - z) / 5.5)) * Math.max(0.15, Math.min(1, (z - 232) / 4)), 0.5, '#a88a68', '#b49a7a');
-    const libre = (x: number, z: number) => !(z > 248 && Math.abs((x - 22.3) * 0.856 - (z - 248.3) * 0.517) < 3.4) && !(x > 26.8 && x < 40.4 && z > 233.6 && z < 243.8 + (28.9 - x) * 0.28 + 0.3);
-    for (let k = 0; k < 2300; k++) { const x = 22 + 17 * azar(k * 3.1 + 1), z = 225 + 33 * azar(k * 5.7 + 2); if (!enPoli(LADERA, x, z) && !enPoli(NORTE, x, z)) continue; junco(x, z, 0.14 + 0.24 * azar(k + 7), k % 37 === 0 ? '#c4ad3e' : k % 3 ? ver[k % 4] : '#a59a63'); }
-    m.con(MAT.hoja, () => { for (let k = 0; k < 26; k++) { const x = 28 + 20 * azar(k * 7.3 + 4), z = 244.5 + 11 * azar(k * 4.1 + 9), r = 0.3 + 0.3 * azar(k), y = suelo(x, z); if (!libre(x, z) || !enPoli(LADERA, x, z)) continue; hojas(m, 170, x * 13 + z, 0.09, k % 5 === 0 ? ['#7f7a98', '#6d7a5a', '#8b86a4'] : ver, (a, b) => { const g = a * 6.283, e = Math.sqrt(Math.max(0, 1 - b * b)); return { p: [x + Math.cos(g) * e * r, y + b * r * 0.8, z + Math.sin(g) * e * r], n: [Math.cos(g) * e, b + 0.2, Math.sin(g) * e] }; }); } });
-    grande(15.4, 242.5, 7.6, 3.7, 1.9, ['#4d6638', '#5c7540', '#425a31', '#6b8349'], '#6b4f3d', 3600, 0.8); }
+    cerca(L_, (x, z) => suelo(x + 0.6, z) + 0.45 + 0.95 * Math.max(0, Math.min(1, (250.6 - z) / 5.5)) * Math.max(0.15, Math.min(1, (z - 232) / 4)), 0.5, '#a88a68', '#b49a7a'); }
 
   // franja de hormigón al pie de la valla del solar de la calle Real (ortofoto)
   firme([[-50.1, -53], [-43, -55], [-38.6, -56.4], [-32.7, -58.6], [-22.6, -61.3], [-20.9, -49.2], [-21.2, -41.5], [-22.4, -41.5], [-22.3, -49.2], [-24.1, -59.6], [-32.1, -57], [-37.9, -54.9], [-42.5, -53.6], [-49.7, -51.6]], 0.23, MAT.hormigon, '#bdb3a1', 1.5);
@@ -408,7 +401,6 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   firme(suelto([[-21.5, -166.4], [-16.5, -164.1], [-11, -162.1], [-3, -160.6], [-3, -152], [-20, -152]], 0.2), 0.05, MAT.hierba, '#686a57', 1.5);
   firme(suelto([[-72, -168.4], [-66.2, -165.2], [-64.2, -162.2], [-65, -161], [-72, -159.4]], 0.25), 0.05, MAT.tierra, '#a98f74', 1.5);
   const LINDE = suelto([[-84.5, -165.4], [-74.3, -168.8], [-71.6, -168.4], [-71.8, -159.4], [-75.5, -159.4], [-80, -160.4], [-84.5, -160.6]], 0.3); firme(LINDE, 0.055, MAT.hierba, '#696a58', 1.5);
-  for (let k = 0; k < 260; k++) { const h = k % 2 === 0, x = h ? -20 + 16 * azar(k * 3.3) : -84 + 13 * azar(k * 3.3), z = h ? -161 + 8 * azar(k * 5.1) : -168 + 9 * azar(k * 5.1); if (!h && !enPoli(LINDE, x, z)) continue; if (h && z < -164.1 + (-16 - x) * -0.3) continue; junco(x, z, 0.14 + 0.2 * azar(k), ['#5f7a3a', '#6f8a42', '#4f6a31'][k % 3]); }
 
   // pilar de obra ante Castillo 24: basamento, fuste con la cruz de hierro en su cara de poniente, franja verde y amarilla, hornacina y lazo de forja
   { const x = -88.8, z = -134.4, G = -0.06, y0 = Math.min(suelo(x - 1.1, z + 1.1), suelo(x + 1.1, z - 1.1)), b = y0 + 0.95, HI = '#6b3226', u: P2 = [Math.cos(G), Math.sin(G)];
@@ -443,6 +435,6 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   // silos metálicos con su torre elevadora, a la entrada del pueblo
   for (const [x, z, r, h] of [[-409, -117, 3.1, 11.5], [-414, -108, 3.1, 9], [-405, -122, 3.1, 9], [-409.5, -100.5, 3.1, 9]]) { const y0 = suelo(x, z); m.con(MAT.metal, () => { const N = 20, v = (k: number, q: number, e: number): V3 => [x + Math.cos((k / N) * 6.283) * q, y0 + e, z + Math.sin((k / N) * 6.283) * q]; for (let k = 0; k < N; k++) { const n: V3 = [Math.cos(((k + 0.5) / N) * 6.283), 0, Math.sin(((k + 0.5) / N) * 6.283)]; for (let e = 0; e < h; e += 0.9) m.quad(v(k, r, e), v(k + 1, r, e), v(k + 1, r, Math.min(h, e + 0.9)), v(k, r, Math.min(h, e + 0.9)), matiz('#a9b0b3', azar(Math.round(e) + k * 3), 0.06), n); m.tri(v(k, r + 0.1, h), v(k + 1, r + 0.1, h), [x, y0 + h + 1.5, z], '#9aa2a6', [n[0], 1.2, n[2]]); } }); choca(x, z, r * 0.8); }
   { const x = -412, z = -112.5, y0 = suelo(x, z); m.con(MAT.metal, () => poste(m, x, z, y0, y0 + 17, 0.55, '#8c4a34')); choca(x, z, 0.4); }
-  void barandilla; void abeto; void mata; void redonda; void roca; void junco; void paso; void cebra; void trazos; void direccion; void patas; void arbusto; void texto;
+  void barandilla; void abeto; void mata; void redonda; void grande; void cedro; void enPoli; void roca; void junco; void paso; void cebra; void trazos; void direccion; void patas; void arbusto; void texto;
 
 }

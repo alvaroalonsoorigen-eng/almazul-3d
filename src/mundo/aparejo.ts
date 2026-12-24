@@ -261,8 +261,9 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     vec2 ul = (w.xz - uLejos.xy) / uLejos.zw;
     vec3 o = mix(texture(tLejos, ul).rgb, o1, enO);
     // De cerca la foto aérea solo da el tono general: sus manchas borrosas se cambian por grano nítido, y se templan blancos y amarillos.
-    vec3 lisa = mix(textureLod(tLejos, ul, 1.).rgb, textureLod(tOrto, uo, 5.).rgb, enO);
-    o = mix(o, mix(o, lisa, 0.62), cerca);
+    vec3 lisa = mix(textureLod(tLejos, ul, 1.).rgb, textureLod(tOrto, uo, 3.).rgb, enO);
+    float hierba = o.g - max(o.r, o.b) * 0.97;
+    o = mix(o, mix(o, lisa, 0.8), cerca);
     float lu = dot(o, vec3(0.3, 0.6, 0.1)); o *= mix(1., min(1., 0.36 / max(lu, 0.01)), cerca * 0.8);
     o = mix(o, vec3(lu * 1.02, lu, lu * 0.8) * min(1., 0.36 / max(lu, 0.01)), smoothstep(0.55, 0.75, 1. - o.b / max(o.r, 0.01)) * 0.7);
     // Azules y violetas de la foto aérea (sombras, coches, toldos): a gris tierra.
@@ -270,11 +271,19 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     // Rosas de los tejados y de su reflejo en la foto: a tierra clara.
     o = mix(o, dot(o, vec3(0.3, 0.6, 0.1)) * vec3(1.12, 1., 0.8), 0.85 * smoothstep(0.62, 0.85, o.b / max(o.g, 0.01)) * smoothstep(1.08, 1.3, o.r / max(o.g, 0.01)));
     s.c = mix(o, mix(o * 1.12, c, 0.14), cerca) * 0.95;
-    s.c *= mix(1., 0.8 + 0.22 * nubes(w.xz * 0.9) + 0.2 * nubes(w.xz * 3.1 + 9.), cerca);
-    float verde = smoothstep(0.0, 0.09, s.c.g - max(s.c.r, s.c.b) * 0.97);
+    // La foto dice cuánta hierba hay; el borde lo pone un ruido fino, para que salgan corros de hierba y calvas de tierra y no un difuminado.
+    float n1 = nubes(w.xz * 0.9), n2 = nubes(w.xz * 3.1 + 9.);
+    s.c *= mix(1., 0.86 + 0.14 * n1 + 0.14 * n2, cerca);
+    float verde = smoothstep(-0.05, 0.05, mix(s.c.g - max(s.c.r, s.c.b) * 0.97, hierba, 0.5));
+    float corro = smoothstep(0.38, 0.62, verde * 0.62 + (n1 - 0.5) * 0.75 + (n2 - 0.5) * 0.65 + 0.19);
+    verde = mix(verde, corro, cerca);
+    float lz = dot(s.c, vec3(0.3, 0.6, 0.1));
+    s.c = mix(s.c, lz * mix(vec3(1.26, 0.95, 0.69), vec3(0.84, 0.86, 0.64), verde), cerca * 0.7);
+    // De lejos, los campos conservan su contraste: sin esto el sol los deja todos del mismo color arena.
+    s.c *= mix(0.74, 0.76, cerca);
     s.uv = w.xz / 2.;
     float lej = smoothstep(90., 10., distance(w, cameraPosition));
-    s.c *= mix(granoVario(s.uv, 11., 0.75 * lej), granoVario(s.uv, 12., 0.95 * lej), verde);
+    s.c *= mix(granoVario(s.uv, 11., 0.75 * lej), granoVario(s.uv, 12., 0.7 * lej), verde);
 #ifndef LIGERO
     s.c *= mix(vec3(1.), granoVario(w.xz / 0.62 + 3.7, 12., 0.8), verde * smoothstep(16., 3., distance(w, cameraPosition)));
 #endif
@@ -386,11 +395,14 @@ function pila(talla: number, letra: string, anis: number, capas = Array.from({ l
 
 let fina: Promise<void> | null = null;
 /** Santiago Mínguez y la plaza: revoco, piedra, hormigón y enfoscado a 2048 píxeles (1024 en el móvil). */
-export function cargarFina() {
+export function cargarFina(gl: WebGLRenderer, quieto: () => boolean) {
   if (fina || document.getElementById('datos-pueblo')) return;
   const talla = TACTIL ? 1024 : 2048;
+  // Subir estas fotos a la tarjeta gráfica cuesta un tirón: se hace de una en una y mientras la persona está parada (como mucho 20 s de espera).
+  const pausa = () => new Promise<void>((ok) => { const t0 = performance.now(); let n = 0; const mira = () => { n = quieto() ? n + 1 : 0; if (n >= 4 || performance.now() - t0 > 20000) ok(); else setTimeout(mira, 100); }; mira(); });
   fina = (async () => {
-    const a = await pila(talla, 'c', 8, [2, 3, 8, 0]), b = await pila(talla, 'n', 8, [2, 3, 8, 0]);
+    const a = await pila(talla, 'c', 8, [2, 3, 8, 0]); await pausa(); gl.initTexture(a);
+    const b = await pila(talla, 'n', 8, [2, 3, 8, 0]); await pausa(); gl.initTexture(b);
     comunes.tGrano2.value = a; comunes.tRelieve2.value = b; comunes.u2k.value = 1;
   })().catch(() => { /* sin alta definición se sigue con la normal */ });
 }

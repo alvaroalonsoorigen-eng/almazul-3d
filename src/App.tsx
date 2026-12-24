@@ -138,8 +138,8 @@ function ComoJugar() {
       <div className="panel" role="dialog" aria-modal="true" aria-label="Cómo jugar" onClick={(e) => e.stopPropagation()}>
         <header><h2>Cómo jugar</h2><button className="cierra" aria-label="Cerrar" autoFocus onClick={() => abrirAyuda(false)}>×</button></header>
         <dl className="pasos">{pasos.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-        {TACTIL && <button className="alterna" aria-pressed={invertido} onClick={invertirGiro}>Invertir el giro: {invertido ? 'sí' : 'no'}</button>}
-        <button className="principal" onClick={() => abrirAyuda(false)}>Entendido</button>
+        <div className="pie">{TACTIL && <button className="alterna" aria-pressed={invertido} onClick={invertirGiro}>Invertir el giro: {invertido ? 'sí' : 'no'}</button>}
+        <button className="principal" onClick={() => abrirAyuda(false)}>Entendido</button></div>
       </div>
     </div>
   );
@@ -173,6 +173,13 @@ function MandosTactiles() {
   const base = useRef<HTMLDivElement>(null);
   const [pomo, setPomo] = useState<{ dx: number; dy: number } | null>(null);
   const R = 56;
+  // Al salir a la portada, cambiar de aplicación o girar el móvil no llega el aviso de «dedo levantado»: se sueltan a mano.
+  useEffect(() => {
+    const suelta = () => { joy.current = mira.current = null; entrada.joyX = entrada.joyY = 0; setPomo(null); };
+    if (!dentro) suelta();
+    addEventListener('blur', suelta); addEventListener('orientationchange', suelta); document.addEventListener('visibilitychange', suelta);
+    return () => { removeEventListener('blur', suelta); removeEventListener('orientationchange', suelta); document.removeEventListener('visibilitychange', suelta); };
+  }, [dentro]);
   if (!dentro) return null;
   const abajo = (e: React.PointerEvent) => {
     (e.target as Element).setPointerCapture(e.pointerId);
@@ -199,7 +206,7 @@ function MandosTactiles() {
     if (mira.current?.id === e.pointerId) mira.current = null;
   };
   return (
-    <div className="tactil" onPointerDown={abajo} onPointerMove={mueve} onPointerUp={arriba} onPointerCancel={arriba}>
+    <div className="tactil" onPointerDown={abajo} onPointerMove={mueve} onPointerUp={arriba} onPointerCancel={arriba} onLostPointerCapture={arriba}>
       <div ref={base} className={pomo ? 'joy activo' : 'joy'}><div className="pomo" style={{ transform: `translate(${pomo?.dx ?? 0}px, ${pomo?.dy ?? 0}px)` }} /></div>
       <Ayuda />
     </div>

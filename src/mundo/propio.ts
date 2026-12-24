@@ -3,6 +3,7 @@ import { alturaTerreno, dentro, registrarSuelo, type Datos } from '../datos';
 import type { Malla } from './malla';
 import type { Segmento } from './edificios';
 import { detalles } from './detalles';
+import { cementerio } from './cementerio';
 import { ATRIO, cotaAtrio } from './monumentos';
 
 /** Coronación de la plataforma con gradas del costado de Real 1. */
@@ -21,4 +22,4 @@ export function suelosPropios(d: Datos) {
   registrarSuelo(d, { x0: -83, x1: -73, z0: -64, z1: -50, dentro: (x, z) => { const [s, v] = q(x, z); return s > -1 && s < L && v > 0 && v < 2.84 && COTA_GRADA - Math.max(0, Math.ceil((v - 1.7) / 0.38)) * 0.25 > alturaTerreno(d, x, z) + 0.15; }, y: (x, z) => COTA_GRADA - Math.max(0, Math.ceil((q(x, z)[1] - 1.7) / 0.38)) * 0.25 });
 }
 
-export function mallaPropia(_d: Datos, suelo: (x: number, z: number) => number, m: Malla, segs: Segmento[]) { detalles(suelo, m, segs); }
+export function mallaPropia(_d: Datos, suelo: (x: number, z: number) => number, m: Malla, segs: Segmento[]) { detalles(suelo, m, segs); cementerio(suelo, m, segs); }

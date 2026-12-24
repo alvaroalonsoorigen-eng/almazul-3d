@@ -151,7 +151,15 @@ nf = 0
 FRENTES = json.load(open(R + '/scripts/frentes.json')) if os.path.exists(R + '/scripts/frentes.json') else {}
 for ref, c in FC.items():
     g = [e for e in eds if e['id'].split('_')[0] == ref]
-    if not g or any((sv.get(e['id']) or {}).get('h') for e in g): continue
+    if g and any((sv.get(e['id']) or {}).get('h') for e in g):
+        # Los huecos son de Street View; si su ficha no dice material ni color, valen los de la foto del Catastro.
+        for e in g:
+            if e['id'] in {q['id'] for q in sv.get('nuevos', [])}: continue
+            f = e.setdefault('fachada', {}); dice = {**(sv.get(ref[:7]) or {}), **(sv.get(e['id']) or {})}
+            if f.get('frente') and 'k' not in dice and 'k' in c: f['k'] = c['k']
+            if 'c' not in dice and not any(q in dice for q in ('m', 'm2', 'c2')): f.update({k: c[k] for k in ('m', 'c', 'm2', 'c2') if k in c}); f.pop('_ap', None)
+        continue
+    if not g: continue
     idm, fr = next(((e['id'], e['fachada']['frente']) for e in g if (e.get('fachada') or {}).get('frente')), None) or mejor.get(ref, (None, None))
     if ref in FRENTES:
         # Lado que se ve en la foto, revisado a mano en las casas de esquina.
@@ -176,6 +184,12 @@ for e in eds:
     if f.get('_ap'): f['c'] = f['_ap']
     if f.get('m') == 'm' and str(f.get('c', '')).startswith('#'): f['_ap'] = f['c']; f['c'] = apaga(f['c'])
     else: f.pop('_ap', None)
+# Red de seguridad: con huecos y sin material o color, valor de serie y aviso, para que nada salga blanco por descuido.
+for e in eds:
+    f = e.get('fachada') or {}
+    if f.get('frente') and f.get('h', '_') != '_' and any(k not in f for k in 'mck'):
+        print('OJO: ficha sin', [k for k in 'mck' if k not in f], e['id'])
+        for k, v in (('m', 'r'), ('c', '#d8ccb8'), ('k', '#6a5a48')): f.setdefault(k, v)
 print(nf, 'fachadas tomadas de la foto del Catastro')
 # Plantas: manda la foto cuando enseña más pisos que el Catastro y el láser lo confirma.
 try: _al = json.load(open(R + '/data/raw/alturas.json'))

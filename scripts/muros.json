@@ -1,70 +1,1312 @@
 [
-{"p": [-49.9, -52.3, -42.8, -54.3, -38.3, -55.6, -32.4, -57.8, -23.3, -60.4, -21.6, -49.2, -21.9, -41.5], "tipo": "malla", "alto": 1.5, "color": "#9a9c9a", "murete": 0.1, "reja_h": 1.4, "reja_color": "#9a9c9a", "porton": "no", "n": "Malla con postes de acero que cierra el solar de Real 4 a 10. Alto aproximado.", "remate": "nada"},
-{"p": [1.2, -71.7, 6.2, -72.9], "tipo": "piedra", "alto": 2.3, "color": "#b08a66", "remate": "teja", "porton": "no", "n": "Tapia de Real 15, con escudo de piedra en relieve y trepadora. Alto aproximado."},
-{"p": [22, -96, 30.1, -99.8], "tipo": "piedra", "alto": 2.0, "color": "#cbb5a3", "remate": "teja", "porton": "gris", "porton_en": [27.2, -98.4], "porton_w": 3.5, "n": "Cierre al fondo del ensanche de Real 21, medidas aproximadas."},
-{"p": [45, -107.8, 50.5, -114.3], "tipo": "piedra", "alto": 2.3, "color": "#b0775a", "remate": "piedras", "porton": "madera", "porton_en": [48.4, -111.8], "porton_w": 1.3, "n": "Muro de ruina con puerta vieja de tablas. Medidas aproximadas."},
-{"p": [70.1, -139.8, 75.5, -150.2], "tipo": "piedra", "alto": 1.0, "color": "#a07860", "remate": "piedras", "porton": "no", "n": "Murete de piedra del solar de Real 31, con un poste de madera. Final aproximado."},
-{"p": [75.5, -150.2, 76.4, -151.9], "tipo": "sillar", "alto": 2.0, "color": "#c4b194", "remate": "losa", "porton": "no", "n": "Paño de bloque que imita piedra, con el número 33. Posición aproximada."},
-{"p": [-29, -130.5, -29.2, -137.8], "tipo": "encalada", "alto": 2.3, "color": "#e6d9c9", "remate": "nada", "porton": "gris", "porton_en": [-29.1, -133.4], "porton_w": 1.3, "n": "Tapia de Castillo 27, rematada con una hilada de celosía cerámica roja; marco rojo en la puerta. Vista en Street View (abril de 2024); altura aproximada.", "celosia": true, "cerco": "#a5523c"},
-{"p": [40.2, -35.2, 36, -32.4, 31.8, -30.2], "tipo": "piedra", "alto": 0.6, "color": "#a89c8e", "remate": "nada", "porton": "no", "n": "murete que separa la calle San Pedro de la explanada delante del 22, según la ortofoto; deja libre la puerta verde"},
-{"id": "colm1", "p": [-19.4, -173.6, -18.7, -169.9, -12.2, -168.2, -0.4, -166.3], "tipo": "piedra", "alto": 2.1, "color": "#b48d6c", "remate": "teja", "porton": "verde", "porton_en": [-19.1, -171.9], "porton_w": 0.9, "n": "Tapia de mampostería con puerta verde y escalones, a la derecha de Colmenas 54 (Street View, 2024)."},
-{"id": "colm2", "p": [7.6, -166.4, 9.5, -184, 2.6, -186.6, -8.7, -184.8], "tipo": "piedra", "alto": 2.0, "color": "#b9835f", "remate": "teja", "porton": "no", "n": "Cierre de adobe y piedra del corral de Colmenas 54 y 56 (foto del Catastro y ortofoto). Alto aproximado."},
-{"id": "colm3", "p": [-36.3, -183.6, -47.9, -183.8, -60, -180.6], "tipo": "encalada", "alto": 2.1, "color": "#b59b76", "remate": "teja", "porton": "no", "n": "Tapia revocada del jardín de Colmenas 35 y 37 (Street View, 2024)."},
-{"id": "colm4", "p": [-22.6, -167.6, -17, -164.9, -11.5, -162.9], "tipo": "poyete", "alto": 0.8, "color": "#a59b8c", "porton": "no", "n": "Murete de hormigón que contiene el solar en cuesta."},
-{"p": [3.6, -15.7, 6, -17.4], "tipo": "tapial", "alto": 2.0, "color": "#8f5f49", "remate": "piedras", "porton": "no", "n": "Tapia de adobe entre San Pedro 5 y 7 (foto de 2015). Alto aproximado."},
-{"p": [9.8, -20.3, 13.1, -22.5], "tipo": "tapial", "alto": 2.5, "color": "#96674f", "remate": "teja", "porton": "no", "n": "Tapia de adobe entre San Pedro 7 y 9 (foto de 2015). Alto aproximado."},
-{"id": "b1229405", "p": [-54.5, 1.9, -52, 7.2, -46, 15, -40, 21.5], "tipo": "piedra", "alto": 1.6, "color": "#a98d76", "remate": "losa", "porton": "no", "n": "Tapia de mampostería rojiza con paños de revoco terroso y remate de losa. Vista en Street View (abril de 2024); altura aproximada.", "marco": 7},
-{"id": "b1229405s", "p": [-40, 21.5, -51.2, 24.2, -65.5, 27.9], "tipo": "piedra", "alto": 1.7, "color": "#a38e7d", "remate": "losa", "porton": "no", "n": "Solo en la ortofoto. Altura estimada."},
-{"id": "b1331701", "p": [65.5, -169.6, 68.5, -165.8, 73.7, -159.4, 77.7, -154.5], "tipo": "piedra", "alto": 2.2, "color": "#b08a78", "remate": "nada", "porton": "no", "n": "Tapia de mampostería rojiza con coronación de mortero. Vista en Street View (abril de 2024); altura aproximada."},
-{"id": "b1331701e", "p": [75.9, -164.7, 80.5, -159.3], "tipo": "piedra", "alto": 0.9, "color": "#a8877a", "remate": "piedras", "porton": "no", "n": "Murete bajo de piedra suelta. Vista en Street View (abril de 2024); altura aproximada."},
-{"id": "b1231711", "p": [-57.6, -117.6, -57.8, -113.6], "tipo": "piedra", "alto": 1.2, "color": "#957b6d", "remate": "piedras", "porton": "no", "n": "Resto de muro, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1331306", "p": [11.6, -210.7, 16.4, -210.1, 17, -208.4, 16.1, -202], "tipo": "tapial", "alto": 1.8, "color": "#886759", "remate": "piedras", "porton": "no", "n": "Ruina sin cubierta, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1331302a", "p": [17, -208.4, 21.7, -208.1, 21.6, -204.2], "tipo": "tapial", "alto": 1.4, "color": "#886759", "remate": "piedras", "porton": "no", "n": "Ruina, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1331302b", "p": [19.4, -189.3, 23.2, -189.3], "tipo": "encalada", "alto": 2, "color": "#afa79a", "remate": "teja", "porton": "gris", "n": "Tapia entre la nave y el cobertizo, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [21.6, -189.3], "porton_w": 1.0},
-{"id": "b1331301n", "p": [17.4, -214.7, 20.1, -228.5, 30.5, -224.4, 30.5, -215.5], "tipo": "tapial", "alto": 0.9, "color": "#906c5d", "remate": "piedras", "porton": "no", "n": "Cerca de adobe de la era, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1331301e", "p": [30.5, -210.5, 30.6, -203.9, 30.6, -197.6], "tipo": "tapial", "alto": 0.9, "color": "#906c5d", "remate": "piedras", "porton": "no", "n": "Cerca de adobe de la era, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1329302", "p": [8.6, -6.6, 14.8, -6.4, 18.3, -2.6], "tipo": "tapial", "alto": 1.9, "color": "#886759", "remate": "piedras", "porton": "madera", "n": "Ruina con cancela de tablas, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [16.6, -4.4], "porton_w": 1.9},
-{"id": "b1330706", "p": [81.8, -23.2, 79.5, -20.5, 74.1, -14.8], "tipo": "tapial", "alto": 1.8, "color": "#94796b", "remate": "teja", "porton": "no", "n": "Tapia de los cobertizos. Solo en la ortofoto. Altura estimada."},
-{"id": "b1330509", "p": [105.4, -103, 100.9, -97.1, 100.2, -96.3], "tipo": "tapial", "alto": 2.6, "color": "#906c5d", "remate": "piedras", "porton": "madera", "n": "Fachada que queda de la casa hundida, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [102.4, -99.1], "porton_w": 1.3},
-{"id": "b1430403", "p": [112.3, -101.2, 107.2, -95.7, 119.5, -91, 120.8, -91.9], "tipo": "piedra", "alto": 1.7, "color": "#8e7062", "remate": "piedras", "porton": "no", "n": "Ruina de piedra, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1231905", "p": [-97, -160, -96.4, -156.5, -95.6, -153.2], "tipo": "piedra", "alto": 2.8, "color": "#93766a", "remate": "piedras", "porton": "madera", "n": "Muro de mampostería en ruina, de coronación irregular. Vista en Street View (abril de 2024); altura aproximada.", "porton_en": [-96.4, -156.6], "porton_w": 1.2},
-{"id": "b1231905s", "p": [-95.6, -153.2, -89.7, -151.4], "tipo": "piedra", "alto": 2.2, "color": "#93766a", "remate": "piedras", "porton": "no", "n": "Solo en la ortofoto. Altura estimada."},
-{"id": "b1231905e", "p": [-90.8, -161.7, -87.3, -162.9, -86.2, -158.6, -87.3, -158.4, -87.3, -154.8], "tipo": "tapial", "alto": 2.4, "color": "#866253", "remate": "piedras", "porton": "no", "n": "Adobe en ruina junto al solar, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1231602", "p": [-36, -163.3, -33.9, -158.3, -31.2, -152.6], "tipo": "tapial", "alto": 1.8, "color": "#a36a50", "remate": "nada", "porton": "no", "n": "Tapia de adobe sobre base de mampostería, solar en alto. Vista en Street View (abril de 2024); altura aproximada.", "zoc": 0.95, "zoc_color": "#94705d"},
-{"id": "b1231602s", "p": [-31.2, -152.6, -25.3, -154.9, -20.6, -156.8], "tipo": "piedra", "alto": 0.7, "color": "#906c5d", "remate": "piedras", "porton": "no", "n": "Muro del solar en alto, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1229412", "p": [-102.4, -5.8, -94.6, 7.4, -88.6, 17.8], "tipo": "malla", "alto": 1.4, "color": "#989590", "remate": "piedras", "porton": "no", "n": "Valla metálica verde del prado, foto del Catastro y ortofoto. Altura estimada.", "murete": 0.25, "reja_h": 1.3, "reja_color": "#3f6b45"},
-{"id": "b1229413", "p": [-88, -20, -96.7, -16.1, -104.4, -10.6], "tipo": "sillar", "alto": 1.3, "color": "#a3a19c", "remate": "nada", "porton": "no", "n": "Tapia de bloque de hormigón gris. Vista en Street View (abril de 2024); altura aproximada.", "marco": 9},
-{"id": "b1231729n", "p": [-90.9, -116.1, -87.1, -117.7, -81.5, -121.8], "tipo": "encalada", "alto": 2, "color": "#a79276", "remate": "nada", "porton": "gris", "n": "Cierre ocre del patio con portón metálico, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [-88.9, -116.9], "porton_w": 3.2, "marco": 7},
-{"id": "b1231729s", "p": [-76.3, -104.7, -70.8, -108, -68, -110], "tipo": "sillar", "alto": 1.9, "color": "#a19e9a", "remate": "nada", "porton": "no", "n": "Tapia de bloque gris del patio, foto del Catastro y ortofoto. Altura estimada.", "marco": 9},
-{"id": "b1231716", "p": [-58, -96.1, -60.8, -93.4], "tipo": "sillar", "alto": 2.3, "color": "#d5d2ca", "remate": "teja", "porton": "negro", "n": "Tapia de bloque crema con puerta negra, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [-60, -94.2], "porton_w": 1.0, "marco": 9},
-{"id": "b1130511", "p": [-141.9, -91.3, -141, -82.1], "tipo": "encalada", "alto": 2.3, "color": "#b58a76", "remate": "teja", "porton": "marron", "n": "Tapia rosada con portón marrón y remate de teja. Vista en Street View (julio de 2018); altura aproximada.", "porton_en": [-141.6, -88], "porton_w": 2.8, "marco": 7},
-{"id": "b1130502", "p": [-144.6, -100.4, -142.4, -94.1, -141.9, -91.3], "tipo": "encalada", "alto": 1.8, "color": "#a99276", "remate": "teja", "porton": "negro", "n": "Tapia ocre con portón oscuro, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [-143.9, -98.5], "porton_w": 3, "marco": 7},
-{"id": "b1130502n", "p": [-144, -100.4, -136.1, -106, -126.1, -112.5, -120.4, -115.5], "tipo": "piedra", "alto": 1.6, "color": "#a09386", "remate": "nada", "porton": "no", "n": "Solo en la ortofoto. Altura estimada."},
-{"id": "b1229407", "p": [-31.7, 33.8, -25.8, 45.4, -22.9, 51.3], "tipo": "piedra", "alto": 1.8, "color": "#a5836a", "remate": "teja", "porton": "no", "n": "Tapia larga de mampostería ocre rojiza rematada con teja curva. Vista en Street View (abril de 2024); altura aproximada."},
-{"id": "b1230616", "p": [-54.4, -91.1, -52.7, -92, -48.1, -99], "tipo": "encalada", "alto": 2.3, "color": "#a38968", "remate": "nada", "porton": "madera", "n": "Tapia ocre con puerta de tablas, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [-49.9, -96.2], "porton_w": 1.5, "marco": 7},
-{"id": "b1230617", "p": [-48.1, -99, -42.7, -107.2], "tipo": "encalada", "alto": 2.4, "color": "#9b7966", "remate": "nada", "porton": "gris", "n": "Tapia con puerta de chapa, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [-44.2, -104.9], "porton_w": 2.2, "marco": 7},
-{"id": "b1230617m", "p": [-47.8, -98.6, -40.5, -85], "tipo": "encalada", "alto": 1.7, "color": "#ada599", "remate": "nada", "porton": "no", "n": "Medianera entre corrales. Solo en la ortofoto. Altura estimada.", "marco": 7},
-{"id": "b1231507", "p": [-80.8, -174, -88.8, -171.2], "tipo": "sillar", "alto": 2.1, "color": "#a39d92", "remate": "losa", "porton": "gris", "n": "Tapia de bloque gris con portón de chapa (Colmenas, junto al 23). Vista en Street View (abril de 2024); altura aproximada.", "marco": 9, "porton_en": [-86.8, -171.9], "porton_w": 3.6, "porton_h": 2.0},
-{"id": "b1329501n", "p": [67.3, -7.2, 75.7, -8.6], "tipo": "piedra", "alto": 1, "color": "#927c6f", "remate": "piedras", "porton": "no", "n": "Ruina, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1329501c", "p": [67.4, -3.6, 75.7, -5], "tipo": "piedra", "alto": 0.9, "color": "#927c6f", "remate": "piedras", "porton": "no", "n": "Ruina, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1329501s", "p": [67.5, 1.4, 72.1, 0.9, 75.6, 0.9], "tipo": "piedra", "alto": 0.9, "color": "#927c6f", "remate": "piedras", "porton": "no", "n": "Ruina, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1329906", "p": [27.7, 44.1, 32.7, 60.6, 20.6, 64], "tipo": "piedra", "alto": 1.6, "color": "#a09386", "remate": "nada", "porton": "no", "n": "Solo en la ortofoto. Altura estimada."},
-{"id": "b1330413", "p": [-0.4, -105.8, -0.2, -105.1, 0.9, -105.4, 7, -107, 7.5, -104.8], "tipo": "encalada", "alto": 2.1, "color": "#908b83", "remate": "nada", "porton": "gris", "n": "Tapia de cemento del patio, que cierra también el fondo del callejón, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [2, -105.7], "porton_w": 0.95},
-{"id": "b1330406c", "p": [3.9, -103.5, 7.5, -104.8, 14.6, -107.2], "tipo": "piedra", "alto": 2.0, "color": "#a3705a", "remate": "piedras", "porton": "no", "n": "Tapia de piedra y adobe del lado derecho del callejón, foto del Catastro (1330413) y ortofoto. Altura estimada."},
-{"id": "b1430905", "p": [118.7, -47.5, 105.9, -56.8, 107.9, -63.5, 112.3, -67.7, 117.5, -63.4, 123.1, -58.8], "tipo": "piedra", "alto": 1.5, "color": "#a09386", "remate": "piedras", "porton": "no", "n": "Solo en la ortofoto. Altura estimada."},
-{"id": "b1431602", "p": [162.6, -156.9, 169, -156.2, 168.3, -151.3, 162.1, -152.2, 162.6, -156.9], "tipo": "piedra", "alto": 1.6, "color": "#a09386", "remate": "piedras", "porton": "no", "n": "Caseta sin cubierta. Solo en la ortofoto. Altura estimada."},
-{"id": "b1329907", "p": [7.9, 32.4, 12, 31.8], "tipo": "piedra", "alto": 2.3, "color": "#786b63", "remate": "nada", "porton": "verde", "n": "Portón verde entre machones de piedra, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [9.9, 32.1], "porton_w": 3},
-{"id": "b1330120", "p": [-13.8, -14.2, -10.3, -15, -8, -15.5], "tipo": "encalada", "alto": 2.1, "color": "#ab855f", "remate": "nada", "porton": "gris", "n": "Tapia ocre de Soledad 9, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [-12.8, -14.4], "porton_w": 1, "marco": 7},
-{"id": "b1229411a", "p": [-85.5, 11.4, -85.15, 16.2], "tipo": "encalada", "alto": 2, "color": "#b5b0aa", "remate": "nada", "porton": "granate", "n": "Portón granate de chapa entre machones de revoco. Vista en Street View (abril de 2024); altura aproximada.", "porton_en": [-85.3, 14], "porton_w": 3},
-{"id": "b1229411b", "p": [-85.15, 16.2, -84.8, 19.3, -83.9, 23.5], "tipo": "verja", "alto": 0.9, "color": "#7d4a42", "remate": "losa", "porton": "no", "n": "Murete granate con verja roja. Vista en Street View (abril de 2024); altura aproximada.", "murete": 0.9, "reja_h": 0.9, "reja_color": "#9c3f38", "marco": 3},
-{"id": "b1229410n", "p": [-68.5, 42.9, -66.8, 46.55], "tipo": "tapial", "alto": 2.4, "color": "#a8866c", "remate": "teja", "porton": "madera", "porton_en": [-67.65, 44.7], "porton_w": 2.6, "porton_h": 2.05, "n": "Portón doble de tablas envejecidas bajo tejadillo. Vista en Street View (abril de 2024); altura aproximada."},
-{"id": "b1229410", "p": [-66.8, 46.55, -59.4, 62.4], "tipo": "tapial", "alto": 2, "color": "#a8795f", "remate": "nada", "porton": "no", "n": "Tapia larga de revoco terroso desconchado. Vista en Street View (abril de 2024); altura aproximada."},
-{"id": "b1130402", "p": [-196.6, -87, -184.9, -88.7, -170, -90.2], "tipo": "tapial", "alto": 1.7, "color": "#9d7f6b", "remate": "piedras", "porton": "gris", "n": "Tapia de adobe con portón de chapa entre machones, foto del Catastro y ortofoto. Altura estimada.", "porton_en": [-190, -88], "porton_w": 3},
-{"id": "b1331201", "p": [-0.1, -166.05, 7.6, -165.4], "tipo": "tapial", "alto": 1.7, "color": "#a39787", "remate": "teja", "porton": "no", "n": "Tapia con revoco de cemento sobre base de piedra y remate de teja. Vista en Street View (abril de 2024); altura aproximada.", "marco": 7, "zoc": 0.5, "zoc_color": "#9c7763"},
-{"id": "b1330707", "p": [66.2, -29.9, 70.1, -23.2, 72, -18.8], "tipo": "tapial", "alto": 1.8, "color": "#94796b", "remate": "piedras", "porton": "no", "n": "Muro de adobe del patio, foto del Catastro y ortofoto. Altura estimada."},
-{"id": "b1130511n", "p": [-141.7, -91.4, -130.3, -93.4], "tipo": "encalada", "alto": 1.6, "color": "#a99276", "remate": "nada", "porton": "no", "n": "Tapia medianera. Solo en la ortofoto. Altura estimada.", "marco": 7},
-{"id": "b1229407w", "p": [-46.6, 38.4, -42.9, 55], "tipo": "piedra", "alto": 1.6, "color": "#a09386", "remate": "nada", "porton": "no", "n": "Tapia medianera. Solo en la ortofoto. Altura estimada."},
-{"id": "b1329906w", "p": [15.1, 42.5, 16.1, 45.9, 18.3, 53.3], "tipo": "piedra", "alto": 1.6, "color": "#a09386", "remate": "nada", "porton": "no", "n": "Tapia medianera. Solo en la ortofoto. Altura estimada."},
-{"id": "b1328202o", "p": [-31.6, 137.4, -23.7, 157], "tipo": "verja", "alto": 0.9, "color": "#c9b99c", "murete": 0.9, "reja_h": 0.8, "reja_color": "#ece8e0", "marco": 1, "remate": "losa", "porton": "no", "n": "Muro de bloque con balaustres blancos (foto del Catastro); balaustres simplificados. Altura estimada."},
-{"id": "b1328202s", "p": [-23.7, 157, -2.5, 149.1, -6, 134.3], "tipo": "encalada", "alto": 1.6, "color": "#c4b59c", "remate": "losa", "porton": "no", "n": "Tapia del patio. Solo en la ortofoto. Altura estimada."}
+ {
+  "p": [
+   -49.9,
+   -52.3,
+   -42.8,
+   -54.3,
+   -38.3,
+   -55.6,
+   -32.4,
+   -57.8,
+   -23.3,
+   -60.4,
+   -21.6,
+   -49.2,
+   -21.9,
+   -41.5
+  ],
+  "tipo": "malla",
+  "alto": 1.5,
+  "color": "#9a9c9a",
+  "murete": 0.1,
+  "reja_h": 1.4,
+  "reja_color": "#9a9c9a",
+  "porton": "no",
+  "n": "Malla con postes de acero que cierra el solar de Real 4 a 10. Alto aproximado.",
+  "remate": "nada"
+ },
+ {
+  "p": [
+   1.2,
+   -71.7,
+   6.2,
+   -72.9
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#b08a66",
+  "remate": "teja",
+  "porton": "no",
+  "n": "Tapia de Real 15, con escudo de piedra en relieve y trepadora. Alto aproximado."
+ },
+ {
+  "p": [
+   22,
+   -96,
+   30.1,
+   -99.8
+  ],
+  "tipo": "piedra",
+  "alto": 2.0,
+  "color": "#cbb5a3",
+  "remate": "teja",
+  "porton": "gris",
+  "porton_en": [
+   27.2,
+   -98.4
+  ],
+  "porton_w": 3.5,
+  "n": "Cierre al fondo del ensanche de Real 21, medidas aproximadas."
+ },
+ {
+  "p": [
+   45,
+   -107.8,
+   50.5,
+   -114.3
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#b0775a",
+  "remate": "piedras",
+  "porton": "madera",
+  "porton_en": [
+   48.4,
+   -111.8
+  ],
+  "porton_w": 1.3,
+  "n": "Muro de ruina con puerta vieja de tablas. Medidas aproximadas."
+ },
+ {
+  "p": [
+   70.1,
+   -139.8,
+   75.5,
+   -150.2
+  ],
+  "tipo": "piedra",
+  "alto": 1.0,
+  "color": "#a07860",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Murete de piedra del solar de Real 31, con un poste de madera. Final aproximado."
+ },
+ {
+  "p": [
+   75.5,
+   -150.2,
+   76.4,
+   -151.9
+  ],
+  "tipo": "sillar",
+  "alto": 2.0,
+  "color": "#c4b194",
+  "remate": "losa",
+  "porton": "no",
+  "n": "Paño de bloque que imita piedra, con el número 33. Posición aproximada."
+ },
+ {
+  "p": [
+   -29,
+   -130.5,
+   -29.2,
+   -137.8
+  ],
+  "tipo": "encalada",
+  "alto": 2.3,
+  "color": "#e6d9c9",
+  "remate": "nada",
+  "porton": "gris",
+  "porton_en": [
+   -29.1,
+   -133.4
+  ],
+  "porton_w": 1.3,
+  "n": "Tapia de Castillo 27, rematada con una hilada de celosía cerámica roja; marco rojo en la puerta. Vista en Street View (abril de 2024); altura aproximada.",
+  "celosia": true,
+  "cerco": "#a5523c"
+ },
+ {
+  "p": [
+   40.2,
+   -35.2,
+   36,
+   -32.4,
+   31.8,
+   -30.2
+  ],
+  "tipo": "piedra",
+  "alto": 0.6,
+  "color": "#a89c8e",
+  "remate": "nada",
+  "porton": "no",
+  "n": "murete que separa la calle San Pedro de la explanada delante del 22, según la ortofoto; deja libre la puerta verde"
+ },
+ {
+  "id": "colm1",
+  "p": [
+   -19.4,
+   -173.6,
+   -18.7,
+   -169.9,
+   -12.2,
+   -168.2,
+   -0.4,
+   -166.3
+  ],
+  "tipo": "piedra",
+  "alto": 2.1,
+  "color": "#b48d6c",
+  "remate": "teja",
+  "porton": "verde",
+  "porton_en": [
+   -19.1,
+   -171.9
+  ],
+  "porton_w": 0.9,
+  "n": "Tapia de mampostería con puerta verde y escalones, a la derecha de Colmenas 54 (Street View, 2024)."
+ },
+ {
+  "id": "colm2",
+  "p": [
+   7.6,
+   -166.4,
+   9.5,
+   -184,
+   2.6,
+   -186.6,
+   -8.7,
+   -184.8
+  ],
+  "tipo": "piedra",
+  "alto": 2.0,
+  "color": "#b9835f",
+  "remate": "teja",
+  "porton": "no",
+  "n": "Cierre de adobe y piedra del corral de Colmenas 54 y 56 (foto del Catastro y ortofoto). Alto aproximado."
+ },
+ {
+  "id": "colm3",
+  "p": [
+   -36.3,
+   -183.6,
+   -47.9,
+   -183.8,
+   -60,
+   -180.6
+  ],
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#b59b76",
+  "remate": "teja",
+  "porton": "no",
+  "n": "Tapia revocada del jardín de Colmenas 35 y 37 (Street View, 2024)."
+ },
+ {
+  "id": "colm4",
+  "p": [
+   -22.6,
+   -167.6,
+   -17,
+   -164.9,
+   -11.5,
+   -162.9
+  ],
+  "tipo": "poyete",
+  "alto": 0.8,
+  "color": "#a59b8c",
+  "porton": "no",
+  "n": "Murete de hormigón que contiene el solar en cuesta."
+ },
+ {
+  "p": [
+   3.6,
+   -15.7,
+   6,
+   -17.4
+  ],
+  "tipo": "tapial",
+  "alto": 2.0,
+  "color": "#8f5f49",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Tapia de adobe entre San Pedro 5 y 7 (foto de 2015). Alto aproximado."
+ },
+ {
+  "p": [
+   9.8,
+   -20.3,
+   13.1,
+   -22.5
+  ],
+  "tipo": "tapial",
+  "alto": 2.5,
+  "color": "#96674f",
+  "remate": "teja",
+  "porton": "no",
+  "n": "Tapia de adobe entre San Pedro 7 y 9 (foto de 2015). Alto aproximado."
+ },
+ {
+  "id": "b1229405",
+  "p": [
+   -54.5,
+   1.9,
+   -52,
+   7.2,
+   -46,
+   15,
+   -40,
+   21.5
+  ],
+  "tipo": "piedra",
+  "alto": 1.6,
+  "color": "#a98d76",
+  "remate": "losa",
+  "porton": "no",
+  "n": "Tapia de mampostería rojiza con paños de revoco terroso y remate de losa. Vista en Street View (abril de 2024); altura aproximada.",
+  "marco": 7
+ },
+ {
+  "id": "b1229405s",
+  "p": [
+   -40,
+   21.5,
+   -51.2,
+   24.2,
+   -65.5,
+   27.9
+  ],
+  "tipo": "piedra",
+  "alto": 1.7,
+  "color": "#a38e7d",
+  "remate": "losa",
+  "porton": "no",
+  "n": "Solo en la ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1331701",
+  "p": [
+   65.5,
+   -169.6,
+   68.5,
+   -165.8,
+   73.7,
+   -159.4,
+   77.7,
+   -154.5
+  ],
+  "tipo": "piedra",
+  "alto": 2.2,
+  "color": "#b08a78",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Tapia de mampostería rojiza con coronación de mortero. Vista en Street View (abril de 2024); altura aproximada."
+ },
+ {
+  "id": "b1331701e",
+  "p": [
+   75.9,
+   -164.7,
+   80.5,
+   -159.3
+  ],
+  "tipo": "piedra",
+  "alto": 0.9,
+  "color": "#a8877a",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Murete bajo de piedra suelta. Vista en Street View (abril de 2024); altura aproximada."
+ },
+ {
+  "id": "b1231711",
+  "p": [
+   -57.6,
+   -117.6,
+   -57.8,
+   -113.6
+  ],
+  "tipo": "piedra",
+  "alto": 1.2,
+  "color": "#957b6d",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Resto de muro, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1331306",
+  "p": [
+   11.6,
+   -210.7,
+   16.4,
+   -210.1,
+   17,
+   -208.4,
+   16.1,
+   -202
+  ],
+  "tipo": "tapial",
+  "alto": 1.8,
+  "color": "#886759",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Ruina sin cubierta, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1331302a",
+  "p": [
+   17,
+   -208.4,
+   21.7,
+   -208.1,
+   21.6,
+   -204.2
+  ],
+  "tipo": "tapial",
+  "alto": 1.4,
+  "color": "#886759",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Ruina, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1331302b",
+  "p": [
+   19.4,
+   -189.3,
+   23.2,
+   -189.3
+  ],
+  "tipo": "encalada",
+  "alto": 2,
+  "color": "#afa79a",
+  "remate": "teja",
+  "porton": "gris",
+  "n": "Tapia entre la nave y el cobertizo, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   21.6,
+   -189.3
+  ],
+  "porton_w": 1.0
+ },
+ {
+  "id": "b1331301n",
+  "p": [
+   17.4,
+   -214.7,
+   20.1,
+   -228.5,
+   30.5,
+   -224.4,
+   30.5,
+   -215.5
+  ],
+  "tipo": "tapial",
+  "alto": 0.9,
+  "color": "#906c5d",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Cerca de adobe de la era, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1331301e",
+  "p": [
+   30.5,
+   -210.5,
+   30.6,
+   -203.9,
+   30.6,
+   -197.6
+  ],
+  "tipo": "tapial",
+  "alto": 0.9,
+  "color": "#906c5d",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Cerca de adobe de la era, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1329302",
+  "p": [
+   8.6,
+   -6.6,
+   14.8,
+   -6.4,
+   18.3,
+   -2.6
+  ],
+  "tipo": "tapial",
+  "alto": 1.9,
+  "color": "#886759",
+  "remate": "piedras",
+  "porton": "madera",
+  "n": "Ruina con cancela de tablas, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   16.6,
+   -4.4
+  ],
+  "porton_w": 1.9
+ },
+ {
+  "id": "b1330706",
+  "p": [
+   81.8,
+   -23.2,
+   79.5,
+   -20.5,
+   74.1,
+   -14.8
+  ],
+  "tipo": "tapial",
+  "alto": 1.8,
+  "color": "#94796b",
+  "remate": "teja",
+  "porton": "no",
+  "n": "Tapia de los cobertizos. Solo en la ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1330509",
+  "p": [
+   105.4,
+   -103,
+   100.9,
+   -97.1,
+   100.2,
+   -96.3
+  ],
+  "tipo": "tapial",
+  "alto": 2.6,
+  "color": "#906c5d",
+  "remate": "piedras",
+  "porton": "madera",
+  "n": "Fachada que queda de la casa hundida, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   102.4,
+   -99.1
+  ],
+  "porton_w": 1.3
+ },
+ {
+  "id": "b1430403",
+  "p": [
+   112.3,
+   -101.2,
+   107.2,
+   -95.7,
+   119.5,
+   -91,
+   120.8,
+   -91.9
+  ],
+  "tipo": "piedra",
+  "alto": 1.7,
+  "color": "#8e7062",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Ruina de piedra, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1231905",
+  "p": [
+   -97,
+   -160,
+   -96.4,
+   -156.5,
+   -95.6,
+   -153.2
+  ],
+  "tipo": "piedra",
+  "alto": 2.8,
+  "color": "#93766a",
+  "remate": "piedras",
+  "porton": "madera",
+  "n": "Muro de mampostería en ruina, de coronación irregular. Vista en Street View (abril de 2024); altura aproximada.",
+  "porton_en": [
+   -96.4,
+   -156.6
+  ],
+  "porton_w": 1.2
+ },
+ {
+  "id": "b1231905s",
+  "p": [
+   -95.6,
+   -153.2,
+   -89.7,
+   -151.4
+  ],
+  "tipo": "piedra",
+  "alto": 2.2,
+  "color": "#93766a",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Solo en la ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1231905e",
+  "p": [
+   -90.8,
+   -161.7,
+   -87.3,
+   -162.9,
+   -86.2,
+   -158.6,
+   -87.3,
+   -158.4,
+   -87.3,
+   -154.8
+  ],
+  "tipo": "tapial",
+  "alto": 2.4,
+  "color": "#866253",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Adobe en ruina junto al solar, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1231602",
+  "p": [
+   -36,
+   -163.3,
+   -33.9,
+   -158.3,
+   -31.2,
+   -152.6
+  ],
+  "tipo": "tapial",
+  "alto": 1.8,
+  "color": "#a36a50",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Tapia de adobe sobre base de mampostería, solar en alto. Vista en Street View (abril de 2024); altura aproximada.",
+  "zoc": 0.95,
+  "zoc_color": "#94705d"
+ },
+ {
+  "id": "b1231602s",
+  "p": [
+   -31.2,
+   -152.6,
+   -25.3,
+   -154.9,
+   -20.6,
+   -156.8
+  ],
+  "tipo": "piedra",
+  "alto": 0.7,
+  "color": "#906c5d",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Muro del solar en alto, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1229412",
+  "p": [
+   -102.4,
+   -5.8,
+   -94.6,
+   7.4,
+   -88.6,
+   17.8
+  ],
+  "tipo": "malla",
+  "alto": 1.4,
+  "color": "#989590",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Valla metálica verde del prado, foto del Catastro y ortofoto. Altura estimada.",
+  "murete": 0.25,
+  "reja_h": 1.3,
+  "reja_color": "#3f6b45"
+ },
+ {
+  "id": "b1229413",
+  "p": [
+   -88,
+   -20,
+   -96.7,
+   -16.1,
+   -104.4,
+   -10.6
+  ],
+  "tipo": "sillar",
+  "alto": 1.3,
+  "color": "#a3a19c",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Tapia de bloque de hormigón gris. Vista en Street View (abril de 2024); altura aproximada.",
+  "marco": 9
+ },
+ {
+  "id": "b1231729n",
+  "p": [
+   -90.9,
+   -116.1,
+   -87.1,
+   -117.7,
+   -81.5,
+   -121.8
+  ],
+  "tipo": "encalada",
+  "alto": 2,
+  "color": "#a79276",
+  "remate": "nada",
+  "porton": "gris",
+  "n": "Cierre ocre del patio con portón metálico, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   -88.9,
+   -116.9
+  ],
+  "porton_w": 3.2,
+  "marco": 7
+ },
+ {
+  "id": "b1231729s",
+  "p": [
+   -76.3,
+   -104.7,
+   -70.8,
+   -108,
+   -68,
+   -110
+  ],
+  "tipo": "sillar",
+  "alto": 1.9,
+  "color": "#a19e9a",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Tapia de bloque gris del patio, foto del Catastro y ortofoto. Altura estimada.",
+  "marco": 9
+ },
+ {
+  "id": "b1231716",
+  "p": [
+   -58,
+   -96.1,
+   -60.8,
+   -93.4
+  ],
+  "tipo": "sillar",
+  "alto": 2.3,
+  "color": "#d5d2ca",
+  "remate": "teja",
+  "porton": "negro",
+  "n": "Tapia de bloque crema con puerta negra, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   -60,
+   -94.2
+  ],
+  "porton_w": 1.0,
+  "marco": 9
+ },
+ {
+  "id": "b1130511",
+  "p": [
+   -141.9,
+   -91.3,
+   -141,
+   -82.1
+  ],
+  "tipo": "encalada",
+  "alto": 2.3,
+  "color": "#b58a76",
+  "remate": "teja",
+  "porton": "marron",
+  "n": "Tapia rosada con portón marrón y remate de teja. Vista en Street View (julio de 2018); altura aproximada.",
+  "porton_en": [
+   -141.6,
+   -88
+  ],
+  "porton_w": 2.8,
+  "marco": 7
+ },
+ {
+  "id": "b1130502",
+  "p": [
+   -144.6,
+   -100.4,
+   -142.4,
+   -94.1,
+   -141.9,
+   -91.3
+  ],
+  "tipo": "encalada",
+  "alto": 1.8,
+  "color": "#a99276",
+  "remate": "teja",
+  "porton": "negro",
+  "n": "Tapia ocre con portón oscuro, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   -143.9,
+   -98.5
+  ],
+  "porton_w": 3,
+  "marco": 7
+ },
+ {
+  "id": "b1130502n",
+  "p": [
+   -144,
+   -100.4,
+   -136.1,
+   -106,
+   -126.1,
+   -112.5,
+   -120.4,
+   -115.5
+  ],
+  "tipo": "piedra",
+  "alto": 1.6,
+  "color": "#a09386",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Solo en la ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1229407",
+  "p": [
+   -31.7,
+   33.8,
+   -25.8,
+   45.4,
+   -22.9,
+   51.3
+  ],
+  "tipo": "piedra",
+  "alto": 1.8,
+  "color": "#a5836a",
+  "remate": "teja",
+  "porton": "no",
+  "n": "Tapia larga de mampostería ocre rojiza rematada con teja curva. Vista en Street View (abril de 2024); altura aproximada."
+ },
+ {
+  "id": "b1230616",
+  "p": [
+   -54.4,
+   -91.1,
+   -52.7,
+   -92,
+   -48.1,
+   -99
+  ],
+  "tipo": "encalada",
+  "alto": 2.3,
+  "color": "#a38968",
+  "remate": "nada",
+  "porton": "madera",
+  "n": "Tapia ocre con puerta de tablas, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   -49.9,
+   -96.2
+  ],
+  "porton_w": 1.5,
+  "marco": 7
+ },
+ {
+  "id": "b1230617",
+  "p": [
+   -48.1,
+   -99,
+   -42.7,
+   -107.2
+  ],
+  "tipo": "encalada",
+  "alto": 2.4,
+  "color": "#9b7966",
+  "remate": "nada",
+  "porton": "gris",
+  "n": "Tapia con puerta de chapa, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   -44.2,
+   -104.9
+  ],
+  "porton_w": 2.2,
+  "marco": 7
+ },
+ {
+  "id": "b1230617m",
+  "p": [
+   -47.8,
+   -98.6,
+   -40.5,
+   -85
+  ],
+  "tipo": "encalada",
+  "alto": 1.7,
+  "color": "#ada599",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Medianera entre corrales. Solo en la ortofoto. Altura estimada.",
+  "marco": 7
+ },
+ {
+  "id": "b1231507",
+  "p": [
+   -80.8,
+   -174,
+   -88.8,
+   -171.2
+  ],
+  "tipo": "sillar",
+  "alto": 2.1,
+  "color": "#a39d92",
+  "remate": "losa",
+  "porton": "gris",
+  "n": "Tapia de bloque gris con portón de chapa (Colmenas, junto al 23). Vista en Street View (abril de 2024); altura aproximada.",
+  "marco": 9,
+  "porton_en": [
+   -86.8,
+   -171.9
+  ],
+  "porton_w": 3.6,
+  "porton_h": 2.0
+ },
+ {
+  "id": "b1329501n",
+  "p": [
+   67.3,
+   -7.2,
+   75.7,
+   -8.6
+  ],
+  "tipo": "piedra",
+  "alto": 1,
+  "color": "#927c6f",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Ruina, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1329501c",
+  "p": [
+   67.4,
+   -3.6,
+   75.7,
+   -5
+  ],
+  "tipo": "piedra",
+  "alto": 0.9,
+  "color": "#927c6f",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Ruina, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1329501s",
+  "p": [
+   67.5,
+   1.4,
+   72.1,
+   0.9,
+   75.6,
+   0.9
+  ],
+  "tipo": "piedra",
+  "alto": 0.9,
+  "color": "#927c6f",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Ruina, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1329906",
+  "p": [
+   27.7,
+   44.1,
+   32.7,
+   60.6,
+   20.6,
+   64
+  ],
+  "tipo": "piedra",
+  "alto": 1.6,
+  "color": "#a09386",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Solo en la ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1330413",
+  "p": [
+   -0.4,
+   -105.8,
+   -0.2,
+   -105.1,
+   0.9,
+   -105.4,
+   7,
+   -107,
+   7.5,
+   -104.8
+  ],
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#908b83",
+  "remate": "nada",
+  "porton": "gris",
+  "n": "Tapia de cemento del patio, que cierra también el fondo del callejón, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   2,
+   -105.7
+  ],
+  "porton_w": 0.95
+ },
+ {
+  "id": "b1330406c",
+  "p": [
+   3.9,
+   -103.5,
+   7.5,
+   -104.8,
+   14.6,
+   -107.2
+  ],
+  "tipo": "piedra",
+  "alto": 2.0,
+  "color": "#a3705a",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Tapia de piedra y adobe del lado derecho del callejón, foto del Catastro (1330413) y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1430905",
+  "p": [
+   118.7,
+   -47.5,
+   105.9,
+   -56.8,
+   107.9,
+   -63.5,
+   112.3,
+   -67.7,
+   117.5,
+   -63.4,
+   123.1,
+   -58.8
+  ],
+  "tipo": "piedra",
+  "alto": 1.5,
+  "color": "#a09386",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Solo en la ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1431602",
+  "p": [
+   162.6,
+   -156.9,
+   169,
+   -156.2,
+   168.3,
+   -151.3,
+   162.1,
+   -152.2,
+   162.6,
+   -156.9
+  ],
+  "tipo": "piedra",
+  "alto": 1.6,
+  "color": "#a09386",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Caseta sin cubierta. Solo en la ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1329907",
+  "p": [
+   7.9,
+   32.4,
+   12,
+   31.8
+  ],
+  "tipo": "piedra",
+  "alto": 2.3,
+  "color": "#786b63",
+  "remate": "nada",
+  "porton": "verde",
+  "n": "Portón verde entre machones de piedra, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   9.9,
+   32.1
+  ],
+  "porton_w": 3
+ },
+ {
+  "id": "b1330120",
+  "p": [
+   -13.8,
+   -14.2,
+   -10.3,
+   -15,
+   -8,
+   -15.5
+  ],
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#ab855f",
+  "remate": "nada",
+  "porton": "gris",
+  "n": "Tapia ocre de Soledad 9, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   -12.8,
+   -14.4
+  ],
+  "porton_w": 1,
+  "marco": 7
+ },
+ {
+  "id": "b1229411a",
+  "p": [
+   -85.5,
+   11.4,
+   -85.15,
+   16.2
+  ],
+  "tipo": "encalada",
+  "alto": 2,
+  "color": "#b5b0aa",
+  "remate": "nada",
+  "porton": "granate",
+  "n": "Portón granate de chapa entre machones de revoco. Vista en Street View (abril de 2024); altura aproximada.",
+  "porton_en": [
+   -85.3,
+   14
+  ],
+  "porton_w": 3
+ },
+ {
+  "id": "b1229411b",
+  "p": [
+   -85.15,
+   16.2,
+   -84.8,
+   19.3,
+   -83.9,
+   23.5
+  ],
+  "tipo": "verja",
+  "alto": 0.9,
+  "color": "#7d4a42",
+  "remate": "losa",
+  "porton": "no",
+  "n": "Murete granate con verja roja. Vista en Street View (abril de 2024); altura aproximada.",
+  "murete": 0.9,
+  "reja_h": 0.9,
+  "reja_color": "#9c3f38",
+  "marco": 3
+ },
+ {
+  "id": "b1229410n",
+  "p": [
+   -68.5,
+   42.9,
+   -66.8,
+   46.55
+  ],
+  "tipo": "tapial",
+  "alto": 2.4,
+  "color": "#a8866c",
+  "remate": "teja",
+  "porton": "madera",
+  "porton_en": [
+   -67.65,
+   44.7
+  ],
+  "porton_w": 2.6,
+  "porton_h": 2.05,
+  "n": "Portón doble de tablas envejecidas bajo tejadillo. Vista en Street View (abril de 2024); altura aproximada."
+ },
+ {
+  "id": "b1229410",
+  "p": [
+   -66.8,
+   46.55,
+   -59.4,
+   62.4
+  ],
+  "tipo": "tapial",
+  "alto": 2,
+  "color": "#a8795f",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Tapia larga de revoco terroso desconchado. Vista en Street View (abril de 2024); altura aproximada."
+ },
+ {
+  "id": "b1130402",
+  "p": [
+   -196.6,
+   -87,
+   -184.9,
+   -88.7,
+   -170,
+   -90.2
+  ],
+  "tipo": "tapial",
+  "alto": 1.7,
+  "color": "#9d7f6b",
+  "remate": "piedras",
+  "porton": "gris",
+  "n": "Tapia de adobe con portón de chapa entre machones, foto del Catastro y ortofoto. Altura estimada.",
+  "porton_en": [
+   -190,
+   -88
+  ],
+  "porton_w": 3
+ },
+ {
+  "id": "b1331201",
+  "p": [
+   -0.1,
+   -166.05,
+   7.6,
+   -165.4
+  ],
+  "tipo": "tapial",
+  "alto": 1.7,
+  "color": "#a39787",
+  "remate": "teja",
+  "porton": "no",
+  "n": "Tapia con revoco de cemento sobre base de piedra y remate de teja. Vista en Street View (abril de 2024); altura aproximada.",
+  "marco": 7,
+  "zoc": 0.5,
+  "zoc_color": "#9c7763"
+ },
+ {
+  "id": "b1330707",
+  "p": [
+   66.2,
+   -29.9,
+   70.1,
+   -23.2,
+   72,
+   -18.8
+  ],
+  "tipo": "tapial",
+  "alto": 1.8,
+  "color": "#94796b",
+  "remate": "piedras",
+  "porton": "no",
+  "n": "Muro de adobe del patio, foto del Catastro y ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1130511n",
+  "p": [
+   -141.7,
+   -91.4,
+   -130.3,
+   -93.4
+  ],
+  "tipo": "encalada",
+  "alto": 1.6,
+  "color": "#a99276",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Tapia medianera. Solo en la ortofoto. Altura estimada.",
+  "marco": 7
+ },
+ {
+  "id": "b1229407w",
+  "p": [
+   -46.6,
+   38.4,
+   -42.9,
+   55
+  ],
+  "tipo": "piedra",
+  "alto": 1.6,
+  "color": "#a09386",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Tapia medianera. Solo en la ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1329906w",
+  "p": [
+   15.1,
+   42.5,
+   16.1,
+   45.9,
+   18.3,
+   53.3
+  ],
+  "tipo": "piedra",
+  "alto": 1.6,
+  "color": "#a09386",
+  "remate": "nada",
+  "porton": "no",
+  "n": "Tapia medianera. Solo en la ortofoto. Altura estimada."
+ },
+ {
+  "id": "b1328202o",
+  "p": [
+   -31.6,
+   137.4,
+   -23.7,
+   157
+  ],
+  "tipo": "verja",
+  "alto": 0.9,
+  "color": "#c9b99c",
+  "murete": 0.9,
+  "reja_h": 0.8,
+  "reja_color": "#ece8e0",
+  "marco": 1,
+  "remate": "losa",
+  "porton": "no",
+  "n": "Muro de bloque con balaustres blancos (foto del Catastro); balaustres simplificados. Altura estimada."
+ },
+ {
+  "id": "b1328202s",
+  "p": [
+   -23.7,
+   157,
+   -2.5,
+   149.1,
+   -6,
+   134.3
+  ],
+  "tipo": "encalada",
+  "alto": 1.6,
+  "color": "#c4b59c",
+  "remate": "losa",
+  "porton": "no",
+  "n": "Tapia del patio. Solo en la ortofoto. Altura estimada."
+ },
+ {
+  "id": "cem-1",
+  "p": [
+   75.4,
+   370.4,
+   78.6,
+   355,
+   134.1,
+   367.7,
+   127.4,
+   398.8,
+   77.2,
+   387.5
+  ],
+  "n": "Tapia del cementerio, trazada con la planta del Catastro y la foto aérea; altura estimada por su sombra, color estimado.",
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#d9d0c0",
+  "remate": "losa",
+  "porton": "no"
+ },
+ {
+  "id": "cem-2",
+  "p": [
+   74.7,
+   373.6,
+   73.5,
+   380
+  ],
+  "n": "Tapia del cementerio, trazada con la planta del Catastro y la foto aérea; altura estimada por su sombra, color estimado. Entre los dos tramos queda la entrada, abierta: no hay foto de la puerta.",
+  "tipo": "encalada",
+  "alto": 2.1,
+  "color": "#d9d0c0",
+  "remate": "losa",
+  "porton": "no"
+ }
 ]
