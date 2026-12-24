@@ -48,7 +48,7 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
   switch (tipo) {
     case 'encalada': matiz(tt.color ?? ENCALADO, azar(id + 'c'), 0.03, cMuro); marco = 3; break;
     case 'sillar': matiz(tt.color ?? SILLAR, azar(id + 'c'), 0.03, cMuro); marco = 1; remate = 'losa'; break;
-    case 'tapial': matiz(tt.color ?? '#b39b76', azar(id + 'c'), 0.03, cMuro); marco = 3; remate = 'piedras'; break;
+    case 'tapial': matiz(tt.color ?? '#b39b76', azar(id + 'c'), 0.03, cMuro); marco = 7; remate = 'piedras'; break;
     case 'terraza': matiz(tt.color ?? '#a8977c', azar(id + 'c'), 0.04, cMuro); remate = 'losa'; reja = { h: 1.0, color: HIERRO, paso: 0.14 }; break;
     case 'poyete': matiz(tt.color ?? SILLAR, azar(id + 'c'), 0.03, cMuro); marco = 1; remate = 'losa'; alto = tt.alto ?? 0.55; grueso = 0.4; break;
     case 'verja': matiz(tt.color ?? SILLAR, azar(id + 'c'), 0.03, cMuro); marco = 1; remate = 'losa'; alto = tt.murete ?? 0.45; grueso = 0.35; reja = { h: 0.9, color: HIERRO, paso: 0.13 }; break;
@@ -64,6 +64,7 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
   if (tt.remate) remate = tt.remate;
   if (remate === 'teja') matiz(TEJA, azar(id + 't'), 0.08, cRem);
   else if (remate === 'piedras') matiz('#8f8068', azar(id + 't'), 0.05, cRem);
+  else if (remate === 'nada') cRem.copy(cMuro).lerp(new Color('#8d8a80'), 0.55);
   else cRem.copy(cMuro).offsetHSL(0, -0.03, 0.06);
   let porton = -1;
   const pc = tt.porton && tt.porton !== 'no' ? PORTONES[tt.porton] : MADERA;
@@ -96,13 +97,54 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
     const g0 = suelo(...p0), g1 = suelo(...p1);
     const ya = g0 + alto, yb = g1 + alto;
     const P = (p: [number, number], s: number, y: number): V3 => { const [a, b] = p === p0 ? n0 : p === p1 ? n1 : [nx, nz]; return [p[0] + a * s, y, p[1] + b * s]; };
+    // En el revoco caído la cota se baja: una tapia baja no debe quedar casi toda en piedra.
+    const pie = marco === 7 ? -1.6 : 0.05;
     if (alto > 0.05) {
-      m.marco = marco ? { ox: ax, oz: az, ux, uz, tipo: marco, L } : null;
+      m.marco = marco ? { ox: ax, oz: az, ux, uz, tipo: marco, L, g: g0 + pie, g1: g1 + pie } : null;
       for (const s of [h, -h]) m.quad(P(p0, s, g0 - 0.6), P(p1, s, g1 - 0.6), P(p1, s, yb), P(p0, s, ya), cMuro, [nx * s, 0, nz * s]);
-      m.marco = null;
+      // Testas con el mismo material que los paños, para que el canto no parezca otra pieza.
+      const testa = (o: [number, number], g: number) => { m.marco = marco ? { ox: o[0], oz: o[1], ux: nx, uz: nz, tipo: marco, L: grueso, g: g + pie } : null; };
+      testa(p0, g0);
       if (k === 0) m.quad(P(p0, h, g0 - 0.6), P(p0, -h, g0 - 0.6), P(p0, -h, ya), P(p0, h, ya), cMuro, [-ux, 0, -uz]);
+      testa(p1, g1);
       if (k === pts.length - 2) m.quad(P(p1, -h, g1 - 0.6), P(p1, h, g1 - 0.6), P(p1, h, yb), P(p1, -h, yb), cMuro, [ux, 0, uz]);
-      if (remate === 'teja') {
+      m.marco = null;
+      if (tt.zoc) {
+        // Zócalo saliente, cortado donde hay puerta.
+        const c = h + 0.035, cz = tt.zoc_color ?? '#8f7a68', w = Math.min(tt.porton_w ?? 2.3, L - 0.4), s0 = Math.max(0.2, porton - acum);
+        const hueco = porton >= acum && porton < acum + L - 0.7, tr = hueco ? [[0, s0 - 0.13], [s0 + w + 0.13, L]] : [[0, L]];
+        for (const [a, b] of tr) {
+          if (b - a < 0.05) continue;
+          const A: [number, number] = a === 0 ? p0 : [ax + ux * a, az + uz * a], B: [number, number] = b === L ? p1 : [ax + ux * b, az + uz * b], gA = g0 + ((g1 - g0) * a) / L, gB = g0 + ((g1 - g0) * b) / L, z = tt.zoc;
+          for (const s of [c, -c]) {
+            m.marco = { ox: ax, oz: az, ux, uz, tipo: tt.zoc_marco ?? 2, L, g: g0 + 0.05, g1: g1 + 0.05 };
+            m.quad(P(A, s, gA - 0.6), P(B, s, gB - 0.6), P(B, s, gB + z), P(A, s, gA + z), cz, [nx * s, 0, nz * s]);
+            m.marco = null;
+            m.quad(P(A, s, gA + z), P(B, s, gB + z), P(B, 0, gB + z + 0.05), P(A, 0, gA + z + 0.05), cz, [0, 1, 0]);
+          }
+        }
+      }
+      if (remate === 'nada') {
+        // Coronación de mortero, un poco irregular.
+        const nP = Math.max(1, Math.round(L / 0.8)), hh = (i: number) => 0.02 + azar(id + (acum + (i * L) / nP).toFixed(1)) * 0.05;
+        for (let i = 0; i < nP; i++) {
+          const f0 = i / nP, f1 = (i + 1) / nP, q0: [number, number] = i === 0 ? p0 : [ax + ux * L * f0, az + uz * L * f0], q1: [number, number] = i === nP - 1 ? p1 : [ax + ux * L * f1, az + uz * L * f1];
+          const y0 = ya + (yb - ya) * f0, y1 = ya + (yb - ya) * f1;
+          for (const s of [h, -h]) m.quad(P(q0, s, y0), P(q1, s, y1), P(q1, s * 0.72, y1 + hh(i + 1)), P(q0, s * 0.72, y0 + hh(i)), cRem, [nx * Math.sign(s), 0.8, nz * Math.sign(s)]);
+          m.quad(P(q0, h * 0.72, y0 + hh(i)), P(q0, -h * 0.72, y0 + hh(i)), P(q1, -h * 0.72, y1 + hh(i + 1)), P(q1, h * 0.72, y1 + hh(i + 1)), cRem, [0, 1, 0]);
+        }
+        if (tt.celosia) {
+          // Hilada de celosía cerámica roja con su círculo calado (Castillo 27).
+          const n = Math.max(1, Math.round(L / 0.22)), by = (t: number) => ya + (yb - ya) * t + 0.05;
+          for (let i = 0; i < n; i++) {
+            const a = i / n, b = (i + 1) / n, t = (a + b) / 2, x = ax + ux * L * t, z = az + uz * L * t, y = by(t), w = L / n;
+            prisma(m, x, z, ux, uz, w, 0.1, y, y + 0.03, '#a5523c'); prisma(m, x, z, ux, uz, w, 0.1, y + 0.2, y + 0.23, '#a5523c');
+            prisma(m, ax + ux * L * a, az + uz * L * a, ux, uz, 0.035, 0.1, y, y + 0.23, '#a5523c');
+            for (const [e, v] of [[-1, 0.03], [1, 0.03], [-1, 0.145], [1, 0.145]]) prisma(m, x + ux * e * (w / 2 - 0.04), z + uz * e * (w / 2 - 0.04), ux, uz, 0.05, 0.09, y + v, y + v + 0.055, '#9a4a36');
+            void b;
+          }
+        }
+      } else if (remate === 'teja') {
         const v = h + 0.1, c = 0.22;
         for (const s of [1, -1]) m.quad(P(p0, s * v, ya - 0.06), P(p1, s * v, yb - 0.06), P(p1, 0, yb + c), P(p0, 0, ya + c), cRem, [nx * s, 1, nz * s]);
       } else if (remate === 'losa') {
@@ -165,7 +207,7 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
             }
           } else {
             // Cerco: madera en las puertas de tablas y cemento en las de chapa.
-            { const c0: [number, number] = [q0[0] - ux * 0.11, q0[1] - uz * 0.11], c1: [number, number] = [q1[0] + ux * 0.11, q1[1] + uz * 0.11], f = s - sg * 0.018; m.quad(P(c0, f, gq), P(c1, f, gq), P(c1, f, gq + hp + 0.13), P(c0, f, gq + hp + 0.13), tt.porton === 'madera' ? '#8b7a66' : '#a59d92', N); }
+            { const c0: [number, number] = [q0[0] - ux * 0.11, q0[1] - uz * 0.11], c1: [number, number] = [q1[0] + ux * 0.11, q1[1] + uz * 0.11], f = s - sg * 0.018; m.quad(P(c0, f, gq), P(c1, f, gq), P(c1, f, gq + hp + 0.13), P(c0, f, gq + hp + 0.13), tt.cerco ?? (tt.porton === 'madera' ? '#8b7a66' : '#a59d92'), N); }
             m.quad(P(q0, s, gq), P(q1, s, gq), P(q1, s, gq + hp), P(q0, s, gq + hp), pc, N);
             const oscuro = tt.porton === 'gris' ? '#6d7275' : tt.porton === 'verde' ? '#2f5a33' : tt.porton === 'negro' ? '#1d1e20' : tt.porton === 'marron' ? '#3c2821' : tt.porton === 'granate' ? '#4f2021' : '#4a3424', chapa = tt.porton !== 'madera' && w > 1.6;
             if (w > 1.6) m.quad(P([qm[0] - ux * 0.03, qm[1] - uz * 0.03], s * 1.02, gq), P([qm[0] + ux * 0.03, qm[1] + uz * 0.03], s * 1.02, gq),

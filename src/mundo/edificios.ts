@@ -260,10 +260,10 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     else if (f.e === 'mal') cFach.multiplyScalar(0.95);
     if (f.c2) matiz(f.c2, rnd('f2'), 0.03, cAlta); else cAlta.copy(cFach);
     matiz(SILLAR, t, 0.06, cPied);
-    const hz = f.z ? (f.zh ? f.zh : f.zc === 'piedra' ? 1.2 : 0.8 + rnd('z') * 0.35) : 0;
-    if (f.z) { if (f.zc === 'piedra') cZoc.copy(cPied); else matiz(f.zc ?? '#b0553c', t, 0.04, cZoc); }
+    const hz = f.z || f.zc || f.zh ? (f.zh ? f.zh : f.zc === 'piedra' ? 1.2 : 0.8 + rnd('z') * 0.35) : 0;
+    if (hz) { if (f.zc === 'piedra') cZoc.copy(cPied); else matiz(f.zc ?? '#b0553c', t, 0.04, cZoc); }
     const viejo = ruina || f.e === 'mal' || (f.m === 'r' && f.pt === undefined && (e.ano ?? 1990) < 1945 && rnd('vj') < 0.16);
-    const tipo = viejo && (TIPO[f.m] ?? 3) === 3 ? 7 : TIPO[f.m] ?? 3, tipo2 = f.m2 ? TIPO[f.m2] ?? 3 : tipo;
+    const tipo = viejo && (TIPO[f.m] ?? 3) === 3 ? 7 : TIPO[f.m] ?? 3, tipo2 = f.m2 ? (viejo && f.m2 === 'r' ? 7 : TIPO[f.m2] ?? 3) : tipo;
     const yPiso = e.h1 + BAJA - 0.1;
     const tipoPiedra = f.pb === 2 ? 2 : 1;
     const esquinas = !ruina && (f.q === 1 || f.m === 'm' || (!e.fachada && f.m === 'r' && rnd('q') < 0.12));
@@ -348,10 +348,11 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         }
         const fuera: V3 = [uz, 0, -ux];
         const qq = anillo === ext && esquinas ? (esq(anillo, a) ? 10 : 0) + (esq(anillo, (a + 1) % anillo.length) ? 20 : 0) : 0;
-        const gPie = suelo(p[0] + ux * L / 2 + uz * 0.6, p[1] + uz * L / 2 - ux * 0.6) + 0.15;
+        // Cota de la calle en cada extremo: la suciedad del pie sigue la cuesta y no deja una franja oscura suelta.
+        const gPie = suelo(p[0] + ux * 0.2 + uz * 0.6, p[1] + uz * 0.2 - ux * 0.6) + 0.1, gPie1 = suelo(q[0] - ux * 0.2 + uz * 0.6, q[1] - uz * 0.2 - ux * 0.6) + 0.1;
         const banda = (u: P2, w: P2, yu0: number, yw0: number, yu1: number, yw1: number, c: Color, tp: number) => {
           if (yu1 <= yu0 + 1e-3 && yw1 <= yw0 + 1e-3) return;
-          m.marco = tp ? { ox: p[0], oz: p[1], ux, uz, tipo: tp, L, g: medianera ? undefined : gPie } : null;
+          m.marco = tp ? { ox: p[0], oz: p[1], ux, uz, tipo: tp, L, g: medianera ? undefined : gPie, g1: gPie1 } : null;
           const su = (u[0] - p[0]) * ux + (u[1] - p[1]) * uz, sw = (w[0] - p[0]) * ux + (w[1] - p[1]) * uz;
           const cortes = ctx.cortes.filter((h) => h.b > su + 1e-3 && h.a < sw - 1e-3);
           const xs = [su, ...cortes.flatMap((h) => [h.a, h.b]).filter((v) => v > su + 1e-3 && v < sw - 1e-3).sort((x, y) => x - y), sw];
@@ -555,6 +556,7 @@ function compuesta(m: Malla, P: Pared, c: Ctx, h: string, g: (s: number) => numb
         else if (t === 'D') puertaEntornada(m, P, s, gs, Math.min(1.05, hueco - 0.3), Math.min(2.2, ale - gs - 0.5), c);
         else if (t === 'P') puertaCasa(m, P, s, gp, c, false, false, q?.w, !!q);
         else if (t === 'A') puertaCasa(m, P, s, gs, c, true, false, Math.min(2.5, hueco - 0.2));
+        else if (t === 'G' && f.jb && q) { const y1 = gp + (f.gh ?? 2.7) + 0.05; porton(m, P, s, gp + 0.06, w, f.gh ?? 2.7, c.carp, true, c); m.con(MAT.piedra, () => { for (const v of [-1, 1]) for (let i = 0; i * 0.2 < y1 - gp; i++) { const a = s + (v * w) / 2, b = a + v * (i % 2 ? 0.42 : 0.5); P.caja(m, Math.min(a, b), Math.max(a, b), gp - 0.1 + i * 0.2, Math.min(y1, gp + 0.1 + i * 0.2), 0, 0.03, f.jb!); } }); }
         else if (t === 'G') porton(m, P, s, gp + 0.06, q?.w ?? Math.min(f.gw ?? (f.m === 'b' ? 3.6 : 2.6), w), Math.min(f.gh ?? (f.m === 'b' ? 3.6 : 2.7), ale - gs - 0.5), c.carp, f.po === 'metal' || f.m === 'b', c);
         else if (t === 'V' || t === 'R' || t === 'B') ventana(m, P, s, gs + 1.0, gs + 2.2, q?.w ?? Math.min(0.85, w), c, { reja: t === 'R' || (!!f.rj && hueco < 2), persiana: true, alfeizar: true });
         else if (t === 'v') ventana(m, P, s, gs + 1.7, gs + 2.3, Math.min(0.55, w), c, { persiana: false, alfeizar: false });
@@ -569,7 +571,8 @@ function compuesta(m: Malla, P: Pared, c: Ctx, h: string, g: (s: number) => numb
       else if (t === 'v') ventana(m, P, s, y + 0.9 * fk, y + 1.5 * fk, Math.min(0.6, w), c, { persiana: false, alfeizar: false });
       else if (t !== '_') ventana(m, P, s, y + 0.75 * fk, y + 2.05 * fk, q?.w ?? Math.min(0.85, w), c, { reja: t === 'R', persiana: true, alfeizar: true });
     });
-    if (balcones.length === 1) balcon(m, P, balcones[0] - 0.5, balcones[0] + 0.5, yB, c.mm);
+    if (balcones.length && corrido) balcon(m, P, 0.45, L - 0.45, yB, c.mm);
+    else if (balcones.length === 1) balcon(m, P, balcones[0] - 0.5, balcones[0] + 0.5, yB, c.mm);
     else if (balcones.length > 1) balcon(m, P, Math.min(...balcones) - 0.5, Math.max(...balcones) + 0.5, yB, c.mm);
   });
 }
@@ -632,7 +635,10 @@ function gradas(m: Malla, P: Pared, s: number, g: number) {
 
 function porton(m: Malla, P: Pared, s: number, g: number, w: number, h: number, c: Color, metal: boolean, x?: Ctx) {
   if (s - w / 2 < 0.1 || s + w / 2 > P.L - 0.1 || h < 1.5 || !x) return;
-  const q: Hueco = { a: s - w / 2, b: s + w / 2, y0: g + 0.06, y1: g + h };
+  // El umbral queda por encima del terreno en todo el fondo del hueco: así no asoma la hierba por debajo de la hoja.
+  let y0 = g + 0.06;
+  for (const v of [-0.5, 0, 0.5]) for (const d of [0.05, -0.12, -0.25]) { const [px, , pz] = P.en(s + v * w, 0, d); y0 = Math.max(y0, Math.min(g + 0.18, x.suelo(px, pz) + 0.03)); }
+  const q: Hueco = { a: s - w / 2, b: s + w / 2, y0, y1: g + h };
   x.cortes.push(q);
   portonR(x.mm, m, P, q, metal ? c : c.clone().lerp(new Color('#6b4a30'), 0.25), metal, x.pared.clone(), P.x + s);
 }

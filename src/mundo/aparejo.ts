@@ -2,6 +2,7 @@ import { DataArrayTexture, DoubleSide, LinearMipmapLinearFilter, MeshStandardMat
 
 import ORTO from './orto.json';
 import { TACTIL } from '../entrada';
+import { insiste } from '../baja';
 import Apila from './apila.worker?worker&inline';
 
 /** Capas fotográficas de Poly Haven (CC0), en el mismo orden que scripts/materiales.py. */
@@ -143,6 +144,18 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
       s.c = mix(mix(cl, mo, 0.2), mix(mo, cl, lad), nit);
       vec2 g = vec2(f2.x < 0.0065 ? -1. : f2.x > 0.2435 ? 1. : 0., f2.y < 0.0065 ? -1. : f2.y > hil - 0.0065 ? 1. : 0.);
       s.rel = vec3(0.5 + 0.4 * g * nit, 0.82); s.fuerza = 1.;
+    }
+    if (tipo == 9.) {
+      // Bloque de hormigón: piezas de 40 x 20 cm a rompejuntas, con la junta rehundida.
+      float fila = floor(v / 0.2), uu = u + mod(fila, 2.) * 0.2;
+      vec2 id = vec2(floor(uu / 0.4), fila), f2 = vec2(fract(uu / 0.4) * 0.4, fract(v / 0.2) * 0.2);
+      float nit = smoothstep(0.06, 0.015, fwidth(v)), fb = max(fwidth(u), fwidth(v)) * 0.6;
+      vec2 bo = min(f2, vec2(0.4, 0.2) - f2);
+      float lad = smoothstep(0.003 - fb, 0.01 + fb, min(bo.x, bo.y));
+      vec3 cl = c * (0.88 + 0.2 * h21(id)) * grano(q / 1.6, 1., 0.8) * (0.86 + 0.24 * nubes(q * 1.1));
+      s.c = mix(cl * 0.96, mix(c * 0.66, cl, lad), nit);
+      vec2 g = vec2(f2.x < 0.01 ? -1. : f2.x > 0.39 ? 1. : 0., f2.y < 0.01 ? -1. : f2.y > 0.19 ? 1. : 0.);
+      s.rel = vec3(0.5 + 0.35 * g * nit, 0.9); s.fuerza = 1.;
     }
     if (pie > -900.) {
       float h = v - pie;
@@ -348,10 +361,7 @@ const incrustado = (id: string): string | undefined => { const e = document.getE
 const ruta = (n: string) => incrustado('mat-' + n.replace(/\W/g, '-')) || `${import.meta.env.BASE_URL}mat/${n}`;
 
 async function imagen(n: string): Promise<HTMLImageElement> {
-  const i = new Image();
-  i.src = ruta(n);
-  await i.decode();
-  return i;
+  return insiste(async () => { const i = new Image(); i.src = ruta(n); await i.decode(); return i; });
 }
 
 /** Descomprime y apila las fotos en otro hilo, para que la página no se quede parada. */
@@ -359,8 +369,9 @@ function pila(talla: number, letra: string, anis: number, capas = Array.from({ l
   return new Promise((ok, mal) => {
     const w = new Apila();
     w.onerror = (e) => { w.terminate(); mal(new Error(e.message)); };
-    w.onmessage = ({ data }: MessageEvent<ArrayBuffer>) => {
+    w.onmessage = ({ data }: MessageEvent<ArrayBuffer | string>) => {
       w.terminate();
+      if (typeof data === 'string') return mal(new Error(data));
       const t = new DataArrayTexture(new Uint8Array(data), talla, talla, capas.length);
       t.format = RGBAFormat; t.type = UnsignedByteType;
       t.wrapS = t.wrapT = RepeatWrapping;

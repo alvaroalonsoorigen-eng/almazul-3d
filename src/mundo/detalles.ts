@@ -4,6 +4,7 @@ import { anotaCable, faldonCerrado } from './bordes';
 import { ShapeUtils, Vector2 } from 'three';
 import { azar } from '../datos';
 import { MAT, matiz, type Malla, type V3 } from './malla';
+import { bajante } from './carpinteria';
 import { arbusto, hojas, poste } from './piezas';
 import { Pared } from './pared';
 import LETRAS from './letras.json';
@@ -367,6 +368,14 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   { const R1 = frente([-74.4, -52.4], [-63.5, -57.2]), S1 = frente([-69.7, -47.9], [-67.1, -40.6]), a = suelo(-74, -51.8), b = suelo(-70.3, -47.7), une = (P: Pared, s: number, y: number, Q: Pared, t: number, v: number, f: number, g: number) => { cable(P.en(s, y, 0.07), Q.en(t, v, 0.07), f, g); for (const [E, e, h] of [[P, s, y], [Q, t, v]] as [Pared, number, number][]) caja(E, e - 0.03, e + 0.03, h - 0.05, h + 0.05, 0, 0.09, '#2a2a2c', MAT.metal); };
     une(R1, 0.3, a + 6.25, S1, 0.2, b + 6.3, 0.2, 0.02); une(R1, 0.34, a + 6.12, S1, 0.24, b + 6.18, 0.22, 0.014);
     const C17 = frente([11, -74], [21.7, -76.4]), C4 = frente([9.6, -62.6], [4.3, -59.6]); une(C17, 0.35, suelo(11.4, -73.6) + 6.6, C4, C4.L - 0.5, suelo(4.5, -60.3) + 5, 0.45, 0.018); }
+  // cable de la torre del transformador a la nave del otro lado de la carretera (Street View, abril de 2024), con sus dos anclajes
+  { const T = frente([-77.8, 64.1], [-76.6, 66.5]), N = frente([-52.8, 79], [-56.7, 70.3]), t = T.L / 2, n = N.L / 2, yt = suelo(-76.5, 65.2) + 6.1, yn = suelo(-55.5, 75) + 6.3;
+    for (const P of [T, N]) if (P.nx * (P === T ? 1 : -1) < 0) { P.nx = -P.nx; P.nz = -P.nz; }
+    cable(T.en(t, yt, 0.07), N.en(n, yn, 0.07), 0.7, 0.025); for (const [P, q, y] of [[T, t, yt], [N, n, yn]] as [Pared, number, number][]) caja(P, q - 0.04, q + 0.04, y - 0.07, y + 0.07, 0, 0.1, '#2a2a2c', MAT.metal); }
+  // bajantes rojas de la nave de Colmenas (Street View): esquina, unión de los dos cuerpos y centro de la fachada larga
+  { const P = frente([109.3, -155.3], [126.2, -145.6]); for (const q of [0.12, P.L * 0.5, P.L - 0.12]) { const [x, , z] = P.en(q, 0, 0.4); bajante(m, P, q, suelo(x, z) - 0.05, 12.05, '#9c3a32'); } }
+  // bajante blanca de Colmenas 4, bajo el vuelo del balcón
+  { const P = frente([-90.7, -128.4], [-98, -126.1]), q = P.L - 0.75, [x, , z] = P.en(q, 0, 0.4), y = suelo(x, z); bajante(m, P, q, y - 0.05, y + 3.05, '#d9d3c4'); }
   // señal de intersección con prioridad (P-1, incorporación por la izquierda) e hitos kilométricos
   { const [x, z] = [-99.9, -1.8], c: P2 = [-103, 12], P = hacia(x, z, c), y = suelo(x, z) + 2.1, e = 0.62; palo(x, z, 2.86);
     const tri = (r: number): P2[] => [[-e * r, y + 0.36 * (1 - r)], [e * r, y + 0.36 * (1 - r)], [0, y + 0.36 * (1 - r) + 1.075 * e / 0.62 * r]].map((p) => [p[0] * 0.72, y + (p[1] - y) * 0.72]);

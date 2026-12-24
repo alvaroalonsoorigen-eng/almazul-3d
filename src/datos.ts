@@ -1,3 +1,5 @@
+import { baja } from './baja';
+
 export type Edificio = {
   id: string; p: number[]; huecos?: number[][]; plantas: number | null; sotanos?: number;
   h0: number; h1: number; color: string | null; uso?: string; estado?: string; ano?: number;
@@ -5,7 +7,7 @@ export type Edificio = {
 };
 export type Fachada = {
   m: string; c: string; k: string; b?: number; arco?: number; z?: number; e?: string; frente?: number[]; h?: string;
-  zc?: string; pb?: number; pj?: number; rc?: string; q?: number; al?: string; bc?: number; mi?: number; ch?: number;
+  zc?: string; pb?: number; pj?: number; rc?: string; q?: number; al?: string; bc?: number; jb?: string; mi?: number; ch?: number;
   rj?: number; po?: string; pu?: string; te?: number; mp?: number;
  gw?: number; gh?: number;
   /** c2, m2: color y aparejo de la planta alta. pt: tipo de puerta (0 a 3). pv: 1 si la carpintería es metálica. */
@@ -40,6 +42,8 @@ export type TipoTapia = {
  reja_color?: string; reja_h?: number;
   /** Aparejo (el mismo número que en las fachadas) y remate, cuando se han visto en la calle. */
   marco?: number; remate?: 'teja' | 'losa' | 'piedras' | 'nada';
+  /** Zócalo visto en la calle: alto en metros, color y aparejo. */
+  zoc?: number; zoc_color?: string; zoc_marco?: number; celosia?: boolean; cerco?: string;
 };
 export type Datos = Json & { casco: Rejilla; entorno: Rejilla; colorCasco?: Uint8Array };
 
@@ -49,8 +53,8 @@ export async function cargarDatos(): Promise<Datos> {
   const dentroPagina = (id: string) => document.getElementById(id)?.textContent;
   const texto = dentroPagina('datos-pueblo'), b64 = dentroPagina('datos-terreno');
   const [json, bin] = texto && b64 ? [JSON.parse(texto) as Json, Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer] : await Promise.all([
-    fetch(`${base}${import.meta.env.SSR ? 'data/pueblo.json' : 'cocido/pueblo.json'}`).then((r) => r.json() as Promise<Json>),
-    fetch(`${base}data/terreno.bin`).then((r) => r.arrayBuffer()),
+    baja(`${base}${import.meta.env.SSR ? 'data/pueblo.json' : 'cocido/pueblo.json'}`).then((b) => JSON.parse(new TextDecoder().decode(b)) as Json),
+    baja(`${base}data/terreno.bin`),
   ]);
   const rejilla = (m: MetaRejilla): Rejilla => ({ ...m, v: new Int16Array(bin, m.offset, m.nx * m.nz) });
   const c = json.terreno.casco, oc = json.terreno.colorCasco;
