@@ -2,7 +2,7 @@ import { Color, ShapeUtils, Vector2 } from 'three';
 import { azar, caja, dentro, registrarSuelo, type Datos, type Edificio, type Fachada } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
 import { Pared } from './pared';
-import { casa54, cobertizo48, lateral54 } from './casa54';
+import { casa54, cobertizo48, garaje48, lateral54 } from './casa54';
 import { centroSocial } from './centrosocial';
 import { baranda, piezas, real19, real30, SIN_BALCON, VUELOS } from './casas';
 import { pilares } from './casas2';
@@ -268,7 +268,9 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const [cx, cz] = centro(ext);
     const dm = detalle(cx, cz);
     const base = e.h0 - 1.5;
-    const ale = e.h1 + alero(e);
+    // Garaje de Colmenas 48: alero a 3,05 m de la calle (la parcela sube hacia atrás) y un solo faldón.
+    const garaje = e.id === '1231601WM7013S_part2';
+    const ale = garaje ? suelo(-26.9, -174.9) + 3.05 : e.h1 + alero(e);
     const al = f.al === 'no' || f.az ? '' : f.al ?? (f.m === 'b' || nave ? '' : rnd('al') < (f.m === 'r' ? 0.45 : 0.25) ? 'ladrillo' : rnd('al') > 0.65 ? 'madera' : '');
     const vuelo = f.az ? 0.06 : f.vu ?? VUELOS[e.id] ?? (nave ? 0.25 : al === 'madera' ? 0.62 : al === 'ladrillo' ? 0.32 : VUELO);
     let principal = -1;
@@ -291,8 +293,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const libreP = principal >= 0 && !esMedianera(idx, ext[principal], ext[(principal + 1) % ext.length]);
     let dirP: [number, number] | undefined;
     if (!nave && libreP) { const p = ext[principal], q = ext[(principal + 1) % ext.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > 1.5) dirP = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; }
-    const k = cumbrera(ext, nave ? (f.ej ? e.eje : undefined) : f.gi ? undefined : e.eje ?? dirP);
-    const pendienteTejado = f.pd ?? (nave ? 0.2 : 0.32);
+    const k = garaje ? { tx: 0.152, tz: 0.988, centro: -167.8, semi: 8.49 } : cumbrera(ext, nave ? (f.ej ? e.eje : undefined) : f.gi ? undefined : e.eje ?? dirP);
+    const pendienteTejado = garaje ? 0.1 : f.pd ?? (nave ? 0.2 : 0.32);
     const sube = f.az ? 0.02 : Math.min(k.semi * pendienteTejado, nave ? 2.5 : 3.2);
     const dist = (x: number, z: number) => x * k.tx + z * k.tz - k.centro;
     // Ficha `cu`: tejado a cuatro aguas, con un faldón en cada testero.
@@ -352,6 +354,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         const conFachada = anillo === ext && (!ruina || !!f.h) && !medianera;
         const P = new Pared(p[0], p[1], ux, uz, L);
         if (aMedida) aMedida.fachada(m, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale });
+        else if (garaje && conFachada && a === principal) { const g = suelo(p[0] + ux * L / 2 + uz * 0.4, p[1] + uz * L / 2 - ux * 0.4); garaje48(m, dm, P, g, ale, ctx.cortes, 0.1); placa(dm, P, ctx.cortes, 48, g); }
         else if (conFachada && a === principal && decorada && !(e.id === '1231601WM7013S_part2')) decorada(m, dm, P, suelo(p[0] + ux * L / 2 + uz * 0.6, p[1] + uz * L / 2 - ux * 0.6), ale, ctx.cortes, f.c, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6));
         else if (conFachada && e.id === '1130508WM7013S_part1' && Math.hypot(p[0] + 105.3, p[1] + 67.2) + Math.hypot(q[0] + 112, q[1] + 62.5) < 0.6 || conFachada && e.id === '1130508WM7013S_part1' && Math.hypot(q[0] + 105.3, q[1] + 67.2) + Math.hypot(p[0] + 112, p[1] + 62.5) < 0.6) centroSocial(m, dm, P, suelo(p[0] + ux * L / 2 + uz * 0.6, p[1] + uz * L / 2 - ux * 0.6), ale, ctx.cortes);
         else if (conFachada && e.id === '1331204WM7013S_part2' && Math.abs(uz) < 0.4) lateral54(m, dm, P, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ctx.cortes, f.c, lado?.c ?? f.c);

@@ -267,3 +267,42 @@ export function cobertizo48(m: Malla, d: Malla, P: Pared, g: number, cortes: Hue
   d.con(MAT.enfoscado, () => { for (const t of [h.a, h.b]) P.lamina(d, t, h.y0, h.y1, -0.1, 0, '#a98d74'); });
   d.con(MAT.piedra, () => P.caja(d, 0.05, P.L - 0.05, g - 0.5, g + 0.4, 0, 0.16, '#a89580'));
 }
+
+/** Garaje de Colmenas 48 (Street View de abril de 2024 y foto del Catastro): portón de dos hojas de chapa grecada gris azulada
+ *  con puerta de paso, a ras del revoco, y cubierta de chapa ondulada a un agua que cae hacia la calle.
+ *  Proporciones medidas en las fotos sobre los 3,95 m de frente del Catastro. */
+export function garaje48(m: Malla, d: Malla, P: Pared, g: number, ale: number, cortes: Hueco[], caida: number) {
+  const L = P.L, a = L - 0.33 - 3, b = L - 0.33, y0 = g + 0.02, y1 = ale - 0.13, c = (a + b) / 2, CH = '#66717c', CH2 = '#55606b', MARCO = '#30353b', n: V3 = [P.nx, 0, P.nz];
+  cortes.push({ a, b, y0: y0 - 0.02, y1 });
+  // Fondo oscuro y grueso del muro, para que las juntas se lean.
+  P.plano(m, a, b, y0 - 0.3, y1, -0.09, '#23262a');
+  d.con(MAT.enfoscado, () => { for (const s of [a, b]) P.lamina(d, s, y0 - 0.1, y1, -0.09, 0, '#a48d6c'); P.caja(d, a, b, y1 - 0.01, y1 + 0.05, -0.09, 0.004, '#8d7a60'); });
+  // Chapa grecada: valle, flanco, cresta y flanco, cada 10 cm.
+  const greca = (s0: number, s1: number, v0: number, v1: number, z: number) => {
+    const k = Math.max(1, Math.round((s1 - s0) / 0.1)), w = (s1 - s0) / k, h = 0.018;
+    for (let i = 0; i < k; i++) { const o = s0 + i * w, q: [number, number][] = [[o, 0], [o + w * 0.3, 0], [o + w * 0.42, h], [o + w * 0.88, h], [o + w, 0]];
+      for (let j = 0; j < 4; j++) { const [x0, h0] = q[j], [x1, h1] = q[j + 1], t = (h0 - h1) / (x1 - x0); d.quad(P.en(x0, v0, z + h0), P.en(x1, v0, z + h1), P.en(x1, v1, z + h1), P.en(x0, v1, z + h0), j === 2 ? CH : CH2, [n[0] + P.ux * t, 0, n[2] + P.uz * t]); } }
+  };
+  const tubos = (s0: number, s1: number, v0: number, v1: number, z: number, r: number) => { for (const s of [s0, s1 - r]) P.caja(d, s, s + r, v0, v1, z - 0.03, z + 0.03, MARCO); for (const v of [v0, v1 - r]) P.caja(d, s0, s1, v, v + r, z - 0.03, z + 0.028, MARCO); };
+  d.con(MAT.metal, () => {
+    greca(c + 0.045, b - 0.045, y0 + 0.05, y1 - 0.05, -0.035); tubos(c + 0.006, b - 0.01, y0 + 0.02, y1 - 0.01, -0.03, 0.04);
+    // Hoja derecha, con la puerta de paso pegada al centro.
+    const w0 = c - 0.88, w1 = c - 0.05, wy = y0 + (y1 - y0) * 0.64;
+    greca(a + 0.045, c - 0.045, wy + 0.04, y1 - 0.05, -0.035); greca(a + 0.045, w0 - 0.02, y0 + 0.05, wy + 0.04, -0.035); greca(w0 + 0.03, w1 - 0.03, y0 + 0.07, wy - 0.02, -0.03);
+    tubos(a + 0.01, c - 0.006, y0 + 0.02, y1 - 0.01, -0.03, 0.04); tubos(w0, w1, y0 + 0.05, wy, -0.022, 0.028);
+    // Manilla con su bocallave, y tres pernios por lado.
+    const hx = w1 - 0.1, hy = y0 + 0.98; P.caja(d, hx - 0.025, hx + 0.025, hy - 0.09, hy + 0.07, 0, 0.012, '#1d1f22'); P.caja(d, hx - 0.12, hx + 0.01, hy + 0.02, hy + 0.04, 0.03, 0.05, '#1d1f22'); P.caja(d, hx - 0.01, hx + 0.01, hy + 0.02, hy + 0.04, 0.01, 0.05, '#1d1f22');
+    for (const t of [0.12, 0.5, 0.88]) { const y = y0 + (y1 - y0) * t; for (const s of [a, b]) P.caja(d, s - 0.03, s + 0.03, y - 0.06, y + 0.06, -0.005, 0.03, '#2a2d31'); }
+  });
+  // Pie del revoco gastado y ennegrecido, de borde irregular, a los dos lados del portón.
+  const rz = (k: number) => { const v = Math.sin(k * 57.31) * 43758.5; return v - Math.floor(v); };
+  d.con(MAT.enfoscado, () => { for (const [s0, s1, h, q] of [[0, a, 0.34, 3], [b, L, 0.2, 40]]) { const N = 9, y = (i: number) => g + h * (0.45 + 0.75 * rz(q + i)); for (let i = 0; i < N; i++) { const x0 = s0 + ((s1 - s0) * i) / N, x1 = s0 + ((s1 - s0) * (i + 1)) / N; d.quad(P.en(x0, g - 0.4, 0.004), P.en(x1, g - 0.4, 0.004), P.en(x1, y(i + 1), 0.004), P.en(x0, y(i), 0.004), i % 2 ? '#98805f' : '#927a5b', n); } } });
+  // Cubierta ondulada, a un agua. En planta: 3,95 m delante y un ensanche detrás del cobertizo (Catastro).
+  const y = (z: number) => ale + caida * -z, fondo = (s: number) => -8.43 + ((s + 1.09) * 0.53) / 5.65, R = 0.021, paso = 0.177, F = 6;
+  const frente = (s: number) => (s > L + 0.04 ? -(s - L - 0.04) * 12.6 : s > 0.05 ? 0.2 : -2.95);
+  d.con(MAT.metal, () => { for (let k = 0; -1.75 + k * paso < 4.55; k++) { const s0 = -1.75 + k * paso, sm = s0 + paso / 2, z1 = frente(sm), z0 = sm < -1.09 ? -3.16 - (sm + 1.8) * 7.4 : fondo(sm); if (z1 - z0 < 0.15) continue;
+    for (let i = 0; i < F; i++) { const t0 = (i / F) * 2 * Math.PI, t1 = ((i + 1) / F) * 2 * Math.PI, x0 = s0 + (paso * i) / F, x1 = s0 + (paso * (i + 1)) / F, h0 = 0.045 + R * Math.cos(t0), h1 = 0.045 + R * Math.cos(t1), t = (h0 - h1) / (x1 - x0), col = i === 2 || i === 3 ? '#a3abb0' : '#b9c0c4';
+      d.quad(P.en(x0, y(z1) + h0, z1), P.en(x1, y(z1) + h1, z1), P.en(x1, y(z0) + h1, z0), P.en(x0, y(z0) + h0, z0), col, [P.ux * t, 1, P.uz * t]);
+      // canto y cara de abajo del vuelo
+      if (z1 > 0) { d.quad(P.en(x0, y(z1) + h0 - 0.008, z1), P.en(x1, y(z1) + h1 - 0.008, z1), P.en(x1, y(z1) + h1, z1), P.en(x0, y(z1) + h0, z1), '#8d959a', n); d.quad(P.en(x0, y(z1) + h0 - 0.008, z1), P.en(x1, y(z1) + h1 - 0.008, z1), P.en(x1, y(0) + h1 - 0.008, 0), P.en(x0, y(0) + h0 - 0.008, 0), '#7d858a', [0, -1, 0]); } } } });
+}
