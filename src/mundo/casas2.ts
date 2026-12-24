@@ -99,8 +99,8 @@ export function pilares(m: Malla, d: Malla, P: Pared, cortes: Hueco[], ale: numb
   // Cierre de vidrio con carpintería oscura.
   const Q = metida(P, -F + 0.02); m.con(MAT.vidrio, () => Q.plano(m, S(ar), S(a0), yp + 0.45, y1, 0, '#2a2f33')); m.con(MAT.metal, () => Q.plano(m, S(ar), S(a0), yp, yp + 0.45, 0.005, OSC));
   d.con(MAT.metal, () => { const k = Math.round((ar - a0) / 0.95); for (let i = 0; i <= k; i++) { const s = S(a0 + ((ar - a0) * i) / k); Q.caja(d, s - 0.035, s + 0.035, yp, y1, 0, 0.06, OSC); } for (const y of [yp + 0.45, yp + 2.1]) Q.caja(d, S(ar), S(a0), y, y + 0.06, 0, 0.055, OSC); });
-  // Dos pasamanos rojos.
-  d.con(MAT.metal, () => { for (const u of izq ? [2.6, 5.35] : []) { const r = '#8e2f2b'; barra(d, P, [u, -D - 0.02, yp], [u, -D - 0.02, yp + 0.9], 0.024, r); barra(d, P, [u, -D - 0.02, yp + 0.9], [u, -0.15, g + 0.95], 0.024, r); barra(d, P, [u, -0.15, g], [u, -0.15, g + 0.95], 0.024, r); } });
+  // Dos pasamanos azules (Street View, 2024; en 2017 eran rojos).
+  d.con(MAT.metal, () => { for (const u of izq ? [2.6, 5.35] : []) { const r = '#2f62b8'; barra(d, P, [u, -D - 0.02, yp], [u, -D - 0.02, yp + 0.9], 0.024, r); barra(d, P, [u, -D - 0.02, yp + 0.9], [u, -0.15, g + 0.95], 0.024, r); barra(d, P, [u, -0.15, g], [u, -0.15, g + 0.95], 0.024, r); } });
   if (!izq) {
     // Jardinera de ladrillo con un ciprés, junto a la casa de la derecha.
     const j0 = L - 2.1, j1 = a1, yj = yp + 0.45; pano(m, P, [j0, -0.03], [j1, -0.03], g - 0.4, yj, 8, LADRILLO, [0, 1]); pano(m, P, [j0, -D], [j0, -0.03], g - 0.4, yj, 8, LADRILLO, [-1, 0]);

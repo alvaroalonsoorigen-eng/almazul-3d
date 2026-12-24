@@ -42,6 +42,21 @@ float ruido(vec2 p) {
   return mix(mix(h21(i), h21(i + vec2(1., 0.)), f.x), mix(h21(i + vec2(0., 1.)), h21(i + vec2(1., 1.)), f.x), f.y);
 }
 float nubes(vec2 p) { return ruido(p) * 0.5 + ruido(p * 2.1 + 7.) * 0.3 + ruido(p * 4.3 + 19.) * 0.2; }
+// Mancha larga de la plaza Mayor, del arco hacia el Centro Social: eje y ancho leídos sobre la foto aérea (x, z, medio ancho).
+float tiznon(vec2 p, vec3 a, vec3 b) { vec2 d = b.xy - a.xy; float t = clamp(dot(p - a.xy, d) / dot(d, d), 0., 1.); return distance(p, a.xy + d * t) / mix(a.z, b.z, t); }
+float manchaPlaza(vec2 p) {
+  if (p.x < -105. || p.x > -87.5 || p.y < -71. || p.y > -61.) return 0.;
+  p += (vec2(nubes(p * 1.3), nubes(p * 1.3 + 31.)) - 0.5) * 0.9;
+  float d = 9.;
+  d = min(d, tiznon(p, vec3(-89.6, -68.8, 0.75), vec3(-91.4, -68.1, 1.05)));
+  d = min(d, tiznon(p, vec3(-91.4, -68.1, 1.05), vec3(-93.6, -67.2, 0.95)));
+  d = min(d, tiznon(p, vec3(-93.6, -67.2, 0.95), vec3(-95.6, -66.5, 0.5)));
+  d = min(d, tiznon(p, vec3(-95.6, -66.5, 0.5), vec3(-97.6, -65.8, 0.4)));
+  d = min(d, tiznon(p, vec3(-97.6, -65.8, 0.4), vec3(-99.6, -64.9, 0.5)));
+  d = min(d, tiznon(p, vec3(-99.6, -64.9, 0.5), vec3(-101.4, -64., 0.75)));
+  d = min(d, tiznon(p, vec3(-101.4, -64., 0.75), vec3(-103., -63.3, 0.45)));
+  return smoothstep(1.15, 0.35, d) * (0.6 + 0.6 * nubes(p * 3.7));
+}
 #ifdef LIGERO
 #define nubes(p) ruido((p) * 1.3)
 #endif
@@ -175,8 +190,8 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   // Coordenadas sobre la propia cara: a lo largo (horizontal) y a favor de la pendiente.
   vec2 hz = length(n.xz) > 0.02 ? normalize(n.xz) : vec2(0., 1.);
   float ny = abs(n.y);
-  vec2 plano = ny > 0.98 ? w.xz : vec2(dot(w.xz, vec2(-hz.y, hz.x)), ny > 0.05 && ny < 0.98 && m == 1 ? dot(w.xz, hz) / max(ny, 0.2) : w.y);
-  if (ny > 0.7 && m != 1) plano = m == 2 && length(n.xz) > 0.02 ? vec2(dot(w.xz, vec2(-hz.y, hz.x)), dot(w.xz, hz)) : w.xz;
+  vec2 plano = ny > 0.98 ? w.xz : vec2(dot(w.xz, vec2(-hz.y, hz.x)), ny > 0.05 && ny < 0.98 && (m == 1 || m == 23) ? dot(w.xz, hz) / max(ny, 0.2) : w.y);
+  if (ny > 0.7 && m != 1 && m != 23) plano = m == 2 && length(n.xz) > 0.02 ? vec2(dot(w.xz, vec2(-hz.y, hz.x)), dot(w.xz, hz)) : w.xz;
   vec2 ws = ny > 0.5 ? w.xz : plano + 13.;
   float capa = 0., t = 2., f = 0.8, rel = 0.6;
   float gir = a.y / 40., dis = distance(w, cameraPosition);
@@ -192,6 +207,27 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     vec2 g = (z.xy / vec2(0.2, 0.1) - 0.5) * 2.;
     s.rel = vec3(0.5 + 0.42 * sign(g) * smoothstep(0.82, 1., abs(g)), relie(s.uv, 8.).b);
     s.fuerza = 0.9 * smoothstep(30., 8., dis); s.uv = p; s.rug = 0.93; return s;
+  }
+  if (m == 23) {
+    // Teja de cerca: cobija y canal con su curva, solape de cada hilada y tono propio por pieza. No gasta memoria: se calcula, no es una foto.
+    float an = gir, mix_ = step(0.25, an), lar = mix(0.31, 0.36, mix_);
+    // Mismo tono medio que las tejas de foto del resto del pueblo, para que la plaza no se recorte desde el aire.
+    c *= mix(vec3(1.22, 1.06, 0.68), vec3(1.1, 1.02, 0.86), mix_);
+    float cx = plano.x / an, co = floor(cx), fx = fract(cx), yy = plano.y / lar + (h21(vec2(co, 4.)) - 0.5) * 0.12 * (1. - mix_);
+    float fi = floor(yy), fy = fract(yy); vec2 id = vec2(co, fi);
+    float fb = max(fwidth(plano.x), fwidth(plano.y)), nit = smoothstep(0.11, 0.025, fb);
+    float cob = mix(0.6, 0.5, mix_), e = fx < cob ? fx / cob * 2. - 1. : (fx - cob) / (1. - cob) * 2. - 1.;
+    float nx = fx < cob ? e * 0.95 : -e * abs(e) * mix(0.8, 0.45, mix_);
+    float hondo = fx < cob ? 1. - 0.3 * e * e * e * e : mix(0.62, 0.8, mix_) + 0.12 * e * e;
+    float borde = smoothstep(0., 0.13, fy), labio = smoothstep(0.93, 0.98, fy);
+    vec3 cl = c * mix(0.74 + 0.5 * h21(id), 0.9 + 0.18 * h21(id), mix_);
+    cl *= mix(vec3(1.), vec3(1.1, 0.93, 0.82), step(0.8, h21(id + 7.)) * (1. - mix_));
+    cl *= grano(plano / 0.8, 0., 0.75) * (0.84 + 0.3 * nubes(w.xz * 0.7));
+    // Liquen y polvo en manchas, más en las canales.
+    float li = smoothstep(0.58, 0.72, nubes(plano * 3.1 + 19.)); cl = mix(cl, vec3(0.34, 0.33, 0.25), li * 0.35);
+    float so = hondo * mix(0.42, 1., borde) * (1. + 0.12 * labio);
+    s.c = mix(c * grano(plano / 0.8, 0., 0.5) * (0.8 + 0.14 * nubes(w.xz * 0.5)) * 0.95, cl * so, nit);
+    s.uv = plano; s.rel = vec3(0.5 + 0.5 * nx * nit, 0.5 + 0.22 * labio * nit, 0.9); s.fuerza = 1.; s.rug = 0.92; return s;
   }
   if (m == 18 || m == 19) {
     // Baldosa de la plaza (25 cm, con sus cuatro pastillas) y losa abujardada de la acera (60 x 40 cm).
@@ -231,7 +267,7 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   else if (m == 3) { s.rug = 0.42; s.met = 0.35; s.c *= 0.9 + 0.2 * ruido(w.xz * 6. + w.y * 9.); return s; }
   else if (m == 4) { s.rug = 0.06; s.met = 0.; s.c *= 0.7 + 0.6 * nubes(plano * 0.8); return s; }
   else if (m == 5) { capa = 0.; t = 2.4; }
-  else if (m == 6) { capa = 8.; t = 3.; f = 0.7; rel = 0.5;
+  else if (m == 6) { capa = 8.; t = 3.; f = 0.7; rel = 0.5; s.c *= 1. - 0.42 * manchaPlaza(ws);
     float p = nubes(ws * 0.16); s.c *= 0.86 + 0.26 * p; s.c *= 1. - 0.16 * smoothstep(0.56, 0.62, nubes(ws * 0.55 + 31.));
     s.c *= grano(ws / 4.6, 9., 0.32) * mix(1., 0.9, smoothstep(0.4, 0.75, ruido(ws * 1.7)));
     s.c *= mix(vec3(1.), vec3(0.8, 0.77, 0.72), smoothstep(0.52, 0.75, nubes(ws * 0.09 + 77.)));
@@ -365,7 +401,7 @@ export function materialMuros(mats: Materiales, capa = 0) {
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (sup.fuerza > 0.) normal = relieve(normal, -vViewPosition, sup.uv, sup.rel, sup.fuerza);');
   };
   if (TACTIL) m.defines = { ...m.defines, LIGERO: '' };
-  m.customProgramCacheKey = () => 'muros12';
+  m.customProgramCacheKey = () => 'muros13';
   return m;
 }
 

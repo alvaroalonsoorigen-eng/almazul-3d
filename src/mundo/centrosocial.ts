@@ -38,8 +38,10 @@ export function centroSocial(m: Malla, d: Malla, P: Pared, g: number, ale: numbe
   const paño = (a: number, b: number, y0: number, y1: number) => { m.marco = { ox: P.x, oz: P.z, ux: P.ux, uz: P.uz, tipo: 2, L }; P.plano(m, L - b, L - a, g + y0, g + y1, 0.02, PIEDRA); m.marco = null; };
   m.con(MAT.piedra, () => { paño(0, 1.02, SUELO - 0.2, alto); paño(2.06, 3.0, SUELO, alto); });
   d.con(MAT.enfoscado, () => { caja(1.02, 2.06, 1.75, 3.7, 0, 0.025, CREMA); caja(1.02, 2.06, 5.35, alto - 0.05, 0, 0.022, CREMA); caja(7.3, L, 0.2, 2.95, 0, 0.02, OCRE); });
-  // dos sillas rojas en el porche (vistas en 2024; número y sitio estimados)
-  d.con(MAT.plastico, () => { for (const [s, z] of [[5.75, -1.75], [6.45, -1.7]]) { const Y = 0.16; for (const a of [0, 0.38]) for (const b of [0, 0.38]) caja(s + a, s + a + 0.035, Y, Y + 0.43, z + b, z + b + 0.035, '#a32a2a'); caja(s, s + 0.415, Y + 0.43, Y + 0.46, z, z + 0.415, '#b83232'); caja(s, s + 0.415, Y + 0.46, Y + 0.88, z, z + 0.03, '#b83232'); } });
+  // banco de listones contra la pared del fondo, con sillas rojas a los lados: apiladas a la izquierda y una suelta a la derecha (2024; sitio estimado)
+  d.con(MAT.madera, () => { for (const z of [-2.05, -1.93, -1.81]) caja(5.5, 6.7, 0.58, 0.62, z, z + 0.09, '#43322a'); for (const y of [0.76, 0.92]) caja(5.5, 6.7, y, y + 0.1, -2.12, -2.08, '#43322a'); });
+  d.con(MAT.metal, () => { for (const s of [5.6, 6.55]) { caja(s, s + 0.05, 0.16, 0.58, -1.8, -1.75, NEGRO); caja(s, s + 0.05, 0.16, 1.02, -2.14, -2.09, NEGRO); } });
+  d.con(MAT.plastico, () => { for (const [s, z, Y] of [[5.0, -1.1, 0.16], [5.0, -1.09, 0.25], [5.0, -1.08, 0.34], [6.83, -1.75, 0.16]]) { for (const a of [0, 0.38]) for (const b of [0, 0.38]) caja(s + a, s + a + 0.035, Y, Y + 0.43, z + b, z + b + 0.035, '#a32a2a'); caja(s, s + 0.415, Y + 0.43, Y + 0.46, z, z + 0.415, '#b83232'); caja(s, s + 0.415, Y + 0.46, Y + 0.88, z, z + 0.03, '#b83232'); } });
   // óculo de ladrillo, cuadro eléctrico, placa de la plaza y antena
   const disco = (s: number, y: number, r0: number, r: number, z: number, c: string) => { for (let k = 0; k < 24; k++) { const a = (k * Math.PI) / 12, b = a + Math.PI / 12, q = (t: number, e: number) => P.en(L - s + Math.cos(t) * e, g + y + Math.sin(t) * e, z); if (r0) d.quad(q(a, r0), q(b, r0), q(b, r), q(a, r), k % 2 ? c : '#91523b', [P.nx, 0, P.nz]); else d.tri(q(a, 0), q(a, r), q(b, r), c, [P.nx, 0, P.nz]); } };
   d.con(MAT.enfoscado, () => { disco(1.5, 1.2, 0, 0.27, 0.03, '#5a4a40'); disco(1.5, 1.2, 0.27, 0.42, 0.04, LADRILLO); });
@@ -48,7 +50,7 @@ export function centroSocial(m: Malla, d: Malla, P: Pared, g: number, ale: numbe
     // parabólica cóncava sobre su brazo, con el receptor delante
     { const N = 24, v = (k: number, r: number, z: number) => { const a = (k / N) * 6.2832; return P.en(L - 2.62 + Math.cos(a) * r, g + 5.3 + Math.sin(a) * r * 1.06, z + 0.1 * Math.sin(a) * r); }; for (let k = 0; k < N; k++) for (const [r0, z0, r1, z1] of [[0, 0.26, 0.2, 0.285], [0.2, 0.285, 0.37, 0.35]]) for (const e of [1, -1]) d.quad(v(k, r0, z0 - (e < 0 ? 0.006 : 0)), v(k + 1, r0, z0 - (e < 0 ? 0.006 : 0)), v(k + 1, r1, z1), v(k, r1, z1), e > 0 ? '#dcdbd6' : '#a9aaa8', [P.nx * e, 0, P.nz * e]); }
     caja(2.59, 2.65, 5.22, 5.34, 0, 0.27, '#8d9296'); caja(2.605, 2.635, 4.93, 4.96, 0.3, 0.62, '#8d9296'); caja(2.58, 2.66, 4.95, 5.05, 0.58, 0.68, '#e4e3de');
-    // luminoso blanco y estrecho en bandera, a la derecha del balcón (sin rótulo: no se lee)
+    // luminoso blanco y estrecho en bandera, a la derecha del balcón; el rótulo va en detalles.ts
     caja(7.5, 7.64, 4.35, 5.85, 0.14, 0.78, '#eeede8');
   });
   d.con(MAT.metal, () => { for (const y of [4.6, 5.6]) caja(7.54, 7.6, y, y + 0.04, 0, 0.16, '#8d9296'); });
