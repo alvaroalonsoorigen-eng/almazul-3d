@@ -30,6 +30,7 @@ export const PUEBLO: {
   ],
   fino: { calles: /^Calle Real$/, puntos: [[-97, -66], [-85, -90], [-58, -8], [-40, 6], [-22, -14], [-30, 18], [-110, -52], [-145, -150], [13, -18], [28, -30], [-4, -128], [25, 250], [34, 238], [-24, -179], [-34, -180], [-46, -178]] },
   firmes: [
+    [/Quiñoner/, { color: '#aea497', mat: 'hormigon', sobre: 0.15 }],
     [/^Calle Real$/, { color: '#6b6966', mat: 'asfalto', sobre: 0.15 }],
     [/Castillo/, { color: '#747270', mat: 'asfalto', sobre: 0.14 }],
     [/Soledad/, { color: '#7a7875', mat: 'asfalto', sobre: 0.14 }],

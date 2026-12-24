@@ -13,7 +13,7 @@ export type Fachada = {
   /** rv: acabado de la pared vieja (`e: 'mal'`): adobe a la vista, cal o barro gastado, revoco con parches de cemento, o revoco caído con la piedra asomando. Sin nada, 'cal'. */
   rv?: 'adobe' | 'cal' | 'cemento' | 'piedra';
   /** c2, m2: color y aparejo de la planta alta. pt: tipo de puerta (0 a 3). pv: 1 si la carpintería es metálica. */
-  c2?: string; m2?: string; pt?: number; pv?: number; zh?: number; kp?: string;
+  c2?: string; m2?: string; pt?: number; pv?: number; zh?: number; kp?: string; /** Persianas: parte bajada (0 a 1). */ ph?: number; /** Persiana de otro color: [s, planta (0 o 1), color]. */ kq?: [number, number, string][]; /** Franja lisa en la esquina izquierda del frente: [ancho, color]. */ fe?: [number, string];
   /** at: altura del alero sobre la rasante; vu: vuelo; pd: pendiente del tejado. */
   cb?: number; no?: number; gi?: number; cu?: number; bu?: number[]; at?: number; vu?: number; pd?: number;
   /** pl: 1 si la cubierta es de placa ondulada; ej: 1 si la nave respeta el caballete de «eje». */

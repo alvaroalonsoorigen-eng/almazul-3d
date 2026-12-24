@@ -39,6 +39,7 @@ export function recercado(m: Malla, P: Pared, h: Hueco, w: number, c: C, conPie:
 }
 
 function marcoHoja(m: Malla, P: Pared, a: number, b: number, y0: number, y1: number, d: number, g: number, w: number, c: C, mat: number) {
+  a += 0.003; b -= 0.003; // el canto del marco no comparte plano con la jamba: parpadeaban
   m.con(mat, () => {
     P.caja(m, a, a + w, y0, y1, d, d + g, c); P.caja(m, b - w, b, y0, y1, d, d + g, c);
     P.caja(m, a + w, b - w, y1 - w, y1, d, d + g, c); P.caja(m, a + w, b - w, y0, y0 + w, d, d + g, c);
@@ -133,14 +134,14 @@ export function portonR(mm: Malla, m: Malla, P: Pared, h: Hueco, c: C, metal: bo
     const n = Math.round(w / 0.085);
     m.con(MAT.metal, () => {
       for (let i = 0; i < n; i++) P.caja(m, a + (w * i) / n + 0.006, a + (w * (i + 1)) / n - 0.006, y0 + 0.02, y1 - 0.14, -D + 0.004, -D + 0.022, c);
-      P.caja(m, a, b, y1 - 0.13, y1, -D + 0.004, -D + 0.03, osc);
+      P.caja(m, a + 0.003, b - 0.003, y1 - 0.13, y1 - 0.002, -D + 0.004, -D + 0.03, osc);
       P.caja(m, (a + b) / 2 - 0.05, (a + b) / 2 + 0.05, y0 + (y1 - y0) * 0.6, y0 + (y1 - y0) * 0.6 + 0.09, -D + 0.022, -D + 0.05, '#4a4038');
     });
     return;
   }
   if (COCHERA === 'persiana' || (metal && COCHERA !== 'hojas' && azar(sem) < 0.6)) {
     lamas(m, P, a + 0.03, b - 0.03, y0, y1, -D + 0.01, c, 0.09);
-    m.con(MAT.metal, () => { for (const s of [a, b - 0.05]) P.caja(m, s, s + 0.05, y0, y1, -D, -D + 0.06, osc); });
+    m.con(MAT.metal, () => { for (const s of [a + 0.003, b - 0.053]) P.caja(m, s, s + 0.05, y0, y1, -D, -D + 0.06, osc); });
     return;
   }
   const hojas = (w > 3.2 || (COCHERA === 'hojas' && w > 2.8)) && metal ? 3 : 2, hw = w / hojas;
@@ -150,7 +151,7 @@ export function portonR(mm: Malla, m: Malla, P: Pared, h: Hueco, c: C, metal: bo
       for (let i = 0; i < n; i++) P.caja(m, q + ((r - q) * i) / n + 0.004, q + ((r - q) * (i + 1)) / n - 0.004, y0 + 0.03, y1 - 0.02, -D + 0.004, -D + 0.028, metal ? c : matiz('#' + (typeof c === 'string' ? new Color(c) : c).getHexString(), azar(sem + i * 3 + k), 0.12));
       for (const f of metal ? [0.5] : [0.1, 0.5, 0.88]) P.caja(m, q + 0.02, r - 0.02, y0 + (y1 - y0) * f, y0 + (y1 - y0) * f + 0.09, -D + 0.028, -D + 0.055, osc);
     }
-    P.caja(m, a, b, y1 - 0.07, y1, -D + 0.004, -D + 0.07, osc);
+    P.caja(m, a + 0.003, b - 0.003, y1 - 0.07, y1 - 0.002, -D + 0.004, -D + 0.07, osc);
   });
 }
 

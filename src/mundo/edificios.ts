@@ -371,6 +371,10 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         // Terraza transitable sobre la planta baja: barandilla en los lados sin casa más alta al lado.
         if (f.az && anillo === ext && L > 0.6 && !esMedianera(idx, p, q)) baranda(dm, P, [[0.03, -0.06, ale + 0.02], [L - 0.03, -0.06, ale + 0.02]], 0.95, f.az);
         if (plaza && anillo === ext) rematePlaza(e.id, m, dm, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale, vuelo, segs: segmentos, cortes: ctx.cortes, c: f.rc ?? f.c });
+        if (f.fe && f.frente && conFachada) {
+          const [w, cf] = f.fe, [x0, z0] = f.frente, ini = Math.hypot(p[0] - x0, p[1] - z0) < 0.4, fin = Math.hypot(q[0] - x0, q[1] - z0) < 0.4, s0 = ini ? 0 : L - w;
+          if (ini || fin) dm.con(MAT.enfoscado, () => P.caja(dm, s0, s0 + w, suelo(p[0] + ux * (s0 + w / 2) + uz * 0.5, p[1] + uz * (s0 + w / 2) - ux * 0.5) - 0.2, ale - 0.02, -0.01, 0.02, cf));
+        }
         if (anillo === ext) piezas(e.id, m, dm, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale, vuelo, segs: segmentos });
         if (conFachada && !aMedida && !(decorada && a === principal && e.id !== '1231601WM7013S_part2') && L > 2.2 && !esNave(e)) {
           // Placas solares vistas en la foto aérea, apoyadas en el faldón.
@@ -743,12 +747,12 @@ function ventana(m: Malla, P: Pared, s: number, y0: number, y1: number, w: numbe
   const h: Hueco = { a: s - w / 2, b: s + w / 2, y0, y1 };
   if (c.cortes.some((q) => q.a < h.b + 0.02 && q.b > h.a - 0.02 && q.y0 < h.y1 + 0.02 && q.y1 > h.y0 - 0.02)) return;
   c.cortes.push(h);
-  const t = c.rnd('vn' + s.toFixed(1) + y0.toFixed(1)), pers = c.f.kp ?? PERS[Math.floor(c.rnd('pc') * PERS.length)];
+  const t = c.rnd('vn' + s.toFixed(1) + y0.toFixed(1)), pers = c.f.kq?.find((k) => Math.abs(P.L - k[0] - s) < 0.4 && (y0 > c.e.h1 + 2.4 ? 1 : 0) === k[1])?.[2] ?? c.f.kp ?? PERS[Math.floor(c.rnd('pc') * PERS.length)];
   const rc = c.f.rc ? (c.f.rc === 'piedra' ? SILLAR_CLARO : c.f.rc) : '';
   if (rc) recercado(m, P, h, 0.14, rc, !o.alfeizar && y1 - y0 > 1.8);
-  else if (c.piedra) m.con(MAT.piedra, () => P.caja(m, h.a - 0.16, h.b + 0.16, y1, y1 + 0.2, 0, 0.02, SILLAR_CLARO));
+  else if (c.piedra && c.f.rc !== '') m.con(MAT.piedra, () => P.caja(m, h.a - 0.16, h.b + 0.16, y1, y1 + 0.2, 0, 0.02, SILLAR_CLARO));
   ventanaR(c.mm, m, P, h, {
-    reja: o.reja, persiana: o.persiana ? PLAZA[c.e.id]?.pers ?? (c.f.e === 'mal' && t < 0.3 ? 0 : t < 0.35 ? 0.98 : t < 0.8 ? 0.25 + t * 0.5 : 0.14) : 0, colorPersiana: pers,
+    reja: o.reja, persiana: o.persiana ? c.f.ph ?? PLAZA[c.e.id]?.pers ?? (c.f.e === 'mal' && t < 0.3 ? 0 : t < 0.35 ? 0.98 : t < 0.8 ? 0.25 + t * 0.5 : 0.14) : 0, colorPersiana: pers,
     alfeizar: o.alfeizar ? c.alfeizar : undefined, carp: c.carp, pared: rc ? new Color(rc) : col(c, y0), prof: c.piedra ? 0.26 : 0.19, sem: P.x * 3 + P.z * 5 + s * 7 + y0,
     metal: c.f.pv === 1 || c.rnd('mt') < 0.35,
   });
@@ -784,7 +788,7 @@ function puertaCasa(m: Malla, P: Pared, s: number, g: number, c: Ctx, arco: bool
   if (w > P.L - 0.2) return;
   { const d = Math.max(0, 0.1 - h.a) - Math.max(0, h.b - P.L + 0.1); h.a += d; h.b += d; s += d; }
   c.cortes.push(h);
-  const rc = c.f.rc ? (c.f.rc === 'piedra' ? SILLAR_CLARO : c.f.rc) : c.piedra ? SILLAR_CLARO : '';
+  const rc = c.f.rc ? (c.f.rc === 'piedra' ? SILLAR_CLARO : c.f.rc) : c.piedra && c.f.rc !== '' ? SILLAR_CLARO : '';
   if (rc) recercado(m, P, h, 0.17, rc, true);
   const tp = c.f.pt ?? (c.f.e === 'mal' ? 1 : k < 0.45 ? 0 : k < 0.62 ? 1 : k < 0.85 ? 2 : 3);
   puertaR(c.mm, m, P, h, tp, c.puerta, rc ? new Color(rc) : c.pared.clone(), P.x + s * 3, c.f.kc);
@@ -813,7 +817,7 @@ function porton(m: Malla, P: Pared, s: number, g: number, w: number, h: number, 
   for (const v of [-0.5, 0, 0.5]) for (const d of [0.05, -0.12, -0.25]) { const [px, , pz] = P.en(s + v * w, 0, d); y0 = Math.max(y0, Math.min(g + 0.18, x.suelo(px, pz) + 0.03)); }
   // Portón ancho en cuesta: la hoja baja hasta el lado bajo de la calle y el firme tapa lo que sobra en el alto; así no queda pared bajo la puerta.
   const y1 = g + h, pie = (sv: number) => { const [px, , pz] = P.en(sv, 0, 0.05); return x.suelo(px, pz); };
-  if (w > 2.5) { const bajo = Math.min(pie(s - w / 2), pie(s), pie(s + w / 2)) + 0.15; if (y0 - bajo > 0.08) y0 = bajo; }
+  if (w > 2.5) { const bajo = Math.min(pie(s - w / 2), pie(s), pie(s + w / 2)) + 0.15 - Math.min(0, x.f.ub ?? 0); if (y0 - bajo > 0.08) y0 = bajo; }
   const q: Hueco = { a: s - w / 2, b: s + w / 2, y0, y1 };
   x.cortes.push(q);
   portonR(x.mm, m, P, q, metal ? c : c.clone().lerp(new Color('#6b4a30'), 0.25), metal, x.pared.clone(), P.x + s);

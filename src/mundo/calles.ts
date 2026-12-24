@@ -46,10 +46,11 @@ export function manto(m: Malla, d: Datos, p: number[], huecos: number[][], sobre
 function mallaFirmes(d: Datos, m: Malla) {
   const casas = d.edificios.map((e) => ({ p: e.p, b: caja(e.p) })), enCasa = (x: number, z: number) => casas.some(({ p, b }) => x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 && dentro(x, z, p));
   const y = (x: number, z: number) => alturaSuelo(d, x, z);
+  const vias = d.calles.filter((c) => !c.plano), enVia = (x: number, z: number) => vias.some((c) => cercaDe(c, x, z, c.ancho / 2 - 0.05));
   for (const f of d.firmes ?? []) {
     const mat = MAT[f.mat]; m.con(mat, () => manto(m, d, f.p, f.h, COTA_FIRME, matiz(f.color, 0.5, 0)));
     // Canto exterior: solo donde el firme acaba en tierra, no contra una pared ni contra otro firme.
-    const seco = (x: number, z: number) => !!firmeEn(d, x, z) || enCasa(x, z) || (x > PATIO.x0 - 0.8 && x < PATIO.x1 + 0.8 && z > PATIO.z0 - 0.8 && z < PATIO.z1 + 0.8);
+    const seco = (x: number, z: number) => !!firmeEn(d, x, z) || enCasa(x, z) || enVia(x, z) || (x > PATIO.x0 - 0.8 && x < PATIO.x1 + 0.8 && z > PATIO.z0 - 0.8 && z < PATIO.z1 + 0.8);
     for (const r of [f.p, ...f.h]) faldonCerrado(m, pares(r), y, COTA_FIRME, f.color, mat, false, seco, r !== f.p);
   }
   // Juntas de retracción del hormigón, a escuadra con el eje de la calle.
@@ -103,15 +104,16 @@ export function mallaCalles(d: Datos): Malla {
     // Unos milímetros por calle: donde se cruzan dos firmes no parpadean ni hacen escalón.
     const sobre = base + (losas ? 0.03 : 0) + (orden++ % 5) * 0.0025;
     const semi = c.ancho / 2;
+    // Bajo una pieza de firme solo se hunde del todo a más de 2,7 m de su borde: así no queda una rendija de tierra en la junta.
     // Donde se cruzan dos firmes manda el mejor (asfalto, luego hormigón, luego tierra): el otro pasa por debajo y no asoma en picos.
-    const rango = (q: number) => (q === MAT.asfalto ? 2 : q === MAT.tierra ? 0 : 1), hunde = (x: number, z: number) => !!firmeEn(d, x, z) || enOtra(c, x, z, (o) => rango(FIRMES.get(o)!) > rango(mat));
+    const rango = (q: number) => (q === MAT.asfalto ? 2 : q === MAT.tierra ? 0 : 1), hondo = (x: number, z: number) => [[0, 0], [2.7, 0], [-2.7, 0], [0, 2.7], [0, -2.7]].every(([i, j]) => firmeEn(d, x + i, z + j)), hunde = (x: number, z: number) => enOtra(c, x, z, (o) => !o.plano && rango(FIRMES.get(o)!) > rango(mat));
     const filas: V3[][] = muestras.map((p, k) => {
       const a = muestras[Math.max(0, k - 1)], b = muestras[Math.min(muestras.length - 1, k + 1)];
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       const nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l;
       return ancho.map((f): V3 => {
         const x = p[0] + nx * semi * f, z = p[1] + nz * semi * f;
-        return [x, alturaSuelo(d, x, z) + sobre - (hunde(x, z) ? 0.14 : 0), z];
+        return [x, alturaSuelo(d, x, z) + sobre - (hondo(x, z) || hunde(x, z) ? 0.14 : firmeEn(d, x, z) ? 0.03 : 0), z];
       });
     });
     for (let k = 0; k + 1 < filas.length; k++) {

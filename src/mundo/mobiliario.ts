@@ -6,7 +6,7 @@ import type { Segmento } from './edificios';
 
 const FORJA = '#1f1d1b', MADERA = '#7a5a3c', TIERRA = '#b0603c', GRIS = '#8f969a';
 
-export const FAROLAS = new Set(['farola_pared', 'farola_pie', 'farola_pie_muro']);
+export const FAROLAS = new Set(['farola_pared', 'farola_pie', 'farola_pie_muro', 'farola_hormigon']);
 
 export function mallaMobiliario(d: Datos, suelo: Suelo) {
   const m = new Malla(), segmentos: Segmento[] = [];
@@ -57,6 +57,14 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
         P.caja(m, -0.16, 0.16, g + alto - 0.16, g + alto - 0.02, 1.1, 1.75, '#6d7478');
         P.caja(m, -0.12, 0.12, g + alto - 0.2, g + alto - 0.16, 1.15, 1.7, '#f3ecd2');
         segmentos.push([p.x - 0.1, p.z, p.x + 0.1, p.z], [p.x, p.z - 0.1, p.x, p.z + 0.1]);
+        break;
+      }
+      case 'farola_hormigon': {
+        // Poste cuadrado de hormigón pegado a la fachada, con brazo corto (San Pedro, abril de 2024).
+        const P = marco(p.x, p.z, r, 0), y = g + (p.h ?? 7);
+        m.con(MAT.hormigon, () => P.caja(m, -0.11, 0.11, g - 0.4, y, -0.11, 0.11, '#cbc7be'));
+        m.con(MAT.metal, () => { P.caja(m, -0.025, 0.025, y - 0.3, y - 0.25, 0.1, 0.8, GRIS); P.caja(m, -0.12, 0.12, y - 0.28, y - 0.2, 0.7, 1.2, '#6d7478'); P.caja(m, -0.09, 0.09, y - 0.295, y - 0.28, 0.75, 1.15, '#f3ecd2'); });
+        choca(P, -0.12, 0.12, -0.12, 0.12);
         break;
       }
       case 'banco': {

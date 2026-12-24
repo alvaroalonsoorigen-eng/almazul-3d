@@ -1303,6 +1303,84 @@
    "remate": "nada",
    "porton": "no",
    "n": "Murete bajo del huerto. Solo en la foto aérea del IGN. Altura estimada por su sombra; material sin confirmar."
+  },
+  {
+   "ref": "1329901",
+   "p": [
+    65.1,
+    11.3,
+    58.2,
+    10.35,
+    54.7,
+    10.1
+   ],
+   "tipo": "sillar",
+   "marco": 5,
+   "alto": 1.6,
+   "color": "#9b9892",
+   "remate": "nada",
+   "porton": "no",
+   "n": "Tapia de bloque gris de Carralgarbe 14 (foto del Catastro); trazado sobre la ortofoto. Alto aproximado."
+  },
+  {
+   "ref": "1329901",
+   "p": [
+    54.7,
+    10.1,
+    54.6,
+    16
+   ],
+   "tipo": "sillar",
+   "marco": 5,
+   "alto": 1.6,
+   "color": "#9b9892",
+   "remate": "nada",
+   "porton": "verde",
+   "porton_en": [
+    54.62,
+    15.2
+   ],
+   "porton_w": 1.0,
+   "porton_h": 1.55,
+   "n": "Tapia de bloque gris de Carralgarbe 14 (foto del Catastro); trazado sobre la ortofoto. Alto aproximado. Cancela verde junto al cuerpo bajo."
+  },
+  {
+   "ref": "1329404",
+   "p": [
+    23,
+    -1.8,
+    26.8,
+    2.4
+   ],
+   "tipo": "encalada",
+   "alto": 2.3,
+   "color": "#b9733f",
+   "remate": "teja",
+   "porton": "no",
+   "n": "Tapia ocre del callejón, a continuación de la casa. Foto del Catastro de 1329404. Altura estimada."
+  },
+  {
+   "ref": "1329404",
+   "p": [
+    26.8,
+    2.4,
+    28.8,
+    1.2,
+    31.5,
+    0
+   ],
+   "tipo": "encalada",
+   "alto": 2.1,
+   "color": "#b98a63",
+   "remate": "teja",
+   "porton": "madera",
+   "porton_en": [
+    30.3,
+    0.5
+   ],
+   "porton_w": 1.1,
+   "porton_h": 1.7,
+   "n": "Tapia con tejadillo y puerta de tablas a la placita, pegada a 1329403. Foto del Catastro de 1329403. Altura estimada."
   }
  ]
 }

@@ -26,7 +26,7 @@ CORTE = json.load(open(R + '/scripts/firmes_calles.json'))
 libres = [Polygon(p) for p in CORTE.get('publico', [])]   # trozos de parcela que en la foto aérea son calle
 tapa = unary_union([p.buffer(-.1, join_style=2) for _, p in parc]).difference(unary_union(libres) if libres else Polygon())
 tapa = unary_union([tapa, casas.buffer(-.12, join_style=2)]).difference(PASADIZO)
-carretera = unary_union([LineString([(c['p'][k], c['p'][k + 2]) for k in range(0, len(c['p']), 3)]).buffer(c['ancho'] / 2 - .1) for c in d['calles'] if c['tipo'] in ('primary', 'tertiary')])
+carretera = unary_union([LineString([(c['p'][k], c['p'][k + 2]) for k in range(0, len(c['p']), 3)]).buffer(c['ancho'] / 2 - .1) for c in d['calles'] if c['tipo'] in ('primary', 'tertiary') or (c.get('nombre') or '').startswith('Carretera')])
 tapa = unary_union([tapa, carretera, FRONTON, ATRIO, PARQUE] + [Polygon(p) for p in CORTE.get('verde', [])])
 hecho, piezas, juntas = Polygon(), [], {}
 def pon(g, mat, color, n):
