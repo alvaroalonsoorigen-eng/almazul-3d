@@ -49,6 +49,11 @@ for idv, trozos in json.load(open(R + '/scripts/street_view.json')).get('partir'
     e = next((e for e in d['edificios'] if e['id'] == idv), None)
     if e is None or (len(trozos) > 1 and any(q['id'] == trozos[1]['id'] for q in d['edificios'])): continue
     i = d['edificios'].index(e); d['edificios'][i:i + 1] = [dict(json.loads(json.dumps(e)), **t_) for t_ in trozos]
+# Cuerpos que el Catastro no dibuja y que se ven en la foto aérea y en la de fachada.
+for q in json.load(open(R + '/scripts/street_view.json')).get('nuevos', []):
+    d['edificios'] = [e for e in d['edificios'] if e['id'] != q['id']] + [json.loads(json.dumps(q))]
+for q in PC.get('arboles_nuevos', []):
+    if q not in d['arboles']: d['arboles'].append(q)
 # Calles vistas en Street View y en la ortofoto que faltan en OpenStreetMap.
 for c in PC.get('calles_nuevas', []):
     d['calles'] = [q for q in d['calles'] if q['id'] != c['id']] + [c]
@@ -118,7 +123,7 @@ solares = [e['p'] for e in eds if es_solar(e)]
 d['edificios'] = eds = [e for e in eds if not es_solar(e)]
 for e in eds:
     ref = e['id'].split('_')[0]
-    if ref in ('fundir', 'partir'): continue
+    if ref in ('fundir', 'partir', 'nuevos'): continue
     capas = [t.get(ref) or t.get(ref[:7]), sv.get(ref[:7]), sv.get(e['id'])]
     if not any(capas): continue
     f = e.setdefault('fachada', {'m': 'r', 'c': '#d8ccb8', 'k': '#6a5a48'})
@@ -126,7 +131,7 @@ for e in eds:
         for k, v in (c or {}).items():
             # Los huecos solo van en el volumen que da a la calle: el resto del solar no hereda puertas.
             if k == 'h' and not (f.get('frente') or (c or {}).get('frente')): continue
-            if k == 'eje': e['eje'] = v; continue
+            if k in ('eje', 'uso'): e[k] = v; continue
             if v == '' or v == 0: f.pop(k, None) if k != 'h' else f.update(h='_')
             else: f[k] = v
     n += 1

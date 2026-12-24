@@ -160,6 +160,7 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   float ny = abs(n.y);
   vec2 plano = ny > 0.98 ? w.xz : vec2(dot(w.xz, vec2(-hz.y, hz.x)), ny > 0.05 && ny < 0.98 && m == 1 ? dot(w.xz, hz) / max(ny, 0.2) : w.y);
   if (ny > 0.7 && m != 1) plano = m == 2 && length(n.xz) > 0.02 ? vec2(dot(w.xz, vec2(-hz.y, hz.x)), dot(w.xz, hz)) : w.xz;
+  vec2 ws = ny > 0.5 ? w.xz : plano + 13.;
   float capa = 0., t = 2., f = 0.8, rel = 0.6;
   float gir = a.y / 40., dis = distance(w, cameraPosition);
   if (m == 7) {
@@ -214,31 +215,31 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   else if (m == 4) { s.rug = 0.06; s.met = 0.; s.c *= 0.7 + 0.6 * nubes(plano * 0.8); return s; }
   else if (m == 5) { capa = 0.; t = 2.4; }
   else if (m == 6) { capa = 8.; t = 3.; f = 0.7; rel = 0.5;
-    float p = nubes(w.xz * 0.16); s.c *= 0.86 + 0.26 * p; s.c *= 1. - 0.16 * smoothstep(0.56, 0.62, nubes(w.xz * 0.55 + 31.));
-    s.c *= grano(w.xz / 4.6, 9., 0.32) * mix(1., 0.9, smoothstep(0.4, 0.75, ruido(w.xz * 1.7)));
-    s.c *= mix(vec3(1.), vec3(0.8, 0.77, 0.72), smoothstep(0.52, 0.75, nubes(w.xz * 0.09 + 77.)));
+    float p = nubes(ws * 0.16); s.c *= 0.86 + 0.26 * p; s.c *= 1. - 0.16 * smoothstep(0.56, 0.62, nubes(ws * 0.55 + 31.));
+    s.c *= grano(ws / 4.6, 9., 0.32) * mix(1., 0.9, smoothstep(0.4, 0.75, ruido(ws * 1.7)));
+    s.c *= mix(vec3(1.), vec3(0.8, 0.77, 0.72), smoothstep(0.52, 0.75, nubes(ws * 0.09 + 77.)));
     if (dis < 45.) {
       // Grietas finas, árido visto y parches de cemento, como en las losas reales.
-      float nn = smoothstep(45., 18., dis), an = max(fwidth(w.x), fwidth(w.z));
+      float nn = smoothstep(45., 18., dis), an = max(fwidth(ws.x), fwidth(ws.y));
 #ifndef LIGERO
       // La grieta sigue el borde entre celdas irregulares: tramos casi rectos y quebrados, solo en algunas losas.
-      float zona = smoothstep(0.54, 0.64, ruido(w.xz * 0.21 + 61.));
+      float zona = smoothstep(0.54, 0.64, ruido(ws * 0.21 + 61.));
       if (zona > 0.01 && dis < 26.) {
-        vec2 pg = w.xz * 0.38 + 0.05 * vec2(ruido(w.xz * 5.), ruido(w.xz * 5. + 31.)) + 0.1 * vec2(ruido(w.xz * 1.3), ruido(w.xz * 1.3 + 17.)), ig = floor(pg);
+        vec2 pg = ws * 0.38 + 0.05 * vec2(ruido(ws * 5.), ruido(ws * 5. + 31.)) + 0.1 * vec2(ruido(ws * 1.3), ruido(ws * 1.3 + 17.)), ig = floor(pg);
         float d1 = 9., d2 = 9.;
         for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
           vec2 q = ig + vec2(i, j); float dd = distance(pg, q + vec2(h21(q), h21(q + 57.)));
           if (dd < d1) { d2 = d1; d1 = dd; } else d2 = min(d2, dd);
         }
-        s.c *= 1. - 0.45 * zona * smoothstep(26., 12., dis) * smoothstep(0.0035 + an * 0.6, 0.0005, (d2 - d1) * 0.5) * smoothstep(0.35, 0.6, ruido(w.xz * 0.9 + 3.));
+        s.c *= 1. - 0.45 * zona * smoothstep(26., 12., dis) * smoothstep(0.0035 + an * 0.6, 0.0005, (d2 - d1) * 0.5) * smoothstep(0.35, 0.6, ruido(ws * 0.9 + 3.));
       }
 #endif
-      float par = step(0.8, h21(floor(w.xz / vec2(2.3, 1.9) + 0.35 * ruido(w.xz * 0.6))));
+      float par = step(0.8, h21(floor(ws / vec2(2.3, 1.9) + 0.35 * ruido(ws * 0.6))));
       s.c *= mix(1., 0.9, par * nn);
-      s.c *= mix(1., 0.84 + 0.32 * h21(floor(w.xz * 170.)), smoothstep(8., 1.5, dis));
+      s.c *= mix(1., 0.84 + 0.32 * h21(floor(ws * 170.)), smoothstep(8., 1.5, dis));
       rel = 0.9;
     } }
-  else if (m == 8) { capa = 9.; t = 3.; f = 0.7; rel = 0.6; s.c *= 0.88 + 0.22 * nubes(w.xz * 0.2); }
+  else if (m == 8) { capa = 9.; t = 3.; f = 0.7; rel = 0.6; s.c *= 0.88 + 0.22 * nubes(ws * 0.2); }
   else if (m == 9) {
     vec2 uo = (w.xz - uOrto.xy) / uOrto.zw;
     float enO = step(0., uo.x) * step(uo.x, 1.) * step(0., uo.y) * step(uo.y, 1.);
@@ -246,7 +247,17 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     vec3 o1 = textureGrad(tOrto, uo, dFdx(uo), dFdy(uo)).rgb;
     vec2 ul = (w.xz - uLejos.xy) / uLejos.zw;
     vec3 o = mix(texture(tLejos, ul).rgb, o1, enO);
+    // De cerca la foto aérea solo da el tono general: sus manchas borrosas se cambian por grano nítido, y se templan blancos y amarillos.
+    vec3 lisa = mix(textureLod(tLejos, ul, 1.).rgb, textureLod(tOrto, uo, 5.).rgb, enO);
+    o = mix(o, mix(o, lisa, 0.62), cerca);
+    float lu = dot(o, vec3(0.3, 0.6, 0.1)); o *= mix(1., min(1., 0.36 / max(lu, 0.01)), cerca * 0.8);
+    o = mix(o, vec3(lu * 1.02, lu, lu * 0.8) * min(1., 0.36 / max(lu, 0.01)), smoothstep(0.55, 0.75, 1. - o.b / max(o.r, 0.01)) * 0.7);
+    // Azules y violetas de la foto aérea (sombras, coches, toldos): a gris tierra.
+    o = mix(o, dot(o, vec3(0.3, 0.6, 0.1)) * vec3(1.08, 1., 0.86), smoothstep(-0.01, 0.03, o.b - min(o.r, o.g) * 0.97));
+    // Rosas de los tejados y de su reflejo en la foto: a tierra clara.
+    o = mix(o, dot(o, vec3(0.3, 0.6, 0.1)) * vec3(1.12, 1., 0.8), 0.85 * smoothstep(0.62, 0.85, o.b / max(o.g, 0.01)) * smoothstep(1.08, 1.3, o.r / max(o.g, 0.01)));
     s.c = mix(o, mix(o * 1.12, c, 0.14), cerca) * 0.95;
+    s.c *= mix(1., 0.8 + 0.22 * nubes(w.xz * 0.9) + 0.2 * nubes(w.xz * 3.1 + 9.), cerca);
     float verde = smoothstep(0.0, 0.09, s.c.g - max(s.c.r, s.c.b) * 0.97);
     s.uv = w.xz / 2.;
     float lej = smoothstep(90., 10., distance(w, cameraPosition));
@@ -258,6 +269,16 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     s.fuerza = 0.9 * lej; s.rug = 0.95; return s;
   }
   else if (m == 10) { capa = 12.; t = 1.7; f = 0.95; rel = 0.9; s.c *= 0.82 + 0.34 * nubes(w.xz * 0.35); }
+  else if (m == 22) {
+    // Talud de tierra: terrones y piedra suelta, con hierba donde la pendiente deja que agarre.
+    float lej = smoothstep(120., 12., dis), man = nubes(w.xz * 0.16 + 5.), fino = nubes(w.xz * 0.7);
+    float ve = smoothstep(0.42, 0.6, man * 0.55 + fino * 0.25 + (ny - 0.78) * 1.5 + 0.09);
+    vec3 ti = c * (0.78 + 0.3 * fino) * mix(vec3(1.), vec3(1.1, 0.95, 0.84), smoothstep(0.4, 0.7, nubes(w.xz * 0.09 + 31.)));
+    vec3 hi = mix(vec3(0.105, 0.118, 0.055), vec3(0.2, 0.18, 0.1), nubes(w.xz * 0.33 + 12.));
+    s.uv = w.xz / 1.9;
+    s.c = mix(ti * granoVario(s.uv, 11., 0.95), hi * granoVario(s.uv, 12., 0.95 * lej), ve);
+    s.rel = mix(relie(s.uv, 11.).rgb, relie(s.uv, 12.).rgb, ve); s.fuerza = 1.1 * lej; s.rug = 0.96; return s;
+  }
   else if (m == 15) { s.rug = 0.8; s.c *= 0.75 + 0.5 * nubes(w.xz * 3. + w.y * 2.); return s; }
   else if (m == 11) { capa = 8.; t = 1.3; f = 0.6; rel = 0.4; }
   else if (m == 12) { s.rug = 0.5; s.c *= 0.96 + 0.06 * ruido(w.xz * 3. + w.y); return s; }
@@ -296,9 +317,8 @@ export const comunes = { uT: { value: 0 }, u2k: { value: 0 }, tGrano2: { value: 
 /** Un único material para todo lo que sale de Malla. `capa` separa superficies casi coplanares. */
 export function materialMuros(mats: Materiales, capa = 0) {
   const m = new MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, side: DoubleSide });
-  if (capa) { m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -capa * 4; } // sin factor de pendiente: hacía asomar los cantos a través de otras piezas
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, comunes);
+    Object.assign(s.uniforms, comunes); s.uniforms.uCapa = { value: capa * 0.0012 };
     s.uniforms.tGrano = { value: mats.grano };
     s.uniforms.tRelieve = { value: mats.relieve };
     s.uniforms.tOrto = { value: mats.orto };
@@ -306,7 +326,9 @@ export function materialMuros(mats: Materiales, capa = 0) {
     s.uniforms.tLejos = { value: mats.lejos };
     s.uniforms.uLejos = { value: new Vector4(...(ORTO.lejos as [number, number, number, number])) };
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', '#include <common>\n' + GLSL_V)
+      .replace('#include <common>', '#include <common>\nuniform float uCapa;\n' + GLSL_V)
+      // Adelanta la profundidad en proporción a la distancia. Con polygonOffset, el canto de los postes asomaba por delante de las señales.
+      .replace('#include <project_vertex>', '#include <project_vertex>\nif (uCapa > 0.) { vec4 ade = projectionMatrix * vec4(mvPosition.xyz * (1. - uCapa), 1.); gl_Position.z = ade.z / ade.w * gl_Position.w; }')
       .replace('#include <color_vertex>', '#include <color_vertex>\nvColor.rgb *= vColor.rgb;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAsp = tipo > 0.5 ? vec4(muro.xy / 400., tipo, muro.z < -32700. ? -999. : muro.z / 400.) : vec4(0., giro, tipo, 0.); vMun = (modelMatrix * vec4(position, 1.)).xyz; vNor = normal;');
     s.fragmentShader = s.fragmentShader
@@ -317,7 +339,7 @@ export function materialMuros(mats: Materiales, capa = 0) {
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (sup.fuerza > 0.) normal = relieve(normal, -vViewPosition, sup.uv, sup.rel, sup.fuerza);');
   };
   if (TACTIL) m.defines = { ...m.defines, LIGERO: '' };
-  m.customProgramCacheKey = () => 'muros3';
+  m.customProgramCacheKey = () => 'muros9';
   return m;
 }
 

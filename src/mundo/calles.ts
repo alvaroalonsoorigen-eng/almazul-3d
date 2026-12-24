@@ -26,8 +26,9 @@ export function mallaCalles(d: Datos): Malla {
   // Tramos en rejilla, para no rematar el borde que cae dentro de otra calle.
   const C = 12, tramos = new Map<string, [Calle, number][]>();
   for (const c of d.calles) for (let k = 0; k + 3 < c.p.length; k += 3) for (let i = Math.floor((Math.min(c.p[k], c.p[k + 3]) - 6) / C); i <= Math.floor((Math.max(c.p[k], c.p[k + 3]) + 6) / C); i++) for (let j = Math.floor((Math.min(c.p[k + 2], c.p[k + 5]) - 6) / C); j <= Math.floor((Math.max(c.p[k + 2], c.p[k + 5]) + 6) / C); j++) { const q = i + ',' + j; (tramos.get(q) ?? tramos.set(q, []).get(q)!).push([c, k]); }
-  const enOtra = (yo: Calle, x: number, z: number) => (tramos.get(Math.floor(x / C) + ',' + Math.floor(z / C)) ?? []).some(([o, k]) => { if (o === yo) return false; const ax = o.p[k], az = o.p[k + 2], ex = o.p[k + 3] - ax, ez = o.p[k + 5] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(ax + ex * t - x, az + ez * t - z) < o.ancho / 2 - 0.3; });
+  const enOtra = (yo: Calle, x: number, z: number, vale?: (o: Calle) => boolean) => (tramos.get(Math.floor(x / C) + ',' + Math.floor(z / C)) ?? []).some(([o, k]) => { if (o === yo || (vale && !vale(o))) return false; const ax = o.p[k], az = o.p[k + 2], ex = o.p[k + 3] - ax, ez = o.p[k + 5] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(ax + ex * t - x, az + ez * t - z) < o.ancho / 2 - 0.3; });
   let orden = 0;
+  const FIRMES = new Map(d.calles.map((c) => [c, firme(c).mat]));
   for (const c of d.calles) {
     const losas = ENLOSADA.test(c.nombre ?? '');
     const ancho = losas ? [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1] : [-1, -0.5, 0, 0.5, 1];
@@ -46,13 +47,15 @@ export function mallaCalles(d: Datos): Malla {
     // Unos milímetros por calle: donde se cruzan dos firmes no parpadean ni hacen escalón.
     const sobre = base + (losas ? 0.03 : 0) + (orden++ % 5) * 0.0025;
     const semi = c.ancho / 2;
+    // Donde se cruzan dos firmes manda el mejor (asfalto, luego hormigón, luego tierra): el otro pasa por debajo y no asoma en picos.
+    const rango = (q: number) => (q === MAT.asfalto ? 2 : q === MAT.tierra ? 0 : 1), hunde = (x: number, z: number) => enOtra(c, x, z, (o) => rango(FIRMES.get(o)!) > rango(mat));
     const filas: V3[][] = muestras.map((p, k) => {
       const a = muestras[Math.max(0, k - 1)], b = muestras[Math.min(muestras.length - 1, k + 1)];
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       const nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l;
       return ancho.map((f): V3 => {
         const x = p[0] + nx * semi * f, z = p[1] + nz * semi * f;
-        return [x, alturaSuelo(d, x, z) + sobre, z];
+        return [x, alturaSuelo(d, x, z) + sobre - (hunde(x, z) ? 0.14 : 0), z];
       });
     });
     for (let k = 0; k + 1 < filas.length; k++) {
@@ -81,9 +84,13 @@ export function mallaCalles(d: Datos): Malla {
     // Dentro del pueblo la carretera no lleva líneas pintadas (comprobado en Street View).
     if ((c.tipo === 'primary' || c.tipo === 'tertiary') && !c.nombre) {
       let acc = 0;
+      // Los trazos discontinuos van enteros: si un cruce corta uno, no se pinta el trozo que sobra.
+      const cortados = new Set<number>();
+      { let t = 0; for (let k = 0; k + 1 < muestras.length; k++) { const [ax, az] = muestras[k], [bx, bz] = muestras[k + 1], t0 = t; t += Math.hypot(bx - ax, bz - az); if (cruces.some(([x, z]) => Math.hypot(ax - x, az - z) <= c.ancho + 4 || Math.hypot(bx - x, bz - z) <= c.ancho + 4)) for (let n = Math.floor(t0 / 7.5); n * 7.5 < t; n++) if (n * 7.5 + 3.5 > t0) cortados.add(n); } cortados.add(Math.floor(t / 7.5)); }
       for (let k = 0; k + 1 < muestras.length; k++) {
         const [ax, az] = muestras[k], [bx, bz] = muestras[k + 1], l = Math.hypot(bx - ax, bz - az);
         const libre = cruces.every(([x, z]) => Math.hypot(ax - x, az - z) > c.ancho + 4 && Math.hypot(bx - x, bz - z) > c.ancho + 4);
+        const antes = acc;
         acc += l;
         if (!libre || l < 0.05) continue;
         const nx = -(bz - az) / l, nz = (bx - ax) / l;
@@ -92,7 +99,12 @@ export function mallaCalles(d: Datos): Malla {
           m.quad(p(ax, az, -0.5), p(ax, az, 0.5), p(bx, bz, 0.5), p(bx, bz, -0.5), '#d5d2c8', [0, 1, 0]);
         };
         tira(semi - 0.35, 0.12); tira(-(semi - 0.35), 0.12);
-        if (acc % 7.5 < 3.5) tira(0, 0.12);
+        for (let n = Math.floor(antes / 7.5); n * 7.5 < acc; n++) {
+          const a = Math.max(antes, n * 7.5), b = Math.min(acc, n * 7.5 + 3.5);
+          if (b - a < 0.01 || cortados.has(n)) continue;
+          const q = (t: number, f: number): V3 => { const e = (t - antes) / l, x = ax + (bx - ax) * e + nx * f * 0.12, z = az + (bz - az) * e + nz * f * 0.12; return [x, alturaSuelo(d, x, z) + sobre + 0.015, z]; };
+          m.quad(q(a, -0.5), q(a, 0.5), q(b, 0.5), q(b, -0.5), '#d5d2c8', [0, 1, 0]);
+        }
       }
     }
   }

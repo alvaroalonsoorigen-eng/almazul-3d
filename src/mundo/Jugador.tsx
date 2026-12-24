@@ -42,6 +42,10 @@ function distEdificio(d: Datos, especial: string, x: number, z: number, px: numb
 }
 
 function lugar(d: Datos, x: number, z: number): string {
+  // En los puntos de llegada manda el sitio elegido, aunque otro edificio quede más cerca.
+  const I = PUEBLO.inicio;
+  if (I && Math.hypot(I.x - x, I.z - z) < 2) return PUEBLO.lugares[0].nombre;
+  for (const l of PUEBLO.lugares) if (Math.hypot(l.x - x, l.z - z) < 1.5) return l.nombre;
   const poi = (radio: number) => {
     let n = '', dmin = radio;
     for (const p of d.pois) {

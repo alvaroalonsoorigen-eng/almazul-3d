@@ -34,7 +34,7 @@ function simplificar(pts: [number, number][], tol: number): [number, number][] {
   return [...simplificar(pts.slice(0, k + 1), tol).slice(0, -1), ...simplificar(pts.slice(k), tol)];
 }
 const SILLAR = '#c2aa7c', HIERRO = '#2b2b2b', VERDE_TUBO = '#3f6b45', GRIS = '#8a8d8f';
-const PORTONES = { madera: MADERA, verde: '#3f6e3e', gris: '#8f9497', arco: '#5a3a26' } as const;
+const PORTONES = { madera: MADERA, verde: '#3f6e3e', gris: '#8f9497', arco: '#5a3a26', negro: '#2f3032', marron: '#54392f', granate: '#6e2f30' } as const;
 
 function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, number][], tt: TipoTapia, id: string, segs: Seg[]) {
   const tipo = tt.tipo ?? (azar(id) < 0.25 ? 'encalada' : 'piedra');
@@ -83,16 +83,19 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
     porton = Math.max(mw + 0.15, Math.min(total - mw - 0.15, porton)) - mw;
   } else if (!tt.porton && !tt.tipo && total > 7 && azar(id + 'p') < 0.5) porton = 1.5 + azar(id + 'pp') * (total - 4.5);
 
+  // Esquinas a inglete: los dos paños acaban en la misma arista, sin solaparse.
+  const normal = (k: number): [number, number] => [(pts[k + 1][1] - pts[k][1]) / (largos[k] || 1), -(pts[k + 1][0] - pts[k][0]) / (largos[k] || 1)];
+  const inglete = (k: number): [number, number] => { const a = normal(k - 1), b = normal(k), q = Math.max(0.4, 1 + a[0] * b[0] + a[1] * b[1]); return [(a[0] + b[0]) / q, (a[1] + b[1]) / q]; };
   let acum = 0;
   for (let k = 0; k + 1 < pts.length; k++) {
     const [ax, az] = pts[k], [bx, bz] = pts[k + 1], L = largos[k];
     if (L < 1e-3) continue;
     const ux = (bx - ax) / L, uz = (bz - az) / L, nx = uz, nz = -ux, h = grueso / 2;
-    const e0 = k === 0 ? 0 : h, e1 = k === pts.length - 2 ? 0 : h;
-    const p0: [number, number] = [ax - ux * e0, az - uz * e0], p1: [number, number] = [bx + ux * e1, bz + uz * e1];
+    const n0 = k === 0 ? [nx, nz] : inglete(k), n1 = k === pts.length - 2 ? [nx, nz] : inglete(k + 1);
+    const p0: [number, number] = [ax, az], p1: [number, number] = [bx, bz];
     const g0 = suelo(...p0), g1 = suelo(...p1);
     const ya = g0 + alto, yb = g1 + alto;
-    const P = (p: [number, number], s: number, y: number): V3 => [p[0] + nx * s, y, p[1] + nz * s];
+    const P = (p: [number, number], s: number, y: number): V3 => { const [a, b] = p === p0 ? n0 : p === p1 ? n1 : [nx, nz]; return [p[0] + a * s, y, p[1] + b * s]; };
     if (alto > 0.05) {
       m.marco = marco ? { ox: ax, oz: az, ux, uz, tipo: marco, L } : null;
       for (const s of [h, -h]) m.quad(P(p0, s, g0 - 0.6), P(p1, s, g1 - 0.6), P(p1, s, yb), P(p0, s, ya), cMuro, [nx * s, 0, nz * s]);
@@ -142,11 +145,11 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
         }
       }
     }
-    if (porton >= acum && porton < acum + L - 1.4 && alto > 1.5) {
+    if (porton >= acum && porton < acum + L - 0.7 && alto > 1.5) {
       const s0 = Math.max(0.2, porton - acum), w = Math.min(tt.porton_w ?? (tt.porton ? 2.3 : 2.6), L - s0 - 0.2);
-      if (w > 1.6) {
+      if (w > 0.6) {
         const q0: [number, number] = [ax + ux * s0, az + uz * s0], q1: [number, number] = [ax + ux * (s0 + w), az + uz * (s0 + w)];
-        const gq = Math.min(suelo(...q0), suelo(...q1)), hp = Math.min(alto - 0.3, tt.porton_h ?? (tt.porton === 'arco' ? 2.6 : 2.3));
+        const gq = Math.min(suelo(...q0), suelo(...q1)), hp = Math.min(alto - 0.3, tt.porton_h ?? (tt.porton === 'arco' ? 2.6 : w < 1.6 ? 2.05 : 2.3));
         const qm: [number, number] = [(q0[0] + q1[0]) / 2, (q0[1] + q1[1]) / 2];
         for (const s of [h + 0.03, -h - 0.03]) {
           const sg = Math.sign(s), N: V3 = [nx * sg, 0, nz * sg];
@@ -161,12 +164,14 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
               m.quad(P(A0, s * 1.01, yr + r * Math.sin(a0)), P(B0, s * 1.01, yr + (r + 0.3) * Math.sin(a0)), P(B1, s * 1.01, yr + (r + 0.3) * Math.sin(a1)), P(A1, s * 1.01, yr + r * Math.sin(a1)), '#d4c29c', N);
             }
           } else {
+            // Cerco: madera en las puertas de tablas y cemento en las de chapa.
+            { const c0: [number, number] = [q0[0] - ux * 0.11, q0[1] - uz * 0.11], c1: [number, number] = [q1[0] + ux * 0.11, q1[1] + uz * 0.11], f = s - sg * 0.018; m.quad(P(c0, f, gq), P(c1, f, gq), P(c1, f, gq + hp + 0.13), P(c0, f, gq + hp + 0.13), tt.porton === 'madera' ? '#8b7a66' : '#a59d92', N); }
             m.quad(P(q0, s, gq), P(q1, s, gq), P(q1, s, gq + hp), P(q0, s, gq + hp), pc, N);
-            const oscuro = tt.porton === 'gris' ? '#6d7275' : tt.porton === 'verde' ? '#2f5a33' : '#4a3424';
-            m.quad(P([qm[0] - ux * 0.03, qm[1] - uz * 0.03], s * 1.02, gq), P([qm[0] + ux * 0.03, qm[1] + uz * 0.03], s * 1.02, gq),
+            const oscuro = tt.porton === 'gris' ? '#6d7275' : tt.porton === 'verde' ? '#2f5a33' : tt.porton === 'negro' ? '#1d1e20' : tt.porton === 'marron' ? '#3c2821' : tt.porton === 'granate' ? '#4f2021' : '#4a3424', chapa = tt.porton !== 'madera' && w > 1.6;
+            if (w > 1.6) m.quad(P([qm[0] - ux * 0.03, qm[1] - uz * 0.03], s * 1.02, gq), P([qm[0] + ux * 0.03, qm[1] + uz * 0.03], s * 1.02, gq),
               P([qm[0] + ux * 0.03, qm[1] + uz * 0.03], s * 1.02, gq + hp), P([qm[0] - ux * 0.03, qm[1] - uz * 0.03], s * 1.02, gq + hp), oscuro, N);
-            if (tt.porton === 'gris' || tt.porton === 'verde') for (let i = 1; i < (tt.porton === 'verde' ? 16 : 8); i++) {
-              const nn = tt.porton === 'verde' ? 16 : 8;
+            const nn = tt.porton === 'verde' ? 16 : chapa ? 8 : Math.max(4, Math.round(w / 0.2));
+            for (let i = 1; i < nn; i++) {
               const f = i / nn, c: [number, number] = [q0[0] + (q1[0] - q0[0]) * f, q0[1] + (q1[1] - q0[1]) * f];
               m.quad(P([c[0] - ux * 0.015, c[1] - uz * 0.015], s * 1.015, gq), P([c[0] + ux * 0.015, c[1] + uz * 0.015], s * 1.015, gq),
                 P([c[0] + ux * 0.015, c[1] + uz * 0.015], s * 1.015, gq + hp), P([c[0] - ux * 0.015, c[1] - uz * 0.015], s * 1.015, gq + hp), oscuro, N);

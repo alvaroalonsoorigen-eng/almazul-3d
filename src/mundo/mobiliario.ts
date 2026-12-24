@@ -39,13 +39,14 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
     const r = p.r ?? haciaCalle(p.x, p.z), g = suelo(p.x, p.z);
     switch (p.t) {
       case 'farola_pared': {
-        const P = marco(p.x, p.z, r, 0), y = g + 3.7;
-        P.caja(m, -0.06, 0.06, y - 0.12, y + 0.12, 0, 0.05, FORJA);
-        P.caja(m, -0.025, 0.025, y - 0.025, y + 0.025, 0, 0.62, FORJA, false);
-        P.caja(m, -0.02, 0.02, y - 0.32, y, 0.02, 0.06, FORJA, false);
-        P.caja(m, -0.11, 0.11, y - 0.5, y - 0.12, 0.49, 0.71, '#efe2b4');
-        for (const [a, b] of [[-0.12, -0.1], [0.1, 0.12]]) P.caja(m, a, b, y - 0.52, y - 0.1, 0.48, 0.72, FORJA, false);
-        P.caja(m, -0.15, 0.15, y - 0.12, y - 0.04, 0.45, 0.75, FORJA);
+        // Brazo de tubo gris y cabeza plana, como las de Street View (2024).
+        const P = marco(p.x, p.z, r, 0), y = g + (p.h ?? 6);
+        m.con(MAT.metal, () => {
+          P.caja(m, -0.05, 0.05, y - 0.3, y, -0.02, 0.03, GRIS);
+          for (let k = 0; k < 4; k++) P.caja(m, -0.022, 0.022, y - 0.17 + k * 0.05, y - 0.12 + k * 0.055, 0.02 + k * 0.24, 0.27 + k * 0.24, GRIS);
+          P.caja(m, -0.12, 0.12, y + 0.02, y + 0.09, 0.9, 1.45, '#6d7478');
+          P.caja(m, -0.09, 0.09, y + 0.005, y + 0.02, 0.98, 1.4, '#f3ecd2');
+        });
         break;
       }
       case 'farola_pie':

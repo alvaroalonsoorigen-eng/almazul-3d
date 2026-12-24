@@ -402,7 +402,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         m.marco = null;
         if (!conFachada) continue;
         if (aMedida) { aMedida.alero(dm, P, { ale, vuelo, pendiente: sube / k.semi }); continue; }
-        if (Math.abs(ux * k.tx + uz * k.tz) < 0.4 && al && L > 1.5) cornisa(dm, P, ale, al, vuelo, sube / k.semi, rnd('c' + a));
+        if (Math.abs(ux * k.tx + uz * k.tz) < 0.4 && al && L > 1.5 && Math.abs(alto((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) - ale) < 0.3) cornisa(dm, P, ale, al, vuelo, sube / k.semi, rnd('c' + a));
       }
     }
 
@@ -458,6 +458,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
       const vx = (q[0] - p[0]) / lon, vz = (q[1] - p[1]) / lon, nx = vz, nz = -vx, cae = cu || Math.abs(vx * k.tx + vz * k.tz) < 0.45;
       const tj = new Color();
       dm.con(MAT.barro, () => {
+        // Canal entre cobijas: cierra el hueco por el que se veía el cielo en picos.
+        if (cae) { const o = 0.02, h0 = alto(p[0], p[1]), h1 = alto(q[0], q[1]); dm.quad([p[0] - nx * o, h0 - 0.01, p[1] - nz * o], [q[0] - nx * o, h1 - 0.01, q[1] - nz * o], [q[0] - nx * o, h1 + 0.062, q[1] - nz * o], [p[0] - nx * o, h0 + 0.062, p[1] - nz * o], tj.copy(cTeja).multiplyScalar(0.5), [nx, 0, nz]); }
         if (cae) for (let sv = 0.1; sv < lon; sv += 0.2) {
           const x = p[0] + vx * sv, z = p[1] + vz * sv, r = azar(e.id + a + sv), y = alto(x, z), dn = -(alto(x + nx, z + nz) - alto(x, z));
           teja(dm, [x + nx * (0.05 + r * 0.03), y - dn * 0.05 + 0.015, z + nz * (0.05 + r * 0.03)], [x - nx * 0.5, y + dn * 0.5 + 0.03, z - nz * 0.5], 0.085, tj.copy(cTeja).multiplyScalar(0.8 + r * 0.45));
@@ -547,7 +549,7 @@ function compuesta(m: Malla, P: Pared, c: Ctx, h: string, g: (s: number) => numb
       if (k === 0) {
         const gs = g(s);
         // El umbral manda desde el punto más alto de la acera o del firme (15 cm sobre el terreno), para que la calle no se coma la puerta.
-        const mw = Math.min(w, 3.2) / 2, gp = Object.keys(DECORADA).some((r) => e.id.startsWith(r)) ? gs : Math.max(gs, Math.min(gs + 0.08, Math.max(g(s - mw), g(s + mw)))) + 0.04;
+        const mw = Math.min(w, 3.2) / 2, gp = Object.keys(DECORADA).some((r) => e.id.startsWith(r)) ? gs : Math.max(gs, Math.min(gs + 0.08, Math.max(g(s - mw), g(s + mw)))) + 0.04 - (f.ub ?? 0);
         if (t === 'O') puertaAbierta(m, P, s, gs, Math.min(2.4, hueco - 0.3), Math.min(2.5, ale - gs - 0.5), c);
         else if (t === 'H') porche(m, P, s, gs, Math.min(1.6, hueco - 0.3), Math.min(2.4, ale - gs - 0.5), c);
         else if (t === 'D') puertaEntornada(m, P, s, gs, Math.min(1.05, hueco - 0.3), Math.min(2.2, ale - gs - 0.5), c);

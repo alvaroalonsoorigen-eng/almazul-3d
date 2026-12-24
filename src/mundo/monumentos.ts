@@ -178,6 +178,9 @@ export function mallaMonumentos(m: Malla, d: Malla, suelo: (x: number, z: number
     // red sobre el frontis y la pared izquierda
     const red = (p: P2, w: { ux: number; uz: number; l: number }, h0: number, h1: number, alto: number) => m.con(MAT.metal, () => { const k = Math.round(w.l / 1.7), nn: V3 = [-w.uz, 0, w.ux], en = (s: number, h: number): V3 => [p[0] + w.ux * s, y + h0 + ((h1 - h0) * s) / w.l + h, p[1] + w.uz * s];
       for (let i = 0; i <= k; i++) { const s = (w.l * i) / k; for (const g of [1, -1]) { m.quad(en(s - 0.03, 0), en(s + 0.03, 0), en(s + 0.03, alto), en(s - 0.03, alto), '#8d9296', [nn[0] * g, 0, nn[2] * g]); } }
+      for (const e of [0.02, alto / 2, alto - 0.02]) for (const g of [1, -1]) m.quad(en(0, e - 0.015), en(w.l, e - 0.015), en(w.l, e + 0.015), en(0, e + 0.015), '#8d9296', [nn[0] * g, 0, nn[2] * g]);
+      for (let s = 0.25; s < w.l; s += 0.25) for (const g of [1, -1]) m.quad(en(s - 0.004, 0), en(s + 0.004, 0), en(s + 0.004, alto), en(s - 0.004, alto), '#a3a8ab', [nn[0] * g, 0, nn[2] * g]);
+      for (let e = 0.2; e < alto; e += 0.2) for (const g of [1, -1]) m.quad(en(0, e - 0.004), en(w.l, e - 0.004), en(w.l, e + 0.004), en(0, e + 0.004), '#a3a8ab', [nn[0] * g, 0, nn[2] * g]);
       });
     red(a, fr, 7.5, 7.5, 1.6); red(a, iz, 7.5, 6.3, 1.6);
   }

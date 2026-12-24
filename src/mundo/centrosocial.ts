@@ -46,6 +46,5 @@ export function centroSocial(m: Malla, d: Malla, P: Pared, g: number, ale: numbe
     disco(2.75, 5.45, 0, 0.36, 0.3, '#d9d8d2'); caja(2.7, 2.8, 5.4, 5.5, 0, 0.3, '#8d9296');
   });
   // luminoso de esquina, sin marca
-  d.con(MAT.plastico, () => { caja(7.35, 7.5, SUELO + 1.75, SUELO + 2.95, 0.12, 0.95, '#f2f1ec'); });
   bajante(d, P, 0.12, g + 3, ale - 0.1, '#d8d2bd');
 }
