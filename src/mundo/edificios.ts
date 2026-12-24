@@ -315,7 +315,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const hz = f.z || f.zc || f.zh ? (f.zh ? f.zh : f.zc === 'piedra' ? 1.2 : 0.8 + rnd('z') * 0.35) : 0;
     if (hz) { if (f.zc === 'piedra') cZoc.copy(cPied); else matiz(f.zc ?? '#b0553c', t, 0.04, cZoc); }
     const viejo = ruina || f.e === 'mal'; // el desconchado solo sale si la foto lo enseña
-    const tipo = viejo && (TIPO[f.m] ?? 3) === 3 ? (ruina ? 7 : 37) : TIPO[f.m] ?? 3, tipo2 = f.m2 ? (viejo && f.m2 === 'r' ? (ruina ? 7 : 37) : TIPO[f.m2] ?? 3) : tipo;
+    const VIEJO = ruina ? 7 : { adobe: 47, cal: 57, cemento: 67, piedra: 37 }[f.rv ?? 'cal'];
+    const tipo = viejo && (TIPO[f.m] ?? 3) === 3 ? VIEJO : TIPO[f.m] ?? 3, tipo2 = f.m2 ? (viejo && f.m2 === 'r' ? VIEJO : TIPO[f.m2] ?? 3) : tipo;
     const yPiso = e.h1 + BAJA - 0.1;
     const tipoPiedra = f.pb === 2 ? 2 : 1;
     const esquinas = !ruina && (f.q === 1 || f.m === 'm' || (!e.fachada && f.m === 'r' && rnd('q') < 0.12));
@@ -415,12 +416,15 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
           trozos = corte(corte(trozos, hq.s0), hq.s1);
         }
         const fuera: V3 = [uz, 0, -ux];
-        const qq = anillo === ext && esquinas ? (esq(anillo, a) ? 10 : 0) + (esq(anillo, (a + 1) % anillo.length) ? 20 : 0) : 0;
+        const q2 = anillo === ext && esquinas ? (esq(anillo, a) ? 10 : 0) + (esq(anillo, (a + 1) % anillo.length) ? 20 : 0) : 0;
+        // Sillar en las dos esquinas, solo si la ficha lo pide (q: 1): las fotos de las demás casas de piedra enseñan mampostería hasta el canto.
+        const qq = q2 === 30 && f.q !== 1 ? 0 : q2;
         // Cota de la calle en cada extremo: la suciedad del pie sigue la cuesta y no deja una franja oscura suelta.
         const gPie = suelo(p[0] + ux * 0.2 + uz * 0.6, p[1] + uz * 0.2 - ux * 0.6) + 0.1, gPie1 = suelo(q[0] - ux * 0.2 + uz * 0.6, q[1] - uz * 0.2 - ux * 0.6) + 0.1;
+        let cima = (_: number) => ale;
         const banda = (u: P2, w: P2, yu0: number, yw0: number, yu1: number, yw1: number, c: Color, tp: number) => {
           if (yu1 <= yu0 + 1e-3 && yw1 <= yw0 + 1e-3) return;
-          m.marco = tp ? { ox: p[0], oz: p[1], ux, uz, tipo: tp, L, g: medianera ? undefined : gPie, g1: gPie1 } : null;
+          m.marco = tp ? { ox: p[0], oz: p[1], ux, uz, tipo: tp, L, g: medianera ? undefined : gPie, g1: gPie1, alto: tp > 40 ? cima : undefined } : null;
           const su = (u[0] - p[0]) * ux + (u[1] - p[1]) * uz, sw = (w[0] - p[0]) * ux + (w[1] - p[1]) * uz;
           const cortes = ctx.cortes.filter((h) => h.b > su + 1e-3 && h.a < sw - 1e-3);
           const xs = [su, ...cortes.flatMap((h) => [h.a, h.b]).filter((v) => v > su + 1e-3 && v < sw - 1e-3).sort((x, y) => x - y), sw];
@@ -443,6 +447,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         if (!aMedida) for (const [u, w] of trozos) {
           const au = alto(u[0], u[1]), aw = alto(w[0], w[1]);
           let lu = base, lw = base;
+          const s0_ = (u[0] - p[0]) * ux + (u[1] - p[1]) * uz, s1_ = (w[0] - p[0]) * ux + (w[1] - p[1]) * uz;
+          cima = (s) => au + ((aw - au) * (s - s0_)) / (s1_ - s0_ || 1);
           if (hq && enHueco(u, w)) {
             if (hq.y0 !== undefined && hq.y0 > base + 0.05) banda(u, w, base, base, hq.y0, hq.y0, cF, tipo === 1 || tipo === 4 || tipo === 5 ? tipo : tipo);
             banda(u, w, hq.y, hq.y, au, aw, cF, tipo === 1 || tipo === 4 || tipo === 5 ? tipo : tipo);
@@ -612,9 +618,9 @@ function fachada(m: Malla, P: Pared, c: Ctx, principal: boolean) {
 }
 
 /** Huecos dibujados, para que scripts/revisar.mjs compruebe umbrales y que nada los tape. */
-export const HUECOS: { x: number; z: number; nx: number; nz: number; y0: number; y1: number; puerta: boolean }[] = [];
+export const HUECOS: { x: number; z: number; nx: number; nz: number; y0: number; y1: number; puerta: boolean; id: string; w: number }[] = [];
 function anota(P: Pared, c: Ctx, g: (s: number) => number) {
-  for (const q of c.cortes) { const m = (q.a + q.b) / 2, s = q.b - q.a > 2.5 ? [q.a, m, q.b].reduce((a, b) => (g(b) < g(a) ? b : a)) : m, [x, , z] = P.en(s, 0, 0); HUECOS.push({ x, z, nx: P.nx, nz: P.nz, y0: q.y0, y1: q.y1, puerta: q.y0 - g(s) < 0.4 && q.y1 - q.y0 > 1.6 }); }
+  for (const q of c.cortes) { const m = (q.a + q.b) / 2, s = q.b - q.a > 2.5 ? [q.a, m, q.b].reduce((a, b) => (g(b) < g(a) ? b : a)) : m, [x, , z] = P.en(s, 0, 0); HUECOS.push({ x, z, nx: P.nx, nz: P.nz, y0: q.y0, y1: q.y1, puerta: q.y0 - g(s) < 0.4 && q.y1 - q.y0 > 1.6, id: c.e.id, w: q.b - q.a }); }
 }
 
 function compuesta(m: Malla, P: Pared, c: Ctx, h: string, g: (s: number) => number) {
@@ -643,8 +649,20 @@ function compuesta(m: Malla, P: Pared, c: Ctx, h: string, g: (s: number) => numb
     const n = fila.length, ancho = (L - 2 * margen) / n;
     const sx = (i: number) => L - margen - (i + 0.5) * ancho;
     if (k >= caben) {
-      if (k === filas.length - 1 && fila.every((t) => t[0] === 'v' || t === '_'))
-        fila.forEach((t, i) => { const q = fijo(t); if (q?.y) return; const s = q?.s ?? sx(i); if (t[0] === 'v' && ale - 0.9 > g(s) + 2.9) ventana(m, P, s, ale - 1.0, ale - 0.45, q?.w ?? 0.55, c, { persiana: false, alfeizar: false }); });
+      const ultima = k === filas.length - 1 && fila.every((t) => t[0] === 'v' || t === '_');
+      // La foto enseña esta planta y el alero la deja justa: los huecos van pegados al alero, o bajo el pico si es un hastial. Antes se perdían sin avisar.
+      if (ultima || k === caben) fila.forEach((tt, i) => {
+        const q = fijo(tt), t = tt[0], s = q?.s ?? sx(i); if (q?.y || t === '_') return;
+        const mw = (q?.w ?? 0.8) / 2, pico = Math.min(...[s - mw, s + mw].map((v) => { const [x, , z] = P.en(v, 0, 0); return c.techo(x, z); }));
+        if (t === 'v' && ale - 0.9 > g(s) + 2.6) { ventana(m, P, s, ale - 1.0, ale - 0.45, q?.w ?? 0.55, c, { persiana: false, alfeizar: false }); return; }
+        if (pico > ale + 0.35) {
+          const al = t === 'v' ? 0.6 : t === 'B' ? 2.05 : 1.15, y1 = Math.min(pico - 0.3, yB + (k - 1) * PLANTA + 2.05), h = ventana(m, P, s, y1 - al, y1, q?.w ?? (t === 'v' ? 0.55 : 0.85), c, { reja: t === 'R', persiana: t !== 'v', alfeizar: t !== 'B' && t !== 'v', medida: true });
+          if (h && t === 'B') balcon_(m, P, h.a - 0.05, h.b + 0.05, h.y0, c.mm); return;
+        }
+        if (t === 'v' || ale - 0.9 < g(s) + 2.6) return;
+        const h = ventana(m, P, s, t === 'B' ? ale - 2.15 : ale - 1.5, ale - 0.3, q?.w ?? 0.85, c, { reja: t === 'R', persiana: true, alfeizar: t !== 'B' });
+        if (h && t === 'B') balcon_(m, P, h.a - 0.05, h.b + 0.05, h.y0, c.mm);
+      });
       return;
     }
     const balcones: number[] = [];

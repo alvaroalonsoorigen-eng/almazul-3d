@@ -48,7 +48,7 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
   switch (tipo) {
     case 'encalada': matiz(tt.color ?? ENCALADO, azar(id + 'c'), 0.03, cMuro); marco = 3; break;
     case 'sillar': matiz(tt.color ?? SILLAR, azar(id + 'c'), 0.03, cMuro); marco = 1; remate = 'losa'; break;
-    case 'tapial': matiz(tt.color ?? '#b39b76', azar(id + 'c'), 0.03, cMuro); marco = 7; remate = 'piedras'; break;
+    case 'tapial': matiz(tt.color ?? '#b39b76', azar(id + 'c'), 0.03, cMuro); marco = 47; remate = 'piedras'; break;
     case 'terraza': matiz(tt.color ?? '#a8977c', azar(id + 'c'), 0.04, cMuro); remate = 'losa'; reja = { h: 1.0, color: HIERRO, paso: 0.14 }; break;
     case 'poyete': matiz(tt.color ?? SILLAR, azar(id + 'c'), 0.03, cMuro); marco = 1; remate = 'losa'; alto = tt.alto ?? 0.55; grueso = 0.4; break;
     case 'verja': matiz(tt.color ?? SILLAR, azar(id + 'c'), 0.03, cMuro); marco = 1; remate = 'losa'; alto = tt.murete ?? 0.45; grueso = 0.35; reja = { h: 0.9, color: HIERRO, paso: 0.13 }; break;
@@ -60,7 +60,8 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
   if (reja && tt.reja_color) reja.color = tt.reja_color;
   if (reja && tt.reja_h) reja.h = tt.reja_h;
   if (tt.teja === false && remate === 'teja') remate = 'losa';
-  if (tt.marco) marco = tt.marco;
+  // El revoco gastado de una tapia es de tono seguido; las islas de piedra (7), solo en la de mampostería con paños de revoco.
+  if (tt.marco) marco = tt.marco === 7 && tt.tipo !== 'piedra' ? 57 : tt.marco;
   if (tt.remate) remate = tt.remate;
   if (remate === 'teja') matiz(TEJA, azar(id + 't'), 0.08, cRem);
   else if (remate === 'piedras') matiz('#8f8068', azar(id + 't'), 0.05, cRem);

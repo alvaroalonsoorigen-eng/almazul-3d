@@ -93,10 +93,10 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
       let s = M.get(k);
       if (!s) M.set(k, s = { capa: fino ? 'fino' : capa, i, j, p: [], n: [], c: [], t: [], g: [], m: [], muro: false });
       for (let q = 0; q < 3; q++) {
-        const v = t * 3 + q, tp = Math.round(a[v * 4 + 2]);
+        const v = t * 3 + q, tp = Math.floor(a[v * 4 + 2] + 0.5);
         s.p.push(p[v * 3], p[v * 3 + 1], p[v * 3 + 2]); s.n.push(n[v * 4], n[v * 4 + 1], n[v * 4 + 2]); s.c.push(c[v * 4], c[v * 4 + 1], c[v * 4 + 2]);
         s.t.push(tp);
-        if (tp > 0) { s.muro = true; const w = a[v * 4 + 3]; s.m.push(Math.round(a[v * 4] * 400), Math.round(a[v * 4 + 1] * 400), w < -900 ? -32768 : Math.round(w * 400)); s.g.push(0); }
+        if (tp > 0) { s.muro = true; const w = a[v * 4 + 3]; s.m.push(Math.round(a[v * 4] * 400), Math.round(a[v * 4 + 1] * 400), w < -900 ? -32768 : Math.round(w * 400)); s.g.push(Math.round((a[v * 4 + 2] - tp) * 300)); }
         else { s.m.push(0, 0, 0); s.g.push(Math.round(a[v * 4 + 1])); }
       }
     }

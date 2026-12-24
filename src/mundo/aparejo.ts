@@ -91,8 +91,10 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   if (tipo > 0.5) {
     float u = a.x, v = a.y, pie = a.w, L = 1e3;
     float esq = floor(tipo / 10.); tipo -= esq * 10.;
+    // 47 adobe, 57 cal o barro gastado, 67 revoco con parches de cemento; alero: metros que faltan hasta el tejado.
+    float acabado = tipo > 6.5 && esq > 3.5 ? esq : 0., alero = (a.z - floor(a.z + 0.5)) * 15.; if (acabado > 0.5) esq = 0.;
     // 37: revoco deteriorado de una casa en uso, con pocas calvas; el 7 a secas es el de las ruinas.
-    bool leve = esq > 2.5; if (leve) esq = 0.;
+    bool leve = esq > 2.5 && tipo > 6.5; if (leve) esq = 0.;
     if (esq > 0.5) { L = a.w; pie = -999.; }
     vec2 q = vec2(u, v);
     float capa = 0., t = 2.4, f = 0.9, rel = 0.8;
@@ -121,7 +123,32 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     s.rel = relie(s.uv, capa).rgb;
     if (revoco) {
       s.c *= 0.93 + 0.13 * nubes(q * 0.7);
-      if (tipo == 7.) {
+      if (acabado > 0.5) {
+        // Pared vieja en uso: tono seguido con cambios suaves y faltas pequeñas, casi todas junto al suelo y al alero.
+        float hp = pie > -900. ? v - pie : 9., ond = nubes(vec2(u * 0.8, 3.)), nn = smoothstep(0.05, 0.012, max(fwidth(u), fwidth(v)));
+        vec3 base = s.c * mix(vec3(0.88, 0.86, 0.84), vec3(1.08, 1.06, 1.03), smoothstep(0.32, 0.68, nubes(q * vec2(0.42, 0.55) + 7.)));
+        base *= 0.94 + 0.12 * nubes(q * 2.6 + 23.);
+        vec3 debajo = mix(base * 0.72, vec3(0.31, 0.18, 0.1), 0.35);
+        if (acabado < 4.5) {
+          // Hiladas de adobe medio tapadas por el barro: la junta se nota a ratos.
+          float hil = 0.13, vv = v + 0.025 * (ruido(q * vec2(1.6, 0.6)) - 0.5), fila = floor(vv / hil), uu = u + 0.36 * h21(vec2(fila, 2.));
+          vec2 id = vec2(floor(uu / 0.36), fila), f2 = vec2(fract(uu / 0.36) * 0.36, fract(vv / hil) * hil), bo = min(f2, vec2(0.36, hil) - f2);
+          float visto = smoothstep(0.4, 0.62, nubes(q * 0.8 + 41.)) * 0.85 + 0.1, lad = smoothstep(0.004, 0.022, min(bo.x, bo.y) + 0.008 * (ruido(q * 21.) - 0.5));
+          base *= mix(1., (0.9 + 0.18 * h21(id)) * mix(0.72, 1.02, lad), visto * nn);
+          vec2 gj = vec2(f2.x < 0.02 ? -1. : f2.x > 0.34 ? 1. : 0., f2.y < 0.02 ? -1. : f2.y > hil - 0.02 ? 1. : 0.);
+          s.rel = vec3(s.rel.xy + 0.28 * gj * visto * nn, s.rel.b); s.fuerza = 1.1;
+        } else if (acabado > 5.5) {
+          // Parches de cemento gris de borde irregular en la mitad baja.
+          float kc = nubes(q * vec2(0.62, 0.85) + 3.) + 0.12 * (ruido(q * 5.) - 0.5) + mix(0.17, -0.2, smoothstep(0.6, 3.6, hp)), ce = smoothstep(0.52, 0.55, kc);
+          vec3 gris = vec3(0.37, 0.355, 0.32) * g * (0.86 + 0.24 * nubes(q * 1.3 + 60.));
+          base = mix(base * (1. - 0.12 * smoothstep(0.47, 0.52, kc)), gris, ce);
+          debajo = mix(debajo, gris * 0.75, ce);
+        }
+        float cerca = max(smoothstep(0.75, 0.05, hp - 0.4 * ond), smoothstep(0.5, 0.05, alero > 0.01 ? alero : 9.));
+        float kf = nubes(q * vec2(2.1, 2.7) + 51.) + 0.16 * cerca, fa = smoothstep(0.7, 0.745, kf);
+        s.c = mix(base * (1. - 0.12 * smoothstep(0.64, 0.7, kf)), debajo * grano(q / 2.3, 3., 0.5), fa * 0.8);
+        s.fuerza = mix(s.fuerza, 1.2, fa);
+      } else if (tipo == 7.) {
         // Revoco viejo: asoma la mampostería por donde se ha caído, más cerca del suelo.
         float alto = pie > -900. ? clamp((v - pie) / 4., 0., 1.) : 0.6;
         float k = nubes(q * vec2(0.9, 1.1) + 11.) + (leve ? 0.03 - alto * 0.1 : 0.16 - alto * 0.2);
@@ -392,7 +419,7 @@ export function materialMuros(mats: Materiales, capa = 0) {
       // Adelanta la profundidad en proporción a la distancia. Con polygonOffset, el canto de los postes asomaba por delante de las señales.
       .replace('#include <project_vertex>', '#include <project_vertex>\nif (uCapa > 0.) { vec4 ade = projectionMatrix * vec4(mvPosition.xyz * (1. - uCapa), 1.); gl_Position.z = ade.z / ade.w * gl_Position.w; }')
       .replace('#include <color_vertex>', '#include <color_vertex>\nvColor.rgb *= vColor.rgb;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAsp = tipo > 0.5 ? vec4(muro.xy / 400., tipo, muro.z < -32700. ? -999. : muro.z / 400.) : vec4(0., giro, tipo, 0.); vMun = (modelMatrix * vec4(position, 1.)).xyz; vNor = normal;');
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAsp = tipo > 0.5 ? vec4(muro.xy / 400., tipo + giro / 300., muro.z < -32700. ? -999. : muro.z / 400.) : vec4(0., giro, tipo, 0.); vMun = (modelMatrix * vec4(position, 1.)).xyz; vNor = normal;');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', '#include <common>\n' + GLSL)
       .replace('#include <color_fragment>', '#include <color_fragment>\nsup = superficie(diffuseColor.rgb, vAsp, vMun, normalize(vNor)); diffuseColor.rgb = sup.c;')
