@@ -225,15 +225,20 @@ export function casa54(m: Malla, d: Malla, P: Pared, g: number, ale: number, cor
   canalon();
 }
 
-/** Lateral norte, según la captura de Mapas de Apple que dejó el usuario el 24-12-2026: revoco gris de cemento sin zócalo, con una
+/** Lateral norte, según la captura de Mapas de Apple que dejó el usuario el 24-12-2026: con una
  *  ventana baja enrejada, un hueco alto y estrecho, y un ventanuco bajo el tejado. Posiciones calculadas desde la foto, con el largo
- *  de la pared del Catastro. Los primeros 4 m desde la calle no salen: ahí solo va el contrafuerte que dobla la esquina. s = 0 es la calle. */
+ *  de la pared del Catastro. La captura es de antes de repintar (pared gris): por indicación del usuario lleva el salmón y el zócalo de la fachada. s = 0 es la calle. */
 export function lateral54(m: Malla, d: Malla, P: Pared, suelo: (s: number) => number, cortes: Hueco[], pared: string, gris: string) {
-  const L = P.L, alto = suelo(-0.2) + 2.5, g0 = suelo(0.4), nor: V3 = [P.nx, 0, P.nz];
+  const L = P.L, alto = suelo(-0.2) + 2.5, g0 = suelo(0.4), n = Math.max(1, Math.round(L / 0.52)), w = L / n;
   m.con(MAT.enfoscado, () => { revoco(m, P, g0, () => P.plano(m, -0.05, 0.9, g0 - 1, alto, 0.2, pared)); P.lamina(m, 0.9, g0 - 1, alto, 0, 0.2, pared); m.quad(P.en(-0.05, alto, 0), P.en(0.9, alto, 0), P.en(0.9, alto, 0.2), P.en(-0.05, alto, 0.2), pared, [0, 1, 0]); });
-  // Zócalo de baldosa, solo en el contrafuerte.
-  d.con(MAT.enfoscado, () => { P.plano(d, 0, 0.92, g0 - 0.8, g0 + 0.93, 0.215, BALDOSA); P.lamina(d, 0.92, g0 - 0.8, g0 + 0.93, 0, 0.215, BALDOSA); d.quad(P.en(0, g0 + 0.93, 0), P.en(0.92, g0 + 0.93, 0), P.en(0.92, g0 + 0.93, 0.215), P.en(0, g0 + 0.93, 0.215), CANTO, [0, 1, 0]); });
-  d.con(MAT.liso, () => { for (const h of [0.31, 0.62, 0.93]) P.plano(d, 0, 0.92, g0 + h - 0.012, g0 + h, 0.219, LECHADA); P.plano(d, 0.508, 0.52, g0 - 0.02, g0 + 0.93, 0.219, LECHADA); });
+  // Zócalo paralelo a la rasante, sin escalones, con las mismas tres hiladas que la fachada.
+  const g1 = suelo(L - 0.3), cota = (s: number) => g0 + ((g1 - g0) * Math.max(0, s - 0.4)) / (L - 0.7), nor: V3 = [P.nx, 0, P.nz];
+  const banda = (a: number, b: number, h0: number, h1: number, z: number, c: string) => d.quad(P.en(a, cota(a) + h0, z), P.en(b, cota(b) + h0, z), P.en(b, cota(b) + h1, z), P.en(a, cota(a) + h1, z), c, nor);
+  for (let i = 0; i < n; i++) for (const [a, b] of i * w < 0.92 && (i + 1) * w > 0.92 ? [[i * w, 0.92], [0.92, (i + 1) * w]] : [[i * w, (i + 1) * w]]) {
+    const z = a < 0.9 ? 0.215 : 0.02;
+    d.con(MAT.enfoscado, () => { banda(a, b, -0.8, 0.93, z, BALDOSA); d.quad(P.en(a, cota(a) + 0.93, 0), P.en(b, cota(b) + 0.93, 0), P.en(b, cota(b) + 0.93, z), P.en(a, cota(a) + 0.93, z), CANTO, [0, 1, 0]); if (b === 0.92) P.lamina(d, b, cota(b) - 0.8, cota(b) + 0.93, 0, z, BALDOSA); });
+    d.con(MAT.liso, () => { for (const h of [0.31, 0.62, 0.93]) banda(a, b, h - 0.012, h, z + 0.004, LECHADA); if (b !== 0.92) banda(b - 0.012, b, -0.02, 0.93, z + 0.004, LECHADA); });
+  }
   const gv = suelo(8.2), H = (a: number, b: number, y0: number, y1: number): Hueco => ({ a, b, y0: gv + y0, y1: gv + y1 });
   // Ventana baja: reja de pletinas verticales a haces de la pared, con la persiana clara detrás.
   const r = H(7.85, 8.67, 1.18, 2.1), t = H(6.95, 7.33, 3.28, 4.1), v = H(7.77, 8.33, 5.05, 5.8); cortes.push(r, t, v);
@@ -247,20 +252,8 @@ export function lateral54(m: Malla, d: Malla, P: Pared, suelo: (s: number) => nu
   ventanaR(m, d, P, t, { carp: '#6b645a', pared: gris, prof: 0.34, sem: 9 });
   ventanaR(m, d, P, v, { carp: '#f1f1ee', pared: gris, prof: 0.2, sem: 11, metal: true });
   d.con(MAT.piedra, () => P.caja(d, t.a - 0.02, t.b + 0.02, t.y0 - 0.02, t.y0 + 0.004, -0.3, 0.03, '#b9b2a6'));
-  // Restos de un dintel sobre la ventana baja y las dos cajas de registro.
-  d.con(MAT.enfoscado, () => { P.caja(d, 7.62, 8.71, gv + 2.38, gv + 2.42, 0, 0.022, '#5d574f'); P.plano(d, 7.66, 8.6, gv + 2.35, gv + 2.38, 0.008, '#c3bbac'); });
+  // Las dos cajas de registro.
   d.con(MAT.plastico, () => { for (const s of [9.3, 9.46]) P.caja(d, s, s + 0.11, gv + 2.05, gv + 2.22, 0, 0.03, '#dfe2e2'); });
-  // Parches del revoco: banda baja más clara, de borde irregular, y el desconchón largo bajo el alero del fondo.
-  const mancha = (q: [number, number, number][], c: string, z: number) => { for (let k = 0; k + 1 < q.length; k++) { const [a, a0, a1] = q[k], [b, b0, b1] = q[k + 1]; m.quad(P.en(a, a0, z), P.en(b, b0, z), P.en(b, b1, z), P.en(a, a1, z), c, nor); } };
-  const rnd = (k: number) => { const x = Math.sin(k * 78.233) * 43758.5; return x - Math.floor(x); };
-  m.con(MAT.enfoscado, () => {
-    const q: [number, number, number][] = [];
-    for (let k = 0, s = 0.92; ; k++) { const e = Math.min(s, L - 0.02), g = suelo(e); q.push([e, g - 0.3, g + (e > 7.6 ? 1.05 : 0.86) + (rnd(k) - 0.5) * 0.2]); if (s >= L) break; s += 0.45; }
-    mancha(q, '#a99c88', 0.005);
-    const x: [number, number, number][] = [];
-    for (let k = 0; k <= 9; k++) { const s = 8.5 + k * 0.32, y = gv + 5.75 - (s - 8.5) * 0.36, w = (k === 0 || k === 9 ? 0.02 : 0.13 + rnd(k + 40) * 0.22); x.push([s, y - w, y + 0.03 * rnd(k + 9)]); }
-    mancha(x, '#c4bfb2', 0.005);
-  });
 }
 
 /** Cobertizo de Colmenas 48: puerta vieja de tablas rojizas, alzada sobre un poyo de piedra. */
