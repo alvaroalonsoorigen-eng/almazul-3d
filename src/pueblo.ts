@@ -9,7 +9,10 @@ export const PUEBLO: {
   /** Calles o puntos que se cargan en 2K al acercarse. */
   fino: { calles: RegExp; puntos: [number, number][] };
   firmes: [RegExp, Firme][]; aceras: [RegExp, Acera][];
+  /** Página «Qué ver en…» del propio paseo. */
+  guia?: string;
 } = {
+  guia: './que-ver-en-almazul/',
   nombre: 'Almazul', clave: 'almazul', sub: 'Campo de Gómara, Soria', escudo: 'Emblema de Almazul 3D', creditoEscudo: 'El emblema es un dibujo propio de este proyecto, no el escudo oficial.',
   saltos: 'la plaza Mayor, la iglesia, el frontón y otras calles',
   inicio: { x: -101.5, z: -62.5, yaw: -62, pitch: 6 },
@@ -24,7 +27,7 @@ export const PUEBLO: {
     { nombre: 'Calle Real', que: 'Hacia la parte alta', x: -19, z: -63, yaw: -68, pitch: 5 },
     { nombre: 'Calle San Pedro', que: 'Casas de piedra', x: 13, z: -18.5, yaw: -58, pitch: 5 },
     { nombre: 'Calle del Hospital', que: 'Casa de los dos escudos', x: -4, z: -126.6, yaw: 0, pitch: 12 },
-    { nombre: 'Ermita', que: 'Camino del cementerio', x: 24.6, z: 256.5, yaw: -27, pitch: 7 },
+    { nombre: 'Ermita de la Soledad', que: 'Siglo XVII, camino de Mazaterón', x: 24.6, z: 256.5, yaw: -27, pitch: 7 },
   ],
   fino: { calles: /^Calle Real$/, puntos: [[-97, -66], [-85, -90], [-58, -8], [-40, 6], [-22, -14], [-30, 18], [-110, -52], [-145, -150], [13, -18], [28, -30], [-4, -128], [25, 250], [34, 238], [-24, -179], [-34, -180], [-46, -178]] },
   firmes: [

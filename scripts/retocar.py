@@ -131,10 +131,20 @@ for e in eds:
         for k, v in (c or {}).items():
             # Los huecos solo van en el volumen que da a la calle: el resto del solar no hereda puertas.
             if k == 'h' and not (f.get('frente') or (c or {}).get('frente')): continue
-            if k in ('eje', 'uso'): e[k] = v; continue
+            if k in ('eje', 'uso', 'h0', 'h1'): e[k] = v; continue
+            # «estado» o «e» vacíos: la foto o la ortofoto la muestran entera, aunque el Catastro diga ruina.
+            if k == 'estado' or (k == 'e' and v == ''): e.pop('estado', None)
+            if k == 'estado': continue
             if v == '' or v == 0: f.pop(k, None) if k != 'h' else f.update(h='_')
             else: f[k] = v
     n += 1
+# Si Street View dice en qué cuerpo están los huecos, los demás cuerpos de la parcela no conservan una fachada antigua.
+con_h = {e['id'].split('_')[0] for e in eds if (sv.get(e['id']) or {}).get('h')}; quitadas = 0
+for e in eds:
+    ref = e['id'].split('_')[0]; f = e.get('fachada') or {}
+    if ref not in con_h or any((c or {}).get('h') or (c or {}).get('frente') for c in (t.get(ref), t.get(ref[:7]), sv.get(ref[:7]), sv.get(e['id']))): continue
+    if f.get('h'): quitadas += 1; print('  fachada antigua fuera:', e['id'], f['h'])
+    for k in ('frente', 'h', 'no'): f.pop(k, None)
 # Casas leídas en la foto de fachada del Catastro (2015 a 2019), solo donde no hay ficha de Street View.
 FC = json.load(open(R + '/scripts/fotos_catastro.json')) if os.path.exists(R + '/scripts/fotos_catastro.json') else {}
 nf = 0
@@ -153,7 +163,8 @@ for ref, c in FC.items():
     for e in g:
         f = e.setdefault('fachada', {})
         for k in ('h', 'e', 'c2', 'm2', 'zc', 'zh', 'rc', 'bc', 'q', 'al', 'z', 'b', 'arco', 'mi', 'pb', 'te'): f.pop(k, None)
-        f.update({k: v for k, v in c.items() if k not in ('h', 'no', 'bc')})
+        f.update({k: v for k, v in c.items() if k not in ('h', 'no', 'bc', 'estado')})
+        if 'estado' in c or c.get('e') == '': e.pop('estado', None)
         if e['id'] == idm: f.update(frente=fr, h=c['h'], **{k: c[k] for k in ('no', 'bc') if k in c}); nf += 1
         else: f.pop('frente', None)
 # La textura de mampostería ya aporta color: se rebaja la saturación del tono leído en la foto.
@@ -187,7 +198,20 @@ for e in eds:
     a = max(2.3 + (k - 1) * 2.2, min(base + 1.8, a))
     if abs(a - base) > .45: e['at'] = round(a, 2); med += 1
     else: e.pop('at', None)
-d['solares'] = d.get('solares') or solares
+# Filas de huecos vistas en la foto: el alero tiene que dejarles sitio (antes se perdía la planta alta sin avisar).
+sube = 0
+for e in eds:
+    f = e.get('fachada') or {}; filas = max((q.split('/') for q in [f.get('h') or '_', *(o['h'] for o in f.get('otras', []))]), key=len)
+    if len(filas) < 2 or f.get('at') or e.get('especial'): continue
+    solo_v = all(w[0] in 'v_' for w in filas[-1].split())
+    pide = (4.1 if len(filas) == 2 else 6.0 + (len(filas) - 3) * 1.7) if solo_v else 5.0 + (len(filas) - 2) * 1.7
+    hay = e.get('at') or 3 + ((e.get('plantas') or 1) - 1) * 2.65
+    if hay >= pide: continue
+    v = alt.get(e['id']); otros = [alt[o['id']][0] for o in eds if o is not e and o['id'].split('_')[0] == e['id'].split('_')[0] and o['id'] in alt]
+    if v and v[1] + .9 < pide and otros and max(otros) > v[0]: print('OJO: la ficha parece del cuerpo alto de al lado:', e['id'], filas, v); continue
+    e['at'] = round(pide, 2); sube += 1
+print(f'{sube} aleros subidos para que quepan las plantas de la foto')
+d['solares'] = (d.get('solares') or []) + [p for p in solares if p not in (d.get('solares') or [])]
 # Muros y vallas: solo los vistos en Street View (scripts/muros.json). Los que salían de lindes de parcela se descartan.
 antes = len(d['tapias'])
 if not os.path.exists(R + '/data/raw/tapias-auto.json') or not d.get('soloVistos'): json.dump(d['tapias'], open(R + '/data/raw/tapias-auto.json', 'w'))
