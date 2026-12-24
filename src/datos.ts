@@ -92,7 +92,7 @@ export function alturaTerreno(d: Datos, x: number, z: number): number {
   return alturaRejilla(d.casco, x, z) ?? alturaRejilla(d.entorno, x, z, SALTO_ENTORNO) ?? 0;
 }
 
-export type SueloExtra = { x0: number; z0: number; x1: number; z1: number; dentro: (x: number, z: number) => boolean; y: (x: number, z: number) => number };
+export type SueloExtra = { x0: number; z0: number; x1: number; z1: number; dentro: (x: number, z: number) => boolean; y: (x: number, z: number) => number; /** Obra maciza puesta encima: el pavimento pasa por debajo y no la sigue. */ encima?: boolean };
 const EXTRA = new WeakMap<Datos, SueloExtra[]>();
 export function registrarSuelo(d: Datos, s: SueloExtra, primero = false) {
   const l = EXTRA.get(d) ?? [];
@@ -104,6 +104,12 @@ export const suelosExtra = (d: Datos) => EXTRA.get(d) ?? [];
 
 export function alturaSuelo(d: Datos, x: number, z: number): number {
   for (const s of EXTRA.get(d) ?? []) if (x >= s.x0 && x <= s.x1 && z >= s.z0 && z <= s.z1 && s.dentro(x, z)) return s.y(x, z);
+  return alturaTerreno(d, x, z);
+}
+
+/** Suelo que sigue el pavimento: el mismo, sin las obras macizas que se apoyan encima (gradas). */
+export function alturaFirme(d: Datos, x: number, z: number): number {
+  for (const s of EXTRA.get(d) ?? []) if (!s.encima && x >= s.x0 && x <= s.x1 && z >= s.z0 && z <= s.z1 && s.dentro(x, z)) return s.y(x, z);
   return alturaTerreno(d, x, z);
 }
 

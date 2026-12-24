@@ -225,7 +225,7 @@ export function antena(m: Malla, x: number, y: number, z: number, t: number) {
 }
 
 // Siete segmentos por cifra: arriba, medio, abajo, izq. alta, der. alta, izq. baja, der. baja (vistos desde la calle).
-const CIFRAS = ['1011111', '0000101', '1110110', '1110101', '0101101', '1111001', '1111011', '1000101', '1111111', '1111101'];
+export const CIFRAS = ['1011111', '0000101', '1110110', '1110101', '0101101', '1111001', '1111011', '1000101', '1111111', '1111101'];
 /** Placa esmaltada con el número de portal, junto a la puerta. */
 export function placa(m: Malla, P: Pared, cortes: Hueco[], n: number, g: number, yCable?: number) {
   const pu = cortes.filter((h) => h.y0 < g + 0.5).sort((x, y) => (y.y1 - y.y0) - (x.y1 - x.y0))[0];

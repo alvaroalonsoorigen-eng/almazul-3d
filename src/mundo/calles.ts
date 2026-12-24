@@ -1,5 +1,5 @@
 import { ShapeUtils, Vector2 } from 'three';
-import { alturaSuelo, azar, caja, dentro, pares, type Calle, type Datos } from '../datos';
+import { alturaFirme as alturaSuelo, azar, caja, dentro, pares, type Calle, type Datos } from '../datos';
 import { PUEBLO } from '../pueblo';
 import { faldon, faldonCerrado } from './bordes';
 import { PATIO } from './propio';

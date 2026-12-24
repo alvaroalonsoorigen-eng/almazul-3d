@@ -20,6 +20,8 @@ const MASAS: [P2[], number, number, number, number, number[]][] = [
 
 /** Sueltos y en hilera: [x, z, radio de copa, especie, altura]. */
 const SUELTOS: number[][] = [
+  // corral de Colmenas 54: la copa asoma sobre la tapia (foto aérea y Street View; altura estimada)
+  [-16.3, -171.7, 2.1, FRONDOSO, 4.6],
   // parque de la plaza, junto a la carretera (los dos se ven como una sola copa)
   [-119.6, -55, 6.2, GRANDE, 15], [-118.8, -45.4, 5.6, GRANDE, 13],
   // atrio de la iglesia: castaño mediano, cedro azul y árbol de copa ancha y baja

@@ -19,7 +19,7 @@ export function suelosPropios(d: Datos) {
   registrarSuelo(d, { x0: -51.7, x1: -49.6, z0: -9.9, z1: -3.5, dentro: () => true, y: (x) => cotaAtrio(-49.6) - Math.min(4, Math.max(0, Math.floor((-49.6 - x) / 0.42))) * 0.16 });
   { const G = alturaTerreno(d, -96.5, -52) + 0.17, P = PATIO; registrarSuelo(d, { x0: P.x0, x1: P.x1, z0: P.z0, z1: P.z1, dentro: () => true, y: (_x, z) => G - P.hondo * Math.min(1, Math.floor(((z - P.z0) / (P.zp - P.z0)) * P.n) / P.n) }); }
   const L = Math.hypot(4.2, 9.7), u = [4.2 / L, 9.7 / L], q = (x: number, z: number) => { const a = x + 78.7, b = z + 62.2; return [a * u[0] + b * u[1], -a * u[1] + b * u[0]]; };
-  registrarSuelo(d, { x0: -83, x1: -73, z0: -64, z1: -50, dentro: (x, z) => { const [s, v] = q(x, z); return s > -1 && s < L && v > 0 && v < 2.7 && COTA_GRADA - Math.max(0, Math.ceil((v - 1.7) / 0.5)) * 0.18 > alturaTerreno(d, x, z) + 0.15; }, y: (x, z) => COTA_GRADA - Math.max(0, Math.ceil((q(x, z)[1] - 1.7) / 0.5)) * 0.18 });
+  registrarSuelo(d, { encima: true, x0: -83, x1: -73, z0: -64, z1: -50, dentro: (x, z) => { const [s, v] = q(x, z); return s > 0 && s < L && v > 0 && v < 2.7 && COTA_GRADA - Math.max(0, Math.ceil((v - 1.7) / 0.5)) * 0.18 > alturaTerreno(d, x, z) + 0.15; }, y: (x, z) => COTA_GRADA - Math.max(0, Math.ceil((q(x, z)[1] - 1.7) / 0.5)) * 0.18 });
 }
 
 export function mallaPropia(_d: Datos, suelo: (x: number, z: number) => number, m: Malla, segs: Segmento[]) { detalles(suelo, m, segs); cementerio(suelo, m, segs); }

@@ -160,11 +160,20 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
     // tapas: la primera, con su cerco de hormigón claro
     { const [x, z] = [-90.1, -68.7]; m.con(MAT.hormigon, () => { for (let k = 0; k < 24; k++) { const v = (t: number, r: number): V3 => { const a = (t / 24) * 6.2832, X = x + Math.cos(a) * r, Z = z + Math.sin(a) * r; return [X, suelo(X, Z) + 0.181, Z]; }; m.quad(v(k, 0.3), v(k + 1, 0.3), v(k + 1, 0.56), v(k, 0.56), '#c3b8a6', ARRIBA); } }); tapa(x, z); }
     tapa(-89, -67.1); tapa(-100, -64); }
+  // ==================== ante Colmenas 54 (Street View de abril de 2024, medio metro de error) ====================
+  { const grieta = (l: P2[], w: number, sem: number) => { const q = parte(l, 0.35).map(({ p, u }, k): P2 => { const o = (azar(k * 7 + sem) - 0.5) * 0.14; return [p[0] - u[1] * o, p[1] + u[0] * o]; }); cinta(q, w, 0.178, MAT.asfalto, '#454344', 0.6, 0.12); };
+    grieta([[-23.8, -178.8], [-26.6, -179.4], [-29.1, -179.5]], 0.03, 5); grieta([[-26.9, -179.4], [-27.5, -178.7]], 0.022, 13); grieta([[-28.9, -174.4], [-29.4, -177.1]], 0.024, 29);
+    for (const [x, z] of [[-25.3, -180], [-26.3, -180]]) { m.con(MAT.hormigon, () => { for (let k = 0; k < 24; k++) { const v = (t: number, r: number): V3 => { const a = (t / 24) * 6.2832, X = x + Math.cos(a) * r, Z = z + Math.sin(a) * r; return [X, suelo(X, Z) + 0.181, Z]; }; m.quad(v(k, 0.3), v(k + 1, 0.3), v(k + 1, 0.45), v(k, 0.45), '#a9a39a', ARRIBA); } }); tapa(x, z); }
+    // Mazo trenzado que llega de la esquina del alero de Colmenas 37 a la caja de la fachada.
+    const y = suelo(-20.85, -181.2) + 4.45; cable([-24.75, suelo(-24.2, -182.4) + 6.3, -182.75], [-20.4, y, -182.4], 0.18, 0.022); }
   // El hormigón de la plaza y el asfalto del cruce salen de scripts/firmes.json (calles.ts).
   // acera del Ayuntamiento, con bordillo de piedra
   // El asfalto del pasadizo sale en lengua, la corta y pisa la plaza con el borde roto.
   { const G = (s: number, v: number): P2 => [-93.1 + 0.4856 * s - 0.8742 * v, -79.3 + 0.8742 * s + 0.4856 * v], co = '#a89d8f', bo = '#7b7d80';
-    acera([G(-0.03, 1.7), G(8.75, 1.7)], [G(-0.03, 0.07), G(9.2, 0.07)], co, MAT.hormigon, bo, true); acera([G(13.15, 1.7), G(20.67, 1.7)], [G(12.85, 0.07), G(20.67, 0.07)], co, MAT.hormigon, bo, true);
+    acera([G(-0.03, 1.7), G(8.75, 1.7)], [G(-0.03, 0.07), G(9.2, 0.07)], co, MAT.hormigon, bo, true); acera([G(13.15, 1.7), G(19.5, 1.7)], [G(12.85, 0.07), G(19.5, 0.07)], co, MAT.hormigon, bo, true);
+    // Final de la acera junto a la esquina: baja en rampa hasta el suelo, con el bordillo rebajado, sin bloque suelto (remate estimado).
+    { const N = 6, r = (k: number, v: number, h = 0): V3 => { const [x, z] = G(19.5 + (1.17 * k) / N, v); return [x, suelo(x, z) + 0.17 + 0.136 * (1 - k / N) + 0.008 + h, z]; }, [ox, oz] = [-0.8742, 0.4856];
+      for (let k = 0; k < N; k++) { m.con(MAT.hormigon, () => { for (const [a, b] of [[0.07, 0.6], [0.6, 1.15], [1.15, 1.7]]) m.quad(r(k, a), r(k + 1, a), r(k + 1, b), r(k, b), co, ARRIBA); }); m.con(MAT.piedra, () => { m.quad(r(k, 1.7), r(k + 1, 1.7), r(k + 1, 1.87), r(k, 1.87), bo, ARRIBA); m.quad(r(k, 1.87, -0.4), r(k + 1, 1.87, -0.4), r(k + 1, 1.87), r(k, 1.87), bo, [ox, 0, oz]); }); } }
     const lengua: P2[] = [[9.37, 0.05], [9.2, 0.07], [9, 0.9], [8.76, 1.65], [8.6, 1.92], [8.85, 2.12], [9.4, 2.24], [9.9, 2.16], [10.4, 2.02], [11, 1.98], [11.6, 2.1], [12, 1.94], [12.7, 1.82], [13.1, 1.95], [13.3, 1.84], [13.14, 1.68], [13, 0.9], [12.85, 0.07], [12.67, 0.05]];
     firme(suelto(lengua.map(([s, v]) => G(s, v > 1.7 ? v + 0.07 : v)), 0.07, 0.22), 0.183, MAT.hormigon, '#978d7f', 1.2); firme(suelto(lengua.map(([s, v]) => G(s, v)), 0.045, 0.16), 0.19, MAT.asfalto, '#5d5c5c', 1.2); }
   // acera estrecha con bordillo ante Real 15 y 17 (Street View de abril de 2024 y foto del Catastro; ancho aproximado)
@@ -181,7 +190,9 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   // luminoso de la esquina: se lee CENTRO SOCIAL arriba; la publicidad de debajo no se reproduce
   { const P = frente([-112, -62.5], [-105.3, -67.2]), M = P.en(P.L / 2, 0, 0.6), y = suelo(M[0], M[2]), O = P.en(7.57, 0, 0.46); for (const g of [1, -1]) { const Q = hacia(O[0], O[2], [O[0] + P.ux * g * 9, O[2] + P.uz * g * 9]); caja(Q, -0.32, 0.32, y + 5.42, y + 5.425, 0.066, 0.074, '#55565a', MAT.plastico); texto(Q, 'CENTRO', 0, y + 5.66, 0.1, 0.075, '#26262a', true, 0.52); texto(Q, 'SOCIAL', 0, y + 5.49, 0.1, 0.075, '#26262a', true, 0.52); } }
   // plataforma con gradas junto al costado de Real 1: tres alturas y, pegado a la casa, un banco corrido (Street View, 2024; medidas estimadas)
-  { const P = frente([-78.7, -62.2], [-74.5, -52.5]); caja(P, 0.3, P.L - 0.1, COTA_GRADA, COTA_GRADA + 0.4, 0, 0.42, '#a0968a', MAT.hormigon); for (let k = 0; k < 3; k++) { const y = COTA_GRADA - k * 0.18; caja(P, k ? -0.4 * k : 0, P.L + 0.02, y - 1.6, y, k ? 1.7 + 0.5 * (k - 1) : 0, 1.7 + 0.5 * k, matiz('#aaa092', azar(k), 0.05).getStyle(), MAT.hormigon); } }
+  { const P = frente([-78.7, -62.2], [-74.5, -52.5]); caja(P, 0.3, P.L - 0.1, COTA_GRADA, COTA_GRADA + 0.4, 0, 0.42, '#a0968a', MAT.hormigon);
+    // Cada altura es un macizo horizontal, con su frente a plomo, el canto gastado y los dos extremos cerrados hasta el suelo.
+    for (let k = 0; k < 3; k++) { const y = COTA_GRADA - k * 0.18, d0 = k ? 1.7 + 0.5 * (k - 1) - 0.06 : 0, d1 = 1.7 + 0.5 * k, c = matiz('#aaa092', azar(k), 0.05).getStyle(), e = 0.025; caja(P, 0, P.L + 0.02, y - 1.6, y - e, d0, d1, c, MAT.hormigon); caja(P, 0, P.L + 0.02, y - e, y, d0, d1 - e, c, MAT.hormigon); m.con(MAT.hormigon, () => m.quad(P.en(0, y - e, d1), P.en(P.L + 0.02, y - e, d1), P.en(P.L + 0.02, y, d1 - e), P.en(0, y, d1 - e), '#bdb4a6', [P.nx, 1, P.nz])); } }
   // fuente: cuerpo de piedra irregular con juntas en relieve, pilón y caños en un patio hundido, murete de hormigón y barandilla azul
   const fuente = () => {
     const G = suelo(-96.5, -52) + 0.17, B = G - PATIO.hondo, COR = G + 0.28, H = '#a69c8c', HO = '#8d8577', VE = '#2f62b8', x0 = PATIO.x1, zc = -52, J = '#b3a78f';

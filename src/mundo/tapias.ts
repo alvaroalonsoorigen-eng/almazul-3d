@@ -1,7 +1,10 @@
 import { Color } from 'three';
 import { azar, caja, dentro, type Datos, type TipoTapia } from '../datos';
 import { prisma } from './piezas';
-import { Malla, matiz, type V3 } from './malla';
+import { MAT, Malla, matiz, type V3 } from './malla';
+import { Pared } from './pared';
+import { teja } from './carpinteria';
+import { azulejo } from './casa54';
 
 const PIEDRAS = ['#b49a72', '#a89070', '#b8a07a', '#a8957a', '#b09670'];
 const ENCALADO = '#ebe6dc', TEJA = '#9a5c46', MADERA = '#6a4a32';
@@ -14,6 +17,7 @@ export function mallaTapias(d: Datos, suelo: (x: number, z: number) => number) {
     const pts: [number, number][] = [];
     for (let k = 0; k < t.length; k += 2) pts.push([t[k], t[k + 1]]);
     const tt = d.tapiaTipos?.[n] ?? {};
+    if (tt.porton_en?.[0] === -19.05) { corral54(m, suelo, simplificar(pts, 0.3), tt, 'tapia' + n, segmentos); return; }
     tapia(m, suelo, tt.porton_en ? simplificar(pts, 0.3) : pts, tt, 'tapia' + n, segmentos);
   });
   if (!d.soloVistos) contencion(d, suelo, m, segmentos);
@@ -32,6 +36,62 @@ function simplificar(pts: [number, number][], tol: number): [number, number][] {
   }
   if (peor <= tol) return [a, b];
   return [...simplificar(pts.slice(0, k + 1), tol).slice(0, -1), ...simplificar(pts.slice(k), tol)];
+}
+/** Corral de Colmenas 54 (Street View de abril de 2024): tapia pegada a la casa, de unos 3,2 m junto a ella y poco más de 2 m al fondo porque sube la calle, con faja de
+ *  revoco y albardilla de teja vieja. Puerta de tablas remetida, dintel de madera, placa del 52, tres escalones toscos, poyo corrido y agujero de desagüe. */
+function corral54(m: Malla, suelo: (x: number, z: number) => number, pts: [number, number][], tt: TipoTapia, id: string, segs: Seg[]) {
+  const [A, B] = pts, L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uz = (B[1] - A[1]) / L, h = GRUESO / 2, w = 1, CASA = 0.36, q0 = 1.25, q1 = q0 + w, FONDO = 2.2, en = (q: number): [number, number] => [A[0] + ux * q, A[1] + uz * q];
+  const muro: TipoTapia = { ...tt, porton: 'no', alto: FONDO, color: '#b3977b' };
+  tapia(m, suelo, pts.slice(1), muro, id, segs); segs.push([A[0], A[1], B[0], B[1]]);
+  const G0 = suelo(...A), G1 = suelo(...B), rasante = (q: number) => G0 + ((G1 - G0) * q) / L, cab = (q: number) => G0 + 3.2 + ((G1 + FONDO - G0 - 3.2) * Math.min(q, L)) / L;
+  const cM = new Color(), cT = new Color(); matiz(muro.color!, azar(id + 'c'), 0.03, cM); matiz(TEJA, azar(id + 't'), 0.08, cT);
+  // C mira a la calle y crece hacia la casa; D mira al corral y crece hacia el fondo. Las medidas q van siempre desde la casa.
+  const C = new Pared(B[0], B[1], -ux, -uz, L), D = new Pared(A[0], A[1], ux, uz, L), calle = C.en(L - (q0 + q1) / 2, 0, h + 0.4), y0 = suelo(calle[0], calle[2]) + 0.6, y1 = y0 + 1.7;
+  type Alto = number | ((q: number) => number); const v = (a: Alto, q: number) => (typeof a === 'number' ? a : a(q));
+  const cara = (W: Pared, a: number, b: number, yb: Alto, yt: Alto, d: number, c: Color | string) => { const s = (q: number) => (W === C ? L - q : q); m.quad(W.en(s(a), v(yb, a), d), W.en(s(b), v(yb, b), d), W.en(s(b), v(yt, b), d), W.en(s(a), v(yt, a), d), c, [W.nx, 0, W.nz]); };
+  const pie = (q: number) => rasante(q) - 0.6, F = L + h;
+  for (const W of [C, D]) {
+    m.marco = { ox: W.x, oz: W.z, ux: W.ux, uz: W.uz, tipo: 2, L, g: (W === C ? G1 : G0) + 0.05, g1: (W === C ? G0 : G1) + 0.05 };
+    cara(W, 0, q0, pie, cab, h, cM); cara(W, q1, W === C ? F : L, pie, cab, h, cM); cara(W, q0, q1, pie, y0 - 0.06, h, cM); cara(W, q0, q1, y1 + 0.13, cab, h, cM);
+    m.marco = null;
+  }
+  for (const q of [q0, q1]) { const a = C.en(L - q, y0, h), b = C.en(L - q, y0, -h); m.quad(a, b, [b[0], y1 + 0.02, b[2]], [a[0], y1 + 0.02, a[2]], '#a0785f', [ux * (q === q0 ? 1 : -1), 0, uz * (q === q0 ? 1 : -1)]); }
+  // Faja lisa de revoco pardo bajo la teja, con el borde de abajo irregular.
+  m.con(MAT.enfoscado, () => { const N = 26, b = (q: number) => cab(q) - 0.4 - 0.07 * Math.sin(q * 3.1) - 0.05 * Math.sin(q * 7.7 + 1); const q = (k: number) => CASA + ((F - CASA) * k) / N; for (let k = 0; k < N; k++) cara(C, q(k), q(k + 1), b, cab, h + 0.012, '#a3907c'); });
+  // Albardilla de teja curva a dos aguas, pieza a pieza.
+  m.con(MAT.barro, () => {
+    for (const g of [1, -1]) { const nx = uz * g, nz = -ux * g, u = (q: number, d: number, y: number): V3 => { const [x, z] = en(q); return [x + nx * d, y, z + nz * d]; }; m.quad(u(CASA, h + 0.1, cab(CASA) - 0.06), u(L, h + 0.1, cab(L) - 0.06), u(L, 0, cab(L) + 0.2), u(CASA, 0, cab(CASA) + 0.2), cT.clone().multiplyScalar(0.55), [nx, 1, nz]); }
+    for (let q = CASA + 0.09; q < L + 0.1; q += 0.2) for (const g of [1, -1]) { const [x, z] = en(q), nx = uz * g, nz = -ux * g, e = azar(id + q + g), c = cT.clone().multiplyScalar(0.7 + 0.45 * e).lerp(new Color('#8d8a72'), 0.25 * azar(id + 'l' + q)); teja(m, [x + nx * (h + 0.13 + 0.03 * e), cab(q) - 0.055, z + nz * (h + 0.13 + 0.03 * e)], [x + nx * 0.03, cab(q) + 0.205, z + nz * 0.03], 0.085, c); }
+    for (let q = CASA; q < L - 0.1; q += 0.36) { const [x, z] = en(q), [X, Z] = en(q + 0.42); teja(m, [x, cab(q) + 0.2, z], [X, cab(q + 0.42) + 0.19, Z], 0.1, cT.clone().multiplyScalar(0.85 + 0.3 * azar(id + q)), 5); }
+  });
+  // Puerta: sP cuenta desde la jamba del fondo hacia la casa.
+  const P = new Pared(en(q1)[0], en(q1)[1], -ux, -uz, w), Q = new Pared(en(q0)[0], en(q0)[1], ux, uz, w);
+  m.con(MAT.madera, () => {
+    P.caja(m, -0.4, w + 0.28, y1, y1 + 0.14, h - 0.14, h + 0.035, '#5b4636'); P.caja(m, 0, w, y1, y1 + 0.13, -h, h - 0.14, '#54402f');
+    const n = 7, t = (w - 0.1) / n, z = h - 0.24;
+    for (let k = 0; k < n; k++) P.caja(m, 0.05 + k * t + 0.003, 0.05 + (k + 1) * t - 0.003, y0 + 0.02, y1 - 0.05, z - 0.03, z + 0.004 * azar(id + k), matiz('#234334', azar(id + 'p' + k), 0.06));
+    for (const s of [0, w - 0.05]) P.caja(m, s, s + 0.05, y0, y1, z - 0.04, z + 0.025, '#1c372b'); P.caja(m, 0, w, y1 - 0.05, y1, z - 0.04, z + 0.025, '#1c372b');
+    Q.plano(m, 0, w, y0, y1, -z + 0.045, '#234334');
+  });
+  m.con(MAT.metal, () => P.caja(m, 0.1, 0.135, y0 + 0.92, y0 + 1.06, h - 0.24, h - 0.222, '#2a2623'));
+  // Jambas de ladrillo rojo y piedra, a dientes.
+  m.con(MAT.piedra, () => { for (let k = 0, y = y0; y < y1 - 0.03; k++) { const e = azar(id + 'j' + k), a = Math.min(y1, y + (e > 0.6 ? 0.17 : 0.07)); for (const g of [0, 1]) { const l = 0.13 + 0.15 * azar(id + 'k' + k + g), c = matiz(e > 0.6 ? '#ab9478' : '#a4614a', azar(id + 'n' + k + g), 0.08); P.caja(m, g ? w : -l, g ? w + l : 0, y + 0.006, a - 0.006, h - 0.1, h + 0.014, c); } y = a; } });
+  azulejo(m, C, L - (q0 + q1) / 2 + 0.05, (y1 + 0.14 + cab(q0 + 0.5)) / 2, 52, 0.085, { orla: ['#a4553f', '#c98f7c'], tinta: '#4a3b3a', z: h + 0.012 });
+  m.con(MAT.piedra, () => {
+    P.caja(m, -0.06, w + 0.06, y0 - 0.12, y0, -h, h + 0.05, '#a89680');
+    // Tres escalones de piedra y hormigón gastado, el de abajo más ancho.
+    const laja = (r: [number, number][], yb: number, yt: number, c: string) => { for (let k = 0; k < r.length; k++) { const [s0, d0] = r[k], [s1, d1] = r[(k + 1) % r.length], cs = r.reduce((q, v) => q + v[0], 0) / r.length, cd = r.reduce((q, v) => q + v[1], 0) / r.length, i = (a: number, b: number): V3 => P.en(cs + (a - cs) * 0.93, yt, cd + (b - cd) * 0.93), f = P.en((s0 + s1) / 2, 0, (d0 + d1) / 2), o = P.en(cs, 0, cd); m.quad(P.en(s0, yb, d0), P.en(s1, yb, d1), P.en(s1, yt - 0.03, d1), P.en(s0, yt - 0.03, d0), c, [f[0] - o[0], 0, f[2] - o[2]]); m.quad(P.en(s0, yt - 0.03, d0), P.en(s1, yt - 0.03, d1), i(s1, d1), i(s0, d0), c, [f[0] - o[0], 0.6, f[2] - o[2]]); m.tri(i(s0, d0), i(s1, d1), P.en(cs, yt + 0.008, cd), c, [0, 1, 0]); } };
+    const b = y0 - 0.95;
+    laja([[-0.12, h], [1.06, h], [1.1, h + 0.2], [0.85, h + 0.29], [0.2, h + 0.26], [-0.1, h + 0.22]], b, y0 - 0.16, '#8f806c');
+    laja([[-0.4, h], [1.16, h], [1.2, h + 0.4], [0.7, h + 0.53], [0.1, h + 0.5], [-0.42, h + 0.42]], b, y0 - 0.32, '#a08f7a');
+    laja([[-0.95, h], [1.24, h], [1.3, h + 0.6], [0.8, h + 0.8], [0, h + 0.77], [-0.7, h + 0.68], [-1.02, h + 0.4]], b, y0 - 0.46, '#978873');
+  });
+  // Poyo corrido de hormigón ocre, de los escalones al fondo, siguiendo la cuesta.
+  m.con(MAT.hormigon, () => { const N = 8, a0 = q1 + 0.42, r = (k: number) => a0 + ((L - a0) * k) / N, t = (q: number, k: number) => rasante(q) + 0.4 + 0.01 * Math.sin(k * 2.3), f = (k: number) => h + 0.34 + 0.03 * Math.sin(k * 1.7), e = (k: number, d: number, y: number) => C.en(L - r(k), y, d), c = '#a8937a';
+    for (let k = 0; k < N; k++) { const y = t(r(k), k), Y = t(r(k + 1), k + 1); m.quad(e(k, h, y), e(k + 1, h, Y), e(k + 1, f(k + 1), Y), e(k, f(k), y), c, [0, 1, 0]); m.quad(e(k, f(k), y - 1), e(k + 1, f(k + 1), Y - 1), e(k + 1, f(k + 1), Y), e(k, f(k), y), '#9b866d', [C.nx, 0, C.nz]); }
+    for (const [k, g] of [[0, 1], [N, -1]]) { const y = t(r(k), k); m.quad(e(k, h, y - 1), e(k, f(k), y - 1), e(k, f(k), y), e(k, h, y), '#9b866d', [C.ux * g, 0, C.uz * g]); } });
+  // Agujero de desagüe al pie, junto a la bajante.
+  { const y = rasante(0.42) + 0.17; m.con(MAT.piedra, () => { C.caja(m, L - 0.6, L - 0.24, y + 0.17, y + 0.25, h - 0.02, h + 0.03, '#9c7a63'); for (const q of [0.24, 0.55]) C.caja(m, L - q - 0.05, L - q, y - 0.1, y + 0.17, h - 0.02, h + 0.025, '#a08670'); }); cara(C, 0.29, 0.55, y - 0.1, y + 0.17, h + 0.006, '#17120f'); }
 }
 const SILLAR = '#c2aa7c', HIERRO = '#2b2b2b', VERDE_TUBO = '#3f6b45', GRIS = '#8a8d8f';
 const PORTONES = { madera: MADERA, verde: '#3f6e3e', gris: '#8f9497', arco: '#5a3a26', negro: '#2f3032', marron: '#54392f', granate: '#6e2f30' } as const;

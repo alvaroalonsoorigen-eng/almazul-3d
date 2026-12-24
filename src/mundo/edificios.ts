@@ -2,7 +2,7 @@ import { Color, ShapeUtils, Vector2 } from 'three';
 import { azar, caja, dentro, registrarSuelo, type Datos, type Edificio, type Fachada } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
 import { Pared } from './pared';
-import { casa54, cobertizo48, garaje48, lateral54, nave46 } from './casa54';
+import { casa54, cobertizo48, garaje48, lateral54, medianera54, nave46, trasera54, ventanuco46 } from './casa54';
 import { centroSocial } from './centrosocial';
 import { baranda, piezas, real19, real30, SIN_BALCON, VUELOS } from './casas';
 import { pilares } from './casas2';
@@ -260,7 +260,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     if (area(ext) < 0) ext.reverse();
     for (const h of huecos) if (area(h) > 0) h.reverse();
 
-    const cp = centro(ext), plaza = PLAZA[e.id] ?? (Math.hypot(cp[0] + 95, cp[1] + 72) < 75 ? {} : undefined), f: Fachada = plaza?.f ? { ...fs[idx], ...plaza.f } : fs[idx];
+    const cp = centro(ext), plaza = PLAZA[e.id] ?? (Math.hypot(cp[0] + 95, cp[1] + 72) < 75 ? {} : undefined), f: Fachada = plaza?.f ? { ...fs[idx], ...plaza.f } : e.id === '1231603WM7013S_part1' ? { ...fs[idx], otras: fs[idx].otras?.map((o) => ({ ...o, c: '#c29a72' })) } : fs[idx];
     pintarForja(f.fj); elegirCochera(f.po);
     const t = azar(e.id);
     const rnd = (k: string) => azar(e.id + k);
@@ -306,7 +306,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
 
     // Cubierta de placa ondulada: ni tejas en el borde ni caballete.
     const placa_ = !!f.pl, liso = nave || placa_ || !!f.az;
-    if (garaje) cTeja.set('#a9b1b6'); else if (cobert) cTeja.set('#454e5a'); else if (f.az) cTeja.set('#a79c8e'); else if (placa_) matiz('#8f8d86', t, 0.04, cTeja); else if (plaza?.teja) matiz(plaza.teja, t, 0.03, cTeja); else tejado(e.color, t, nave, cTeja);
+    if (garaje) cTeja.set('#a9b1b6'); else if (cobert) cTeja.set('#454e5a'); else if (nave46_) cTeja.set('#a39d92'); else if (f.az) cTeja.set('#a79c8e'); else if (placa_) matiz('#8f8d86', t, 0.04, cTeja); else if (plaza?.teja) matiz(plaza.teja, t, 0.03, cTeja); else tejado(e.color, t, nave, cTeja);
     matiz(f.c, rnd('f'), 0.03, cFach);
     if (ruina) cFach.lerp(new Color('#7a6a56'), 0.35);
     else if (f.e === 'mal') cFach.multiplyScalar(0.95);
@@ -339,7 +339,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
 
     // Vuelo de cada lado: en el piñón la teja apenas asoma; el alero solo vuela donde cae el agua.
     const cae = (p: P2, q: P2) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return Math.abs(((q[0] - p[0]) * k.tx + (q[1] - p[1]) * k.tz) / l) < 0.45; };
-    const bordes = ext.map((p, a) => { const q = ext[(a + 1) % ext.length], v = nave || cu || cae(p, q) ? vuelo : Math.min(vuelo, 0.18); return { v, t: tramosDe(idx, p, q, v, ale) }; });
+    const bordes = ext.map((p, a) => { const q = ext[(a + 1) % ext.length], v = nave46_ && !cae(p, q) ? 0.03 : nave || cu || cae(p, q) ? vuelo : Math.min(vuelo, 0.18); return { v, t: tramosDe(idx, p, q, v, ale) }; });
 
     // Paredes que comparten plano con las del vecino: cada casa mete la suya 5 mm hacia dentro. En el mismo plano, las dos se pisaban y parpadeaban donde asoman sobre el tejado de al lado.
     const meteDe = (i: number, r: P2[], k: number) => { const p = r[k], q = r[(k + 1) % r.length], en = (t: number): P2 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; return [0, 0.2, 0.4, 0.6, 0.8].some((t) => esMedianera(i, en(t), en(t + 0.2))) ? 0.005 : 0; };
@@ -361,10 +361,13 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         const conFachada = anillo === ext && (!ruina || !!f.h) && !medianera;
         const P = new Pared(p[0], p[1], ux, uz, L);
         if (aMedida) aMedida.fachada(m, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale });
-        else if (nave46_ && conFachada && a === principal) { const g = suelo(p[0] + ux * L / 2 + uz * 0.4, p[1] + uz * L / 2 - ux * 0.4); nave46(m, dm, P, g, ctx.cortes, suelo); placa(dm, P, ctx.cortes, 46, g); }
-        else if (garaje && conFachada && a === principal) { const g = suelo(p[0] + ux * L / 2 + uz * 0.4, p[1] + uz * L / 2 - ux * 0.4); garaje48(m, dm, P, g, ale, ctx.cortes, 0.1); placa(dm, P, ctx.cortes, 48, g); }
+        else if (nave46_ && conFachada && a === principal) { const g = suelo(p[0] + ux * L / 2 + uz * 0.4, p[1] + uz * L / 2 - ux * 0.4); nave46(m, dm, P, g, ctx.cortes, suelo, ale); }
+        else if (garaje && conFachada && a === principal) { const g = suelo(p[0] + ux * L / 2 + uz * 0.4, p[1] + uz * L / 2 - ux * 0.4); garaje48(m, dm, P, g, ale, ctx.cortes, 0.1); }
         else if (conFachada && a === principal && decorada && !(e.id === '1231601WM7013S_part2')) decorada(m, dm, P, suelo(p[0] + ux * L / 2 + uz * 0.6, p[1] + uz * L / 2 - ux * 0.6), ale, ctx.cortes, f.c, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6));
         else if (conFachada && e.id === '1130508WM7013S_part1' && Math.hypot(p[0] + 105.3, p[1] + 67.2) + Math.hypot(q[0] + 112, q[1] + 62.5) < 0.6 || conFachada && e.id === '1130508WM7013S_part1' && Math.hypot(q[0] + 105.3, q[1] + 67.2) + Math.hypot(p[0] + 112, p[1] + 62.5) < 0.6) centroSocial(m, dm, P, suelo(p[0] + ux * L / 2 + uz * 0.6, p[1] + uz * L / 2 - ux * 0.6), ale, ctx.cortes);
+        else if (nave46_ && conFachada && Math.min(Math.hypot(p[0] + 38.3, p[1] + 171.7) + Math.hypot(q[0] + 36, q[1] + 163.3), Math.hypot(q[0] + 38.3, q[1] + 171.7) + Math.hypot(p[0] + 36, p[1] + 163.3)) < 0.6) { const s = Math.hypot(p[0] + 38.3, p[1] + 171.7) < 0.4 ? 5.75 : L - 5.75; ventanuco46(m, dm, P, s, suelo(p[0] + ux * s + uz * 0.6, p[1] + uz * s - ux * 0.6) + 2.1, ctx.cortes); }
+        else if (e.id === '1331204WM7013S_part1' && anillo === ext && Math.abs(uz) < 0.4 && Math.max(p[1], q[1]) > -174.5) trasera54(m, dm, P, ale, e.h0 - 0.2, ctx.cortes, lado?.c ?? f.c);
+        else if (e.id === '1331204WM7013S_part1' && anillo === ext && Math.abs(uz) < 0.4) medianera54(dm, P, ale - 1.3, ale);
         else if (conFachada && e.id === '1331204WM7013S_part2' && Math.abs(uz) < 0.4) lateral54(m, dm, P, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ctx.cortes, f.c, lado?.c ?? f.c);
         else if (conFachada && e.id === '1231726WM7013S_part1' && P.nx < -0.8 && L > 4) pilares(m, dm, P, ctx.cortes, ale, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6));
         else if (conFachada) fachada(dm, P, ctx, a === principal);

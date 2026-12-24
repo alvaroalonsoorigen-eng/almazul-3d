@@ -14,7 +14,7 @@ export const PLAZA: Record<string, { teja?: string; mixta?: 1; al?: string; vuel
   '1130505WM7013S_part1': { teja: '#9c7d66', mixta: 1, al: 'no', vuelo: 0.42 },
   '1130506WM7013S_part4': { teja: '#9a6b5c', al: 'no', vuelo: 0.35, f: { pt: 3, kc: '#6b5342' } },
   '1130508WM7013S_part1': { teja: '#a07c65', mixta: 1, al: 'no', vuelo: 0.6, limas: 1, f: { h: 'P@6.3:1.0 R@8.3:1.3' } },
-  '1231723WM7013S_part1': { pers: 0.55 }, '1231724WM7013S_part1': { f: { c: '#dcc79c', rc: '#5f5c66', zc: '#5f5c66' } }, '1231726WM7013S_part1': {}, '1229401WM7013S_part3': {}, '1229415WM7013S_part1': {},
+  '1331204WM7013S_part1': { al: 'no', vuelo: 0.3, limas: 1, f: { cu: 1, gi: 1, otras: [{ frente: [-19.6, -173.8, -7.8, -175.9], h: '_', c: '#e3c7b0' }] } }, '1331204WM7013S_part2': { al: 'no', vuelo: 0.3 }, '1231723WM7013S_part1': { pers: 0.55 }, '1231724WM7013S_part1': { f: { c: '#dcc79c', rc: '#5f5c66', zc: '#5f5c66' } }, '1231726WM7013S_part1': {}, '1229401WM7013S_part3': {}, '1229415WM7013S_part1': {},
 };
 /** Teja con relieve: el ancho de cada pieza viaja en el giro. */
 export const conTeja = (m: Malla, ancho: number, f: () => void) => { const g = m.giro; m.giro = ancho; m.con(MAT.tejaFina, f); m.giro = g; };

@@ -15,6 +15,8 @@ import { arboleda, GRANDE, matasFijas } from './arboleda';
 import { MAT, type Malla } from './malla';
 import { comprime, type Tramo } from './codec';
 
+/** A partir de esta distancia al centro no hay casas: las tiras finas de las carreteras no abren celdas de detalle. */
+const LEJOS = 450;
 /** Lado de los trozos: los grandes van siempre cargados; los finos (ventanas, rejas...) solo cerca. */
 export const LADO = 96, FINO = 32;
 type Saco = { capa: string; i: number; j: number; p: number[]; n: number[]; c: number[]; t: number[]; g: number[]; m: number[]; muro: boolean };
@@ -88,7 +90,7 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
       const ux = p[o + 3] - p[o], uy = p[o + 4] - p[o + 1], uz = p[o + 5] - p[o + 2], vx = p[o + 6] - p[o], vy = p[o + 7] - p[o + 1], vz = p[o + 8] - p[o + 2];
       const s2 = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2, l = Math.max(Math.hypot(ux, uy, uz), Math.hypot(vx, vy, vz));
       if (s2 < 1e-7) continue;
-      const fino = modo === 'fino' || (modo === 'reparte' && (s2 < 0.03 || s2 / l < 0.02)), L = fino ? FINO : lado, i = Math.floor(cx / L), j = Math.floor(cz / L);
+      const fino = modo === 'fino' || (modo === 'reparte' && !(capa === 'calle' && Math.hypot(cx, cz) > LEJOS) && (s2 < 0.03 || s2 / l < 0.02)), L = fino ? FINO : lado, i = Math.floor(cx / L), j = Math.floor(cz / L);
       const M = fino ? finos : sacos, k = (fino ? '' : capa + ',') + i + ',' + j;
       let s = M.get(k);
       if (!s) M.set(k, s = { capa: fino ? 'fino' : capa, i, j, p: [], n: [], c: [], t: [], g: [], m: [], muro: false });
