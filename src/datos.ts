@@ -40,6 +40,8 @@ type Json = {
   marquesinas?: number[][];
   mobiliario?: { t: string; x: number; z: number; r?: number; h?: number }[];
   firmes?: import('./mundo/calles').PiezaFirme[];
+  /** Rendijas entre casas que se cierran: extremos y las dos casas. */
+  juntas?: [number, number, number, number, string, string][];
   parcelas?: import('./mundo/parcelas').SueloParcela[];
   attribution: { texto: string; fuentes: { nombre: string; licencia: string; url: string }[] };
 };

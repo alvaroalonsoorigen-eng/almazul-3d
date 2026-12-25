@@ -44,7 +44,7 @@ const dueño = new Map(), todas = new Rej(1);
 for (const [r, g] of grupos) for (const t of g) { dueño.set(todas.t.length, r); todas.mete(t); }
 const toca = (p) => { for (const t of p.g.slice(0, 300)) for (let q = 0; q < 9; q += 3) for (const k of todas.cerca(t[q], t[q + 2], 0.15)) if (dueño.get(k) !== p.r && dTri([t[q], t[q + 1], t[q + 2]], todas.t[k]) < 0.15) return true; return false; };
 // Piezas comprobadas en foto que la calle rodea de verdad, y rebajes hechos a propósito.
-const VISTAS = [[-88.9, -134], [-95.8, -137.5], [-96, -55.8], [-22.4, -60.1], [-105.1, -36.5], [44.6, -105.7]]; // pilar de la cruz, poyo de Castillo 24, plataforma baja de la fuente, esquina de la valla del solar, poste de celosía, contenedor de la calle Real
+const VISTAS = [[-88.9, -134], [-95.8, -137.5], [-96, -55.8], [-22.4, -60.1], [-105.1, -36.5], [44.6, -105.7], [52.4, -107.4], [58.8, -162.1], [-29.3, -63.4]]; // pilar de la cruz, poyo de Castillo 24, plataforma baja de la fuente, esquina de la valla del solar, poste de celosía, tres cierres de rendija entre casas (src/mundo/juntas.ts), contenedor de la calle Real
 const I = [...grupos].map(([r, g]) => ({ r, g, ...info(g) })), mal = [], f = (v) => v.toFixed(1);
 const rios = []; for (const c of d.cauces ?? []) for (let k = 0; k + 3 < c.p.length; k += 3) rios.push([c.p[k], c.p[k + 2], c.p[k + 3], c.p[k + 5]]);
 const enRio = (x, z) => rios.some(([ax, az, bx, bz]) => { const ex = bx - ax, ez = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(ax + ex * t - x, az + ez * t - z) < 7; });

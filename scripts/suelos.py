@@ -34,5 +34,11 @@ def parte(p):
 viejas = [(p, t) for p, t in zip(d['tapias'], d['tapiaTipos']) if not t.get('cierre') and not any(math.dist(p[:2], q) < .1 for q in X.get('quita', []))]
 nuevos = [(parte(c['p']), dict({k: w for k, w in c.items() if k not in ('p', 'n', 'ref')}, cierre=1)) for c in X.get('cierres', [])]
 d['tapias'], d['tapiaTipos'] = [p for p, _ in viejas + nuevos], [t for _, t in viejas + nuevos]
+for x, z, X_, Z_ in X.get('une', []):  # extremos sueltos que en la realidad llegan a la pared de al lado
+    for t in d['tapias']:
+        if any(math.dist((X_, Z_), t[a:a + 2]) < .02 and math.dist((x, z), t[b:b + 2]) < .12 for a, b in ((0, 2), (len(t) - 2, len(t) - 4))): break  # ya unida en una pasada anterior
+        if math.dist((x, z), t[:2]) < .12: t[:0] = [X_, Z_]; break
+        if math.dist((x, z), t[-2:]) < .12: t += [X_, Z_]; break
+    else: print('une: no encuentro el extremo', x, z)
 json.dump(d, open(J, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(f"{len(nuevas)} ejes y {len(d['firmes'])} piezas de firme, {len(d['parcelas'])} suelos de parcela y {len(nuevos)} cierres")
