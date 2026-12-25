@@ -44,7 +44,9 @@ const SUELTOS: number[][] = [
   [-9.5, -207.5, 5, GRANDE, 13], [-1, -211, 4.6, FRONDOSO, 9], [4.5, -212, 3, FRONDOSO, 7], [-1.2, -246, 2.4, FRONDOSO, 7], [-55.2, -226.5, 1.9, FRUTAL, 5],
   ...[[-75, -197], [-70, -200], [-66, -196], [-60, -197], [-55, -198], [-46, -201], [-41, -205], [-46, -205], [-44, -211], [-49, -211]].map(([x, z]) => [x, z, 1.4, FRUTAL, 3]),
   // Real, San Pedro y corrales (de fotos de fachada)
-  [73.5, -28, 2.1, FRUTAL, 4.6], [9.5, -102.7, 1.7, FRUTAL, 4], [11.6, -101.4, 1.5, FRUTAL, 3.6], [6.5, 153.5, 3.4, FRONDOSO, 8],
+  [70.5, -30.7, 3, FRONDOSO, 5], [9.5, -102.7, 1.7, FRUTAL, 4], [11.6, -101.4, 1.5, FRUTAL, 3.6], [6.5, 153.5, 3.4, FRONDOSO, 8],
+  // higuera del patio de Carralgarbe 14, tras la tapia de bloque (foto del Catastro), árbol del corral de 1330121 árbol rojizo de la entrada de la nave de Soledad y frutal del seto de la carretera
+  [57.2, 13, 1.9, FRUTAL, 4.2], [18.6, -37.5, 3, FRONDOSO, 6], [-16.1, 81.8, 2.2, FRUTAL, 4.5], [-42, 104, 1.3, FRUTAL, 3.6],
   // orilla oeste de la carretera
   [-113, 8, 3, FRONDOSO, 8], [-108, 11, 3.2, FRONDOSO, 9], [-105, 27, 3.6, FRONDOSO, 8], [-98.5, 33, 3.7, FRONDOSO, 9], [-103, 40, 3.6, FRONDOSO, 8], [-94, 40, 3.4, FRONDOSO, 8], [-97, 47, 3.2, FRONDOSO, 7], [-126, 9, 1.4, FRUTAL, 4], [-177, -96, 3.6, FRONDOSO, 7], [-180.5, -103, 2.6, FRONDOSO, 6], [-184, -122, 2.4, FRONDOSO, 5],
   // huertos de poniente
@@ -104,6 +106,7 @@ const SETOS: [P2, P2, number, number][] = [
   [[-1, 188], [4, 204], 1.7, 1.2], [[4, 205], [10, 223], 1.8, 1.3], [[-7, 173], [-3, 182], 2, 1], [[-1, 173], [0, 180], 2.2, 0.95], // isleta de la carretera
   [[-150, -26], [-131, -30], 2, 1.7], [[-146, -20], [-130, -21], 2.6, 1.3], // huerto junto a la carretera
   [[-155, 57], [-113, 49], 4, 1.2],
+  [[-43.4, 98.5], [-38.4, 118.5], 1, 1.55], // seto de la vivienda de la carretera, 42033A00305010 (Street View de 2024)
 ];
 /** Matorral suelto, [x, z, talla]. */
 const MATAS: number[][] = [

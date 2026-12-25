@@ -2196,6 +2196,142 @@
     ]
    ],
    "n": "Resto de muro del cobertizo; el suelo es hierba, sin cubierta (foto aérea del IGN). Medidas estimadas."
+  },
+  {
+   "ref": "1231102",
+   "p": [
+    -114.6,
+    -155.4,
+    -114.4,
+    -148.7
+   ],
+   "tipo": "encalada",
+   "alto": 1.35,
+   "color": "#e6dfd2",
+   "remate": "losa",
+   "porton": "no",
+   "n": "Street View de 2024 desde la calle de la pista (41.57482, -2.14717): tapia baja encalada con albardilla, cancela gris de chapa junto a la cochera."
+  },
+  {
+   "ref": "1231102",
+   "p": [
+    -114.3,
+    -146.1,
+    -113.3,
+    -141.6
+   ],
+   "tipo": "encalada",
+   "alto": 1.1,
+   "color": "#e6dfd2",
+   "remate": "losa",
+   "porton": "no",
+   "n": "La misma tapia, delante de la cochera."
+  },
+  {
+   "ref": "1231102",
+   "p": [
+    -114.4,
+    -148.7,
+    -114.3,
+    -146.2
+   ],
+   "tipo": "encalada",
+   "alto": 2.15,
+   "color": "#e6dfd2",
+   "remate": "losa",
+   "porton": "gris",
+   "porton_en": [
+    -114.35,
+    -147.45
+   ],
+   "porton_w": 1.7,
+   "porton_h": 1.85,
+   "n": "Pilares y cancela gris de chapa de la misma tapia (Street View de 2024)."
+  },
+  {
+   "ref": "1330501",
+   "p": [
+    106,
+    -151.5,
+    102.4,
+    -155.2
+   ],
+   "tipo": "piedra",
+   "color": "#9e8872",
+   "remate": "teja",
+   "porton": "no",
+   "alto": 2.7,
+   "n": "El Catastro dibuja aquí un cuerpo cubierto; la foto aérea del IGN lo enseña sin tejado, solo muros. Alturas estimadas."
+  },
+  {
+   "ref": "1330501",
+   "p": [
+    106,
+    -151.5,
+    97.5,
+    -141.8,
+    93.7,
+    -145.1
+   ],
+   "tipo": "piedra",
+   "color": "#9e8872",
+   "remate": "piedras",
+   "porton": "no",
+   "alto": 2.3,
+   "n": "El Catastro dibuja aquí un cuerpo cubierto; la foto aérea del IGN lo enseña sin tejado, solo muros. Alturas estimadas."
+  },
+  {
+   "ref": "1330501",
+   "p": [
+    104.2,
+    -153.3,
+    95.6,
+    -143.5
+   ],
+   "tipo": "piedra",
+   "color": "#9e8872",
+   "remate": "piedras",
+   "porton": "no",
+   "alto": 2,
+   "n": "El Catastro dibuja aquí un cuerpo cubierto; la foto aérea del IGN lo enseña sin tejado, solo muros. Alturas estimadas."
+  },
+  {
+   "ref": "1330508",
+   "p": [
+    97.2,
+    -108.5,
+    93.8,
+    -111.4,
+    98.7,
+    -118.5,
+    103.2,
+    -116.5
+   ],
+   "tipo": "piedra",
+   "color": "#b3a48f",
+   "remate": "piedras",
+   "porton": "no",
+   "alto": 2.1,
+   "n": "El Catastro dibuja aquí un cuerpo cubierto; la foto aérea del IGN lo enseña sin tejado, solo muros. Alturas estimadas."
+  },
+  {
+   "ref": "1330113",
+   "p": [
+    22.3,
+    -46,
+    24.4,
+    -43.1,
+    24.6,
+    -42.2,
+    27.7,
+    -37.9
+   ],
+   "tipo": "piedra",
+   "color": "#9e8872",
+   "remate": "piedras",
+   "porton": "no",
+   "alto": 1.6,
+   "n": "El Catastro dibuja aquí un cuerpo cubierto; la foto aérea del IGN lo enseña sin tejado, solo muros. Alturas estimadas."
   }
  ]
 }

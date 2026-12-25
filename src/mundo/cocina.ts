@@ -5,7 +5,7 @@ import { mallaCalles } from './calles';
 import { mallaEdificios } from './edificios';
 import { mallaMobiliario } from './mobiliario';
 import { mallaRio } from './rio';
-import { mallaParcelas } from './parcelas';
+import { mallaParcelas, matasParcelas } from './parcelas';
 import { suelosPropios } from './propio';
 import { mallaTapias } from './tapias';
 import { mallaCasco, mallaEntorno } from './terreno';
@@ -129,7 +129,7 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = s.x0 + i * paso, z = s.z0 + j * paso; v[j * nx + i] = s.dentro(x, z) ? Math.round(s.y(x, z) * 200) : -32768; }
     return { x0: s.x0, z0: s.z0, paso, nx, nz, v: B.lista(v, 1) };
   });
-  const matas = new Float32Array([...matasFijas(), ...puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75)].filter(([x, z, v]) => { const R = v > 1 ? v * 0.55 : v === 1 ? 0.8 : 0.6; for (const r of [R, R / 2]) for (let a = 0; a < 12; a++) if (duras.has(celda(x + Math.cos(a * 0.5236) * r, z + Math.sin(a * 0.5236) * r))) return false; return !duras.has(celda(x, z)); }).flatMap(([x, z, v]) => [x, suelo(x, z), z, v]));
+  const matas = new Float32Array([...matasFijas(), ...matasParcelas(d), ...puestos(d).filter(([x, z]) => azar(x * 3 + z) < 0.75)].filter(([x, z, v]) => { const R = v > 1 ? v * 0.55 : v === 1 ? 0.8 : 0.6; for (const r of [R, R / 2]) for (let a = 0; a < 12; a++) if (duras.has(celda(x + Math.cos(a * 0.5236) * r, z + Math.sin(a * 0.5236) * r))) return false; return !duras.has(celda(x, z)); }).flatMap(([x, z, v]) => [x, suelo(x, z), z, v]));
   const celdas: Record<string, { nombre: string; datos: Uint8Array }> = {};
   let tri = 0;
   for (const [k, s] of finos) { const P = new Paquete(), h = envasar(s, P, false); tri += s.p.length / 9; celdas[k] = { nombre: `c_${k.replace(',', '_')}.letux`, datos: P.cerrar({ mallas: [h] }) }; }

@@ -368,6 +368,18 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     s.c = mix(ti * granoVario(s.uv, 11., 0.95), hi * granoVario(s.uv, 12., 0.95 * lej), ve);
     s.rel = mix(relie(s.uv, 11.).rgb, relie(s.uv, 12.).rgb, ve); s.fuerza = 1.1 * lej; s.rug = 0.96; return s;
   }
+  else if (m == 24) {
+    // Parcela sin construir: corros de hierba y calvas de tierra roja; gir es la parte cubierta de hierba y c su tono (con menos de 0.3, c es la tierra).
+    float lej = smoothstep(120., 12., dis), n1 = nubes(w.xz * 0.23 + 3.), n2 = nubes(w.xz * 0.8 + 17.), n3 = ruido(w.xz * 3.7);
+    float ve = smoothstep(0.42, 0.58, gir + (n1 - 0.5) * 0.85 + (n2 - 0.5) * 0.6 + (n3 - 0.5) * 0.24);
+    bool pelada = gir < 0.3;
+    vec3 ti = (pelada ? c : vec3(0.3, 0.2, 0.125)) * (0.76 + 0.34 * n2) * mix(vec3(1.), vec3(1.1, 0.93, 0.8), smoothstep(0.4, 0.7, nubes(w.xz * 0.11 + 31.)));
+    vec3 hi = pelada ? vec3(0.17, 0.15, 0.085) : c * mix(vec3(0.74, 0.86, 0.76), vec3(1.16, 1.08, 1.02), nubes(w.xz * 0.37 + 12.));
+    s.uv = w.xz / 1.9;
+    s.c = mix(ti * granoVario(s.uv, 11., 0.95), hi * granoVario(s.uv, 12., 0.95 * lej), ve);
+    s.c = mix(s.c, vec3(dot(s.c, vec3(0.3, 0.6, 0.1))), 0.22);
+    s.rel = mix(relie(s.uv, 11.).rgb, relie(s.uv, 12.).rgb, ve); s.fuerza = 1.05 * lej; s.rug = 0.96; return s;
+  }
   else if (m == 15) { s.rug = 0.8; s.c *= 0.75 + 0.5 * nubes(w.xz * 3. + w.y * 2.); return s; }
   else if (m == 11) { capa = 8.; t = 1.3; f = 0.6; rel = 0.4; }
   else if (m == 12) { s.rug = 0.5; s.c *= 0.96 + 0.06 * ruido(w.xz * 3. + w.y); return s; }
@@ -428,7 +440,7 @@ export function materialMuros(mats: Materiales, capa = 0) {
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (sup.fuerza > 0.) normal = relieve(normal, -vViewPosition, sup.uv, sup.rel, sup.fuerza);');
   };
   if (TACTIL) m.defines = { ...m.defines, LIGERO: '' };
-  m.customProgramCacheKey = () => 'muros13';
+  m.customProgramCacheKey = () => 'muros14';
   return m;
 }
 
