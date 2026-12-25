@@ -186,7 +186,7 @@ function molduras20(m: Malla, d: Malla, P: Pared, o: Obra) {
 
 /** Canalón bajo el alero y bajantes, donde la foto los enseña: [largo del lado, color, posiciones]. */
 const AGUA: Record<string, [number, string, number[]][]> = {
-  '1230608WM7013S_part1': [[12.27, '#2f3b38', [3.1, 8.5]]],
+  '1230608WM7013S_part1': [[12.27, '#d5cfc4', [3.1, 8.5]]],
   '1230612WM7013S_part1': [[11.74, '#7d5a3e', [0.12, 11.5]]],
   '1230613WM7013S_part1': [[7.69, '#2c2a29', [0.12]]],
   '1330101WM7013S_part1': [[7.51, '#2c2a29', [5.2]]],
@@ -200,7 +200,7 @@ const AGUA: Record<string, [number, string, number[]][]> = {
   '1330507WM7013S_part1': [[7.39, '#b9bab6', [0.12]]],
   '1331103WM7013S_part2': [[8.3, '#3a2f2c', []]],
   '1331102WM7013S_part1': [[5.1, '#3a2f2c', []]],
-  '1330519WM7013S_part1': [[9.97, '#dcd8cc', [0.12]]],
+  '1330519WM7013S_part1': [[9.97, '#dcd8cc', []]],
 };
 function canalon(d: Malla, P: Pared, o: Obra, c: string, us: number[]) {
   const ye = o.ale - 0.32 * o.vuelo - 0.16, v = o.vuelo;

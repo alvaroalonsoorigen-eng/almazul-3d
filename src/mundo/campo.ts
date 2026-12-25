@@ -12,8 +12,8 @@ const SILOS: [number, number, number, number][] = [[-410.1, -98.1, 4.1, 8.3], [-
 /** Tolvas blancas de pienso entre las naves. */
 const TOLVAS: [number, number, number, number][] = [[-381.8, -103.5, 1.15, 4.2], [-374.4, -98.4, 1.05, 4.2]];
 
-function silo(m: Malla, suelo: Suelo, segs: Segmento[], [x, z, r, h]: [number, number, number, number], claro: boolean) {
-  const g = suelo(x, z), n = 20, y0 = g + (claro ? 1.1 : 0.25), P = (a: number, k: number, y: number): V3 => [x + Math.cos(a) * r * k, y, z + Math.sin(a) * r * k], col = claro ? '#d9d8d2' : '#8b949b';
+export function silo(m: Malla, suelo: Suelo, segs: Segmento[], [x, z, r, h]: [number, number, number, number], claro: boolean, gris = false) {
+  const g = suelo(x, z), n = 20, y0 = g + (claro ? 1.1 : 0.25), P = (a: number, k: number, y: number): V3 => [x + Math.cos(a) * r * k, y, z + Math.sin(a) * r * k], col = gris ? '#a2a7a8' : claro ? '#d9d8d2' : '#8b949b';
   for (let i = 0; i < n; i++) {
     const a = (i / n) * 6.2832, b = ((i + 1) / n) * 6.2832, c = (a + b) / 2, N: V3 = [Math.cos(c), 0, Math.sin(c)];
     // Chapa ondulada en anillos: un tono por anillo basta para que se lean las juntas.

@@ -1,4 +1,5 @@
 /** Cotas y piezas hechas a mano de Almazul, vistas en Street View (abril de 2024) y fotos del Catastro. */
+import { sueltos5 } from './zona5';
 import { alturaTerreno, dentro, registrarSuelo, type Datos } from '../datos';
 import type { Malla } from './malla';
 import type { Segmento } from './edificios';
@@ -6,6 +7,10 @@ import { detalles } from './detalles';
 import { cementerio } from './cementerio';
 import { huertos } from './huertos';
 import { juntas } from './juntas';
+import { sueltos4 } from './zona4';
+import { cabecera4 } from './zona4b';
+import { sueltos1 } from './zona1';
+import { sueltos3 } from './zona3';
 import { zona7Suelo } from './zona7';
 import { campo } from './campo';
 import { zona9 } from './zona9';
@@ -27,4 +32,4 @@ export function suelosPropios(d: Datos) {
   registrarSuelo(d, { encima: true, x0: -83, x1: -73, z0: -64, z1: -50, dentro: (x, z) => { const [s, v] = q(x, z); return s > 0 && s < L && v > 0 && v < 2.7 && COTA_GRADA - Math.max(0, Math.ceil((v - 1.7) / 0.5)) * 0.18 > alturaTerreno(d, x, z) + 0.15; }, y: (x, z) => COTA_GRADA - Math.max(0, Math.ceil((q(x, z)[1] - 1.7) / 0.5)) * 0.18 });
 }
 
-export function mallaPropia(d: Datos, suelo: (x: number, z: number) => number, m: Malla, segs: Segmento[]) { detalles(suelo, m, segs); cementerio(suelo, m, segs); campo(suelo, m, segs); zona9(d, suelo, m, segs); huertos(d, m); zona7Suelo(suelo, m); juntas(d, suelo, m, segs); }
+export function mallaPropia(d: Datos, suelo: (x: number, z: number) => number, m: Malla, segs: Segmento[]) { detalles(suelo, m, segs); cementerio(suelo, m, segs); campo(suelo, m, segs); sueltos4(suelo, m, segs); cabecera4(suelo, m); sueltos1(suelo, m); sueltos5(suelo, m, segs); sueltos3(suelo, m); zona9(d, suelo, m, segs); huertos(d, m); zona7Suelo(suelo, m); juntas(d, suelo, m, segs); }

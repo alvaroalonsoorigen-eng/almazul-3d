@@ -4,10 +4,18 @@ import { Malla, MAT, matiz, type V3 } from './malla';
 import { Pared } from './pared';
 import { casa54, cobertizo48, garaje48, lateral54, medianera54, nave46, trasera54, ventanuco46 } from './casa54';
 import { centroSocial } from './centrosocial';
+import { zona4 } from './zona4';
+import { zona1 } from './zona1';
+import { zona1b } from './zona1b';
+import { agua5, pared5, sinTecho5 } from './zona5';
+import { zona3 } from './zona3';
+import { zona3b } from './zona3b';
 import { AGUAS2, zona2 } from './zona2';
 import { zona7 } from './zona7';
+import { zona7b } from './zona7b';
 import { zona8 } from './zona8';
-import { baranda, piezas, real19, real30, SIN_BALCON, VUELOS } from './casas';
+import { baranda, piezas, real19, SIN_BALCON, VUELOS } from './casas';
+import { piezas6, real30 } from './zona6';
 import { pilares } from './casas2';
 import { esMonumento, mallaMonumentos } from './monumentos';
 import { hospital } from './hospital';
@@ -49,6 +57,11 @@ const UN_AGUA: Record<string, { tx: number; tz: number; centro: number; semi: nu
   '1230605WM7013S_n1': { tx: -0.1, tz: 0.995, centro: -82.6, semi: 4, en: [-24, -89.5], bajo: 2, sube: 0.6 },
   '1131101WM7013S_part2': { tx: 0.171, tz: 0.985, centro: -145.1, semi: 5.1, en: [-181, -119.5], bajo: 2.95, sube: 1.1 },
   '1431702WM7013S_part1': { tx: 0, tz: 1, centro: -131.2, semi: 8.7, en: [155, -141], bajo: 2.6, sube: 0.7 },
+  '1231506WM7013S_part1': { tx: 0.9353, tz: -0.3539, centro: -3.7, semi: 5.3, en: [-73.7, -174.8], bajo: 2.05, sube: 1.15 },
+  '1231506WM7013S_part2': { tx: -0.9285, tz: 0.3714, centro: 10.8, semi: 6.2, en: [-78.6, -172.7], bajo: 2.5, sube: 0.5 },
+  '1330409WM7013S_part1': { tx: -0.9864, tz: 0.1644, centro: -10.32, semi: 2.62, en: [0.6, -71], bajo: 2.75, sube: 1.15 },
+  '1430101WM7013S_part3': { tx: -0.6, tz: 0.8, centro: -82.4, semi: 11.5, en: [118.2, -28.7], bajo: 1.9, sube: 2.2 },
+  '1331304WM7013S_part2': { tx: 0.9212, tz: 0.3891, centro: -94.7, semi: 6.2, en: [-19.8, -211], bajo: 2.1, sube: 1.3 },
   '1329304WM7012N_part1': { tx: 0.9542, tz: -0.2991, centro: 12.38, semi: 7.3, en: [13.6, 14.7], bajo: 3.7, sube: 3.1 },
 };
 
@@ -289,7 +302,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const base = e.h0 - 1.5;
     // Garaje de Colmenas 48: alero a 3,05 m de la calle (la parcela sube hacia atrás) y un solo faldón.
     const garaje = e.id === '1231601WM7013S_part2';
-    const cobert = e.id === '1231601WM7013S_part1', nave46_ = e.id === '1231603WM7013S_part1', agua = UN_AGUA[e.id] ?? AGUAS2[e.id];
+    const cobert = e.id === '1231601WM7013S_part1', nave46_ = e.id === '1231603WM7013S_part1', agua = (UN_AGUA[e.id] ?? agua5(e)) ?? AGUAS2[e.id];
     const ale = garaje ? suelo(-26.9, -174.9) + 3.05 : cobert ? suelo(-29.9, -174.1) + 1.95 : nave46_ ? suelo(-34.6, -173) + 4.65 : agua ? suelo(...agua.en) + agua.bajo : e.h1 + alero(e);
     const al = plaza?.al === 'no' || f.al === 'no' || f.az ? '' : f.al ?? (f.m === 'b' || nave ? '' : rnd('al') < (f.m === 'r' ? 0.45 : 0.25) ? 'ladrillo' : rnd('al') > 0.65 ? 'madera' : '');
     const vuelo = f.az ? 0.06 : plaza?.vuelo ?? f.vu ?? VUELOS[e.id] ?? (nave ? 0.25 : al === 'madera' ? 0.62 : al === 'ladrillo' ? 0.32 : VUELO);
@@ -388,6 +401,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         else if (e.id === '1331204WM7013S_part1' && anillo === ext && Math.abs(uz) < 0.4) medianera54(dm, P, ale - 1.3, ale);
         else if (conFachada && e.id === '1331204WM7013S_part2' && Math.abs(uz) < 0.4) lateral54(m, dm, P, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ctx.cortes, f.c, lado?.c ?? f.c);
         else if (conFachada && e.id === '1231726WM7013S_part1' && P.nx < -0.8 && L > 4) pilares(m, dm, P, ctx.cortes, ale, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6));
+        else if (conFachada && pared5(e.id, m, dm, P, suelo, ale, ctx.cortes, lado?.c ?? f.c)) anota(P, ctx, (s) => { const w = P.en(s, 0, 0.6); return suelo(w[0], w[2]); }); // dibujada en zona5.ts
         else if (conFachada) fachada(dm, P, ctx, a === principal);
         // Terraza transitable sobre la planta baja: barandilla en los lados sin casa más alta al lado.
         if (f.az && anillo === ext && L > 0.6 && !esMedianera(idx, p, q) && !(e.id === '1130507WM8013S_part1' && a === principal)) baranda(dm, P, [[0.03, -0.06, ale + 0.02], [L - 0.03, -0.06, ale + 0.02]], 0.95, f.az);
@@ -397,8 +411,15 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
           if (ini || fin) dm.con(MAT.enfoscado, () => P.caja(dm, s0, s0 + w, suelo(p[0] + ux * (s0 + w / 2) + uz * 0.5, p[1] + uz * (s0 + w / 2) - ux * 0.5) - 0.2, ale - 0.02, -0.01, 0.02, cf));
         }
         if (anillo === ext) zona8(e.id, dm, m, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale }, ctx.cortes, suelo);
+        if (anillo === ext) zona7b(e.id, dm, P, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6));
         if (anillo === ext) zona7(e.id, dm, P, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale);
+        if (anillo === ext) zona3(e.id, m, dm, P, suelo, ale, vuelo, ctx.cortes);
+        if (anillo === ext) zona3b(e.id, dm, P, suelo, ctx.cortes);
+        if (anillo === ext) zona1b(e.id, dm, P, suelo, ale, alto);
+        if (anillo === ext) zona1(e.id, m, dm, P, suelo, ale, alto, ctx.cortes);
+        if (anillo === ext) zona4(e.id, m, dm, P, suelo);
         if (anillo === ext) piezas(e.id, m, dm, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale, vuelo, segs: segmentos });
+        if (anillo === ext) piezas6(e.id, m, dm, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale, vuelo, segs: segmentos });
         if (anillo === ext) zona2(e.id, m, dm, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale, vuelo, segs: segmentos, cortes: ctx.cortes, alto });
         if (conFachada && !aMedida && !(decorada && a === principal && e.id !== '1231601WM7013S_part2') && L > 2.2 && !esNave(e)) {
           // Placas solares vistas en la foto aérea, apoyadas en el faldón.
@@ -535,6 +556,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
       if (dentro(px, pz, e.p)) chimenea(dm, px + k.tx * 0.6, pz + k.tz * 0.6, alto(px + k.tx * 0.6, pz + k.tz * 0.6), rnd('chc') < 0.6 ? ENCALADO : SILLAR_CLARO);
     }
 
+    if (sinTecho5(e.id)) return;
     const { ancho, dentroDe, clase, lado: ladoDe } = contornoTejado(bordes);
     const contorno = ancho.map(([x, z]) => new Vector2(x, z));
     const agujeros = huecos.map((h) => h.map(([x, z]) => new Vector2(x, z)));

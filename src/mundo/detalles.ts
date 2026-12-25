@@ -184,6 +184,8 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
     // canto de la capa de asfalto, para que no se vea el aire por debajo
     m.con(MAT.asfalto, () => { for (let k = 0; k < 6; k++) { const e = (i: number, v: number, h: number): V3 => { const [x, z] = G(8.74 + (4.42 * i) / 6, v); return [x, suelo(x, z) + h, z]; }; m.quad(e(k, 1.9, 0.19), e(k + 1, 1.9, 0.19), e(k + 1, 1.93, 0.166), e(k, 1.93, 0.166), '#5d5c5c', ARRIBA); } }); }
   // acera estrecha con bordillo ante Real 15 y 17 (Street View de abril de 2024 y foto del Catastro; ancho aproximado)
+  // acera con bordillo ante Real 13 (Street View de abril de 2024; ancho aproximado)
+  acera([[-18.6, -64.05], [-6.6, -68.1]], [[-18.85, -64.83], [-6.95, -68.9]], '#aaa295', MAT.hormigon, '#978f83');
   acera([[1.45, -70.8], [11.2, -73.05], [21.85, -75.45]], [[1.25, -71.65], [11, -73.95], [21.65, -76.35]], '#a39b8f', MAT.hormigon, '#8f887d');
   // suelo de asfalto del pasadizo del Ayuntamiento, de pared a pared (foto de 2015)
   { const G = (s: number, v: number): P2 => [-93.1 + 0.4856 * s - 0.8742 * v, -79.3 + 0.8742 * s + 0.4856 * v]; firme([G(9.37, 0.05), G(12.67, 0.05), G(12.67, -7.45), G(9.37, -7.45)], 0.19, MAT.asfalto, '#5d5c5c', 1.2); }

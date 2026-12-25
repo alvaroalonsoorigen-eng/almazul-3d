@@ -4,7 +4,7 @@ import { azar } from '../datos';
 import { bajante, type Hueco } from './carpinteria';
 import { barra } from './casas';
 import { type Malla, MAT, matiz } from './malla';
-import type { Pared } from './pared';
+import { Pared } from './pared';
 
 type Obra = { g: (s: number) => number; ale: number; vuelo: number; segs: [number, number, number, number][]; cortes: Hueco[]; alto: (x: number, z: number) => number };
 type Pieza = (m: Malla, d: Malla, P: Pared, o: Obra) => void;
@@ -76,7 +76,8 @@ const hospital32: Pieza = (m, d, P, o) => {
 };
 
 /** Hospital 34 (1331708), a la calle: enfoscado de barro pardo arriba y piedra roja abajo. */
-const pajar34: Pieza = (m, _d, P, o) => { if (esPared(P, 58.8, -161.9, 54.1, -158.3) || esPared(P, 54.1, -158.3, 46.3, -152.4)) capa(m, P, o, pie(o), roto(o, 1.15, 0.1), 2, '#94735f'); };
+const pajar34: Pieza = (m, d, P, o) => { if (esPared(P, 54.1, -158.3, 46.3, -152.4)) { const s = Math.hypot(P.x - 46.3, P.z + 152.4) < 0.4 ? 0.14 : P.L - 0.14; bajante(d, P, s, o.g(s) + 0.06, o.ale - 0.34, '#d6d3cc'); }
+  if (esPared(P, 58.8, -161.9, 54.1, -158.3) || esPared(P, 54.1, -158.3, 46.3, -152.4)) capa(m, P, o, pie(o), roto(o, 1.15, 0.1), 2, '#94735f'); };
 /** Lados de 1331708 y 1331704 a la huerta de la calle Real: ladrillo macizo sobre mampostería. */
 const huerta: Pieza = (m, _d, P, o) => {
   if (esPared(P, 69.1, -153.8, 65.4, -150.2)) capa(m, P, o, pie(o), roto(o, 2.75, 0.05, 1), 2, '#c4a793');
@@ -115,13 +116,32 @@ const soledad14: Pieza = (m, _d, P, o) => {
   if (esPared(P, -15.7, 67.7, -21.8, 51)) capa(m, P, o, pie(o), (s) => o.g(s) + 1.02, 6, '#837b72');
   else if (esPared(P, -23.8, 69.5, -15.7, 67.7)) capa(m, P, o, pie(o), (s) => o.g(s) + 1.02, 3, '#ab7276');
 };
-/** Hospital 21 (1331904): el pie del hastial al solar ha perdido el revoco y enseña el tapial. */
-const hastial21: Pieza = (m, d, P, o) => { if (!esPared(P, 14.3, -151.2, 21.2, -143.6)) return; capa(m, P, o, pie(o), roto(o, 0.75, 0.2, 2), 47, '#ad8064'); boquete(d, P, o, 5.6, 0.3, 1.05, 1.45); };
-/** Soledad 6 (1229404): canalón bajo la teja con su bajante. */
-const soledad6: Pieza = (_m, d, P, o) => { if (esPared(P, -54.5, 1.9, -63.2, 5.8)) { const s = Math.hypot(P.x + 54.5, P.z - 1.9) < 0.4 ? 0.16 : P.L - 0.16; bajante(d, P, s, o.g(s) + 0.06, o.ale - 0.35, TUBO); } };
+/** Hospital 21 (1331904): hastial al solar. Pie de piedra y barro sin revoco, boquete con cerco claro y chorretones rojizos en los cantos. */
+const hastial21: Pieza = (m, d, P, o) => {
+  if (!esPared(P, 14.3, -151.2, 21.2, -143.6)) return;
+  capa(m, P, o, pie(o), roto(o, 0.62, 0.17, 2), 2, '#b08a70');
+  const s = P.L - 7.2, g = o.g(s); d.con(MAT.enfoscado, () => P.caja(d, s - 0.27, s + 0.27, g + 1.2, g + 1.78, 0, 0.022, '#c9b8a2')); boquete(d, P, o, 7.2, 0.28, 1.28, 1.7);
+};
+/** Soledad 6 (1229404) y la tapia alta que sigue a su izquierda: puerta vieja de tablas en alto, dintel de madera y pilar de piedra. */
+const soledad6: Pieza = (_m, d, P) => {
+  if (!esPared(P, -54.5, 1.9, -59.8, -8.8)) return;
+  const L = Math.hypot(2.5, 5.3), T = new Pared(-54.5, 1.9, 2.5 / L, 5.3 / L, L), g = -3.42, a = 2.1, b = 3.35, y0 = g + 0.42, y1 = g + 2.35, F = 0.25;
+  d.con(MAT.piedra, () => {
+    T.caja(d, a - 0.35, b + 0.3, g - 0.5, y0, F, F + 0.16, '#a87860'); T.caja(d, a - 0.5, b + 0.2, g - 0.5, g + 0.2, F + 0.16, F + 0.42, '#9c705a');
+    T.caja(d, a - 0.2, a, y0, y1, F, F + 0.08, '#b5846a'); T.caja(d, b, b + 0.18, y0, y1, F, F + 0.08, '#a97a62');
+  });
+  d.con(MAT.madera, () => {
+    T.caja(d, a - 0.42, b + 0.5, y1 + 0.02, y1 + 0.24, F, F + 0.11, '#8f7d68'); T.caja(d, a, b, y1 - 0.09, y1 + 0.02, F, F + 0.07, '#8a7258');
+    const n = 8; for (let i = 0; i < n; i++) T.caja(d, a + ((b - a) * i) / n + 0.006, a + ((b - a) * (i + 1)) / n - 0.006, y0 + 0.02, y1 - 0.1, F, F + 0.04 + 0.006 * (i % 2), matiz('#5a4531', azar(i * 5 + 1), 0.16));
+  });
+};
+/** Colmenas 3 (1130503): el costado norte no esta encalado, es un revoco pardo a pegotes. */
+const colmenas3: Pieza = (m, _d, P, o) => { if (esPared(P, -115, -112.2, -123, -109.4)) capa(m, P, o, pie(o), tejas(P, o, 0.02), 67, '#a0958a'); };
+/** Consultorio (1229414): canalon y bajante marrones a la carretera. */
+const consultorio: Pieza = (_m, d, P, o) => { if (esPared(P, -111.3, -32.9, -109.9, -20.2)) canal(d, P, o, '#4a3a33', [P.L - 0.14]); };
 
 const OBRAS: Record<string, Pieza | undefined> = {
   '1331707WM7013S_part1': hospital32, '1331708WM7013S_part1': pajar34, '1331708WM7013S_part2': pajar34, '1331708WM7013S_part3': huerta, '1331708WM7013S_part4': huerta, '1331708WM7013S_part5': huerta, '1331704WM7013S_part1': huerta,
-  '1331702WM7013S_part1': casa36, '1331702WM7013S_part2': casa36, '1331901WM7013S_part1': caseta27, '1229406WM7012N_part1': soledad10, '1229408WM7012N_part1': soledad14, '1331904WM7013S_part1': hastial21, '1229404WM7012N_part1': soledad6,
+  '1331702WM7013S_part1': casa36, '1331702WM7013S_part2': casa36, '1331901WM7013S_part1': caseta27, '1229406WM7012N_part1': soledad10, '1229408WM7012N_part1': soledad14, '1331904WM7013S_part1': hastial21, '1229404WM7012N_part1': soledad6, '1130503WM7013S_part2': colmenas3, '1229414WM7018S_part1': consultorio,
 };
 export function zona2(id: string, m: Malla, d: Malla, P: Pared, o: Obra) { OBRAS[id]?.(m, d, P, o); }

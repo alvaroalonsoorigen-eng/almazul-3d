@@ -59,13 +59,15 @@ const caja = (k: K, u0: number, u1: number, y0: number, y1: number, d0: number, 
 
 /** Castillo 10, cuerpo del portón: ladrillo hueco puesto de canto, con las celdillas a la vista, sobre un dintel de cemento. */
 function porton10(k: K) {
-  const g = k.g(2.7), y0 = 3.28, F = 0.125, W = 0.27, C = ['#b5633c', '#ab5a38', '#c07a4e', '#cf9a66', '#a85336', '#c98a58'], n = Math.ceil((k.ale + 1.6 - g - y0) / F);
-  pano8(k, 0, k.L, () => y0 - 0.1, () => k.ale - g - y0 > 0 ? k.ale - g : y0, 3, '#a8825f', 0, 0.008);
+  // Aparejo de soga y tizón: la soga lisa y el tizón con sus seis celdillas. Tono salmón parejo, con alguna pieza pajiza.
+  const g = k.g(2.7), y0 = 3.28, F = 0.102, W = 0.366, n = Math.ceil((k.ale + 1.6 - g - y0) / F);
+  pano8(k, 0, k.L, () => y0 - 0.1, () => k.ale - g - y0 > 0 ? k.ale - g : y0, 3, '#a87a5c', 0, 0.008);
   k.d.con(MAT.enfoscado, () => { for (let f = 0; f < n; f++) for (let i = -1; i * W < k.L; i++) {
-    const a = Math.max(0.02, i * W + (f % 2) * W * 0.5 + 0.008), b = Math.min(k.L - 0.02, (i + 1) * W + (f % 2) * W * 0.5 - 0.008), y = g + y0 + f * F, t = azar(f * 31.7 + i * 7.1);
-    if (b - a < 0.05 || y + F > k.ale - 0.03) continue;
-    k.d.quad(en(k, a, y + 0.007, 0.014), en(k, b, y + 0.007, 0.014), en(k, b, y + F - 0.007, 0.014), en(k, a, y + F - 0.007, 0.014), C[Math.floor(t * C.length)], fuera(k));
-    if (t < 0.5) for (let q = 0; q < 4; q++) for (const h of [0.03, 0.072]) { const o = a + 0.03 + q * 0.058; if (o + 0.036 < b) k.d.quad(en(k, o, y + h, 0.019), en(k, o + 0.036, y + h, 0.019), en(k, o + 0.036, y + h + 0.026, 0.019), en(k, o, y + h + 0.026, 0.019), '#5d3122', fuera(k)); }
+    const o = i * W + (f % 2) * W * 0.5, y = g + y0 + f * F, y1 = y + F - 0.01; if (y1 > k.ale - 0.03) break;
+    const q = (a: number, b: number, h0: number, h1: number, d: number, c: Parameters<Malla['quad']>[4]) => { a = Math.max(0.02, a); b = Math.min(k.L - 0.02, b); if (b - a > 0.008) k.d.quad(en(k, a, h0, d), en(k, b, h0, d), en(k, b, h1, d), en(k, a, h1, d), c, fuera(k)); };
+    const t = azar(f * 31.7 + i * 7.1), v = azar(f * 13.3 + i * 3.7), c = matiz(t < 0.1 ? '#c59a6a' : '#b87150', v, 0.07), e = matiz(v < 0.12 ? '#c59a6a' : '#b06a4a', t, 0.07);
+    q(o + 0.005, o + 0.239, y, y1, 0.014, c); q(o + 0.249, o + 0.361, y, y1, 0.014, e);
+    for (let s = 0; s < 3; s++) q(o + 0.26 + s * 0.033, o + 0.284 + s * 0.033, y + 0.014, y1 - 0.014, 0.019, '#6e4434'); q(o + 0.256, o + 0.354, y + 0.041, y + 0.051, 0.024, e);
   } });
   k.d.con(MAT.hormigon, () => k.P.caja(k.d, k.L - 5.35, k.L - 0.35, g + 3.04, g + 3.26, -0.02, 0.05, '#8d8578'));
   // Jambas: mortero basto a la izquierda y cemento a la derecha; el resto, piedra rojiza con ripio.
@@ -81,17 +83,21 @@ function bajo10(k: K, alto = 1.75) {
     mancha(k, [[0.6, 1.4, 0.8, 1.2, 0.75]], '#a98360', 0, 0.02);
   }
 }
-/** Castillo 12, esquina de Hospital: raya oscura a media altura y churretes bajo el alero. */
-function ocre12(k: K, raya: (u: number) => number) {
-  const n = Math.ceil(k.L / 0.12), v = (i: number) => (k.L * i) / n, a = (i: number) => k.g(v(i)) + raya(v(i)) + 0.05 * Math.sin(v(i) * 3.1 + k.P.x) + 0.03 * azar(i + k.P.z), h = (i: number) => 0.11 + 0.12 * azar(i * 3.3 + k.P.x);
-  k.d.con(MAT.enfoscado, () => { for (let i = 0; i < n; i++) k.d.quad(en(k, v(i), a(i) - h(i), 0.011), en(k, v(i + 1), a(i + 1) - h(i + 1), 0.011), en(k, v(i + 1), a(i + 1) + 0.03, 0.011), en(k, v(i), a(i) + 0.03, 0.011), '#6e5f48', fuera(k)); });
+/** Castillo 12, esquina de Hospital: cerco de humedad con verdín sobre el resalto del revoco (foto del Catastro). Nace en punta, engorda hacia la esquina y se afina al final. */
+function ocre12(k: K, raya: (u: number) => number, izq: boolean) {
+  const n = Math.ceil(k.L / 0.07), v = (i: number) => (k.L * i) / n, s = (q: number) => { const e = Math.min(1, Math.max(0, q)); return e * e * (3 - 2 * e); };
+  const G = (u: number) => { const q = u / k.L; return izq ? s((q - 0.15) / 0.2) * (0.6 + 0.4 * q) : (0.45 + 0.55 * s((1 - q) / 0.55)) * s((1 - q) / 0.12); };
+  const cinta = (gr: number, c: string, d: number, ruido: number, sem: number) => k.d.con(MAT.enfoscado, () => { const e = (i: number): [number, number] => { const u = v(i), w = gr * G(u), m = k.g(u) + raya(u) + 0.05 * onda(u * 1.3 + k.P.x); return [m - w * (0.55 + ruido * (onda(u * 2.9 + sem) + 0.3 * onda(u * 9 + sem))), m + w * (0.45 + ruido * 0.7 * (onda(u * 3.7 + sem + 9) + 0.25 * onda(u * 11 + sem)))]; };
+    for (let i = 0; i < n; i++) { const [a0, a1] = e(i), [b0, b1] = e(i + 1); if (a1 - a0 < 0.004 && b1 - b0 < 0.004) continue; k.d.quad(en(k, v(i), a0, d), en(k, v(i + 1), b0, d), en(k, v(i + 1), b1, d), en(k, v(i), a1, d), c, fuera(k)); } });
+  cinta(0.26, '#b99a5e', 0.009, 0.45, 3); { const Z: [number, number, number, number, number][] = [], Y: typeof Z = []; for (let u = 0.1; u < k.L; u += 0.2) { const q = G(u); if (q > 0.12) { Z.push([u, raya(u), 0.5, 0.05 + 0.17 * q, 0.62 + 0.3 * q]); Y.push([u, raya(u) - 0.01, 0.4, 0.03 + 0.1 * q, 0.55 + 0.25 * q]); } } mancha(k, Z, '#a08852', 0, 0.014, 0.05); mancha(k, Y, '#8b794d', 0, 0.019, 0.04); }
   mancha(k, [[k.L * 0.25, 1.0, 1.5, 0.8, 0.45], [k.L * 0.7, 2.7, 1.7, 0.8, 0.4]], '#c6a468', 0, 0.009); mancha(k, [[k.L * 0.5, 0.05, k.L * 0.6, 0.35, 0.7]], '#b08d58', 0, 0.009);
 }
 /** Hierro de la acometida: perfil sujeto a la pared que sube por encima del tejado, con sus aisladores. */
 function hierro(k: K, u: number) {
   const y0 = k.ale - 1.05, y1 = k.ale + 1.25;
-  k.d.con(MAT.metal, () => { k.P.caja(k.d, k.L - u - 0.03, k.L - u + 0.03, y0, y1, 0.16, 0.22, '#8f9698'); for (const y of [y0 + 0.05, k.ale - 0.3]) k.P.caja(k.d, k.L - u - 0.05, k.L - u + 0.05, y, y + 0.05, 0, 0.22, '#8f9698'); barra(k.d, k.P, [u + 0.05, 0.03, y0 + 0.1], [u + 0.05, 0.2, k.ale + 0.7], 0.018, '#6d4a3a'); k.P.caja(k.d, k.L - u - 0.2, k.L - u + 0.2, y1 - 0.12, y1 - 0.07, 0.16, 0.22, '#8f9698'); });
-  k.d.con(MAT.plastico, () => { for (const q of [-0.17, 0.17]) k.P.caja(k.d, k.L - u + q - 0.035, k.L - u + q + 0.035, y1 - 0.07, y1 + 0.04, 0.155, 0.225, '#54706a'); });
+  // El perfil va separado de la pared sobre dos cartelas empotradas, y la tornapunta sale de la de arriba.
+  k.d.con(MAT.metal, () => { k.P.caja(k.d, k.L - u - 0.03, k.L - u + 0.03, y0, y1, 0.26, 0.32, '#a3a8a8'); for (const [y, c] of [[y0, '#6b4a3c'], [k.ale - 0.42, '#6b4a3c']] as [number, string][]) k.P.caja(k.d, k.L - u - 0.04, k.L - u + 0.04, y, y + 0.05, -0.02, 0.32, c); barra(k.d, k.P, [u, 0.06, k.ale - 0.4], [u, 0.27, k.ale + 0.85], 0.02, '#6d3f33'); k.P.caja(k.d, k.L - u - 0.2, k.L - u + 0.2, y1 - 0.12, y1 - 0.07, 0.26, 0.32, '#a3a8a8'); });
+  k.d.con(MAT.plastico, () => { for (const q of [-0.17, 0.17]) k.P.caja(k.d, k.L - u + q - 0.035, k.L - u + q + 0.035, y1 - 0.07, y1 + 0.04, 0.255, 0.325, '#54706a'); });
 }
 /** Castillo 12, cochera: contraventana de madera cerrada, viga sobre el portón y la bajante de la linde. */
 function cochera12(k: K) {
@@ -143,13 +149,33 @@ function hospital7(k: K) {
 const colmenas50 = (k: K) => { const y = (u: number) => (k.ale - k.g(u)); pano8(k, k.L * 0.47, k.L - 0.02, () => 2.92, (u) => Math.min(y(u), 9), 3, '#b3a685', 0, 0.009); };
 /** Cochera de la carretera (Gómara D 2): zócalo de piedra rojiza y revoco lavado. */
 const gomara2 = (k: K) => { pano8(k, 0, k.L, () => -0.6, () => 0.95, 2, '#a37d60', 0.2); mancha(k, [[k.L * 0.3, 1.8, k.L * 0.4, 1.1, 0.45]], '#ccb985'); };
-/** San Pedro 56: cal gastada con el cemento a la vista. */
-const nave56 = (k: K) => { const L = k.L; mancha(k, [[L * 0.12, 1.6, 2.6, 2.4, 0.62], [L * 0.9, 1.6, 2.4, 2.4, 0.62], [L * 0.5, 4.6, L * 0.5, 0.9, 0.6]], '#d0ced0', 0, 0.009, 0.1); mancha(k, [[L * 0.5, 0.15, L * 0.55, 0.5, 0.75]], '#c0bcb8', 0, 0.01, 0.1); };
+/** San Pedro 56 (Street View de abril de 2024): blanca y limpia, con el riel, las guías y el postigo del portón en naranja. */
+const nave56 = (k: K) => {
+  const N = '#d98a2b', A = 6.5, B = 11.94; caja(k, A - 0.12, B + 0.2, 3.72, 3.86, 0, 0.12, '#c9c4b8');
+  caja(k, 3.9, k.L - 0.05, 3.58, 3.66, 0.02, 0.09, N, MAT.metal);
+  k.d.con(MAT.metal, () => { const y0 = k.g(9.2) + 0.06, y1 = k.g(9.2) + 3.44, f = (a: number, b: number, c: number, e: number) => k.P.caja(k.d, k.L - b, k.L - a, y0 + c, Math.min(y1, y0 + e), -0.2, 0.012, N);
+    f(A + 0.02, A + 0.07, 0, 9); f(B - 0.07, B - 0.02, 0, 9); f(9.19, 9.25, 0, 9); f(6.95, 6.99, 0.08, 1.85); f(7.72, 7.76, 0.08, 1.85); f(6.95, 7.76, 1.81, 1.85); f(6.95, 7.76, 0.08, 0.12); });
+  mancha(k, [[2.6, 0.05, 3.6, 0.4, 0.8], [13.3, 0.05, 1.4, 0.4, 0.8]], '#b7b0a6', 0, 0.009);
+};
 /** San Pedro 58: riel verde que sigue a la derecha del portón y paños remendados de cemento. */
 const nave58 = (k: K) => {
   caja(k, 0.55, 7.2, 3.62, 3.72, 0.02, 0.1, '#7fae48', MAT.metal);
   pano8(k, 4.3, 7.7, () => 0.25, () => 1.75, 3, '#b3966c', 0.06, 0.009); pano8(k, 7.8, 10.2, () => 0.2, () => 1.7, 3, '#ab9270', 0.06, 0.012); mancha(k, [[7.5, 0.1, 5.5, 0.4, 0.8]], '#8f7f66', 0, 0.017);
 };
+
+/** Real 13 (Street View de abril de 2024): zócalo de piedra rojiza; por el costado, cal blanca y un cuerpo bajo de cemento junto a la puerta. */
+function real13(k: K, frente: boolean) {
+  const C = '#c79f85';
+  if (frente) { pano8(k, 0, k.L, () => -0.5, () => 1.08, 6, C, 0, 0.035); mancha(k, [[k.L * 0.5, 2.75, k.L * 0.55, 0.3, 0.55], [1.2, 5.6, 1.2, 0.5, 0.5]], '#cdb98f', 0, 0.009); return; }
+  pano8(k, 0, 3.9, () => -0.5, () => 1.0, 6, C, 0, 0.035); pano8(k, 3.9, k.L, () => -0.5, () => 2.05, 3, '#93886c', 0, 0.02);
+}
+/** Real 11: zócalo azulado gastado, con el cemento claro a la vista. */
+const real11 = (k: K) => mancha(k, [[4.6, 0.55, 0.9, 0.5, 0.8], [8.1, 0.5, 0.8, 0.7, 0.95], [1.6, 0.4, 1.4, 0.4, 0.6]], '#b9ab97', 0, 0.045);
+/** Real 3: abajo, imitación de sillares marcada en el revoco, y rodapié naranja. */
+function real3(k: K, sillares: boolean) {
+  if (sillares) pano8(k, 0.02, k.L - 0.02, () => 0.1, () => 1.12, 5, '#dccfae', 0, 0.045);
+  pano8(k, 0.02, k.L - 0.02, () => -0.4, () => 0.27, 0, '#b8733c', 0, 0.055);
+}
 
 const cerca = (P: Pared, x: number, z: number) => Math.hypot(P.x + (P.ux * P.L) / 2 - x, P.z + (P.uz * P.L) / 2 - z) < 0.7;
 /** Se llama una vez por pared exterior, después de sus huecos. */
@@ -160,7 +186,7 @@ export function zona8(id: string, d: Malla, m: Malla, P: Pared, o: { g: (s: numb
 const POR_ID: Record<string, ((k: K) => void) | undefined> = {
   '1230603WM7013S_part2': (k) => { if (cerca(k.P, -33.7, -111.9)) porton10(k); },
   '1230603WM7013S_part3': (k) => { if (cerca(k.P, -39.3, -109.4) || cerca(k.P, -40.9, -103.7) || cerca(k.P, -42.4, -107.6)) bajo10(k); },
-  '1230618WM7013S_part2': (k) => { if (cerca(k.P, -21.5, -130)) { ocre12(k, () => 1.75); hierro(k, k.L - 0.95); } if (cerca(k.P, -25.8, -128.5)) { ocre12(k, (u) => 1.85 - 0.06 * u); hierro(k, 0.95); } },
+  '1230618WM7013S_part2': (k) => { if (cerca(k.P, -21.5, -130)) { ocre12(k, () => 1.75, true); hierro(k, k.L - 0.95); } if (cerca(k.P, -25.8, -128.5)) { ocre12(k, (u) => 1.75 + 0.1 * Math.exp(-((u - 0.7) ** 2)) - 0.045 * u, false); hierro(k, 0.95); } },
   '1230619WM7013S_part1': (k) => { if (cerca(k.P, -30.6, -113.8)) cochera12(k); },
   '1230614WM7013S_part1': (k) => { if (cerca(k.P, -63.7, -80.3)) encalada4(k, true); if (cerca(k.P, -62.4, -83.3)) encalada4(k, false); },
   '1230615WM7013S_part1': (k) => { if (cerca(k.P, -54.5, -82.1)) { adobe6(k, true); corrales8(k); } if (cerca(k.P, -56.3, -89.1)) adobe6(k, false); },
@@ -168,7 +194,11 @@ const POR_ID: Record<string, ((k: K) => void) | undefined> = {
   '1230604WM7013S_part1': (k) => { if (cerca(k.P, -7.5, -103.5)) hospital7(k); },
   '1331104WM7013S_part1': (k) => { if (cerca(k.P, -26.6, -142.4)) { const s = Math.hypot(k.P.x + 25.9, k.P.z + 139.5) < 1 ? 0.08 : k.L - 0.08; k.d.con(MAT.metal, () => bajante(k.d, k.P, s, k.g(k.L - s) + 0.05, k.ale - 0.05, '#4a3733')); } },
   '1331101WM7013S_part1': (k) => { if (cerca(k.P, -2.1, -157.3)) colmenas50(k); },
-  '1131101WM7013S_part2': (k) => { if (cerca(k.P, -181.4, -118.4) || cerca(k.P, -187, -114.9)) gomara2(k); },
+  '1131101WM7013S_part2': (k) => { if (cerca(k.P, -181.4, -118.4)) gomara2(k); if (cerca(k.P, -187, -114.9)) gomara2(k); },
+  '1230608WM7013S_part1': (k) => { if (cerca(k.P, -13, -66.9)) real13(k, true); if (cerca(k.P, -7.4, -73.1)) real13(k, false); },
+  '1230609WM7013S_part1': (k) => { if (cerca(k.P, -23.9, -63.5)) real11(k); },
+  '1230612WM7013S_part1': (k) => { if (cerca(k.P, -46.8, -58)) real3(k, false); },
+  '1230613WM7013S_part1': (k) => { if (cerca(k.P, -56.25, -55.75)) real3(k, true); },
   '1431701WM7013S_part1': (k) => { if (cerca(k.P, 134.1, -131.6)) nave56(k); },
   '1431702WM7013S_part2': (k) => { if (cerca(k.P, 158.2, -125.4)) nave58(k); },
 };
