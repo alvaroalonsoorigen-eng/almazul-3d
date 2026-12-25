@@ -2368,79 +2368,112 @@
     -124.5,
     24.2,
     -112,
-    21.3,
-    -112,
-    36.2,
-    -111,
-    45.8,
-    -109.1,
-    54.4,
+    21.3
+   ],
+   "tipo": "piedra",
+   "alto": 0.9,
+   "color": "#a58f76",
+   "remate": "nada",
+   "porton": "no",
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
+  },
+  {
+   "ref": "huertos de poniente",
+   "p": [
+    -111.7,
+    44,
+    -111.2,
+    50
+   ],
+   "tipo": "piedra",
+   "alto": 0.9,
+   "color": "#a58f76",
+   "remate": "nada",
+   "porton": "no",
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
+  },
+  {
+   "ref": "huertos de poniente",
+   "p": [
+    -110.2,
+    53.4,
+    -109,
+    59.6
+   ],
+   "tipo": "piedra",
+   "alto": 0.9,
+   "color": "#a58f76",
+   "remate": "nada",
+   "porton": "no",
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
+  },
+  {
+   "ref": "huertos de poniente",
+   "p": [
     -107.7,
-    62,
-    -107.2,
-    71.6,
-    -107.4,
-    80,
+    79.4,
+    -108.6,
+    88.2
+   ],
+   "tipo": "piedra",
+   "alto": 0.9,
+   "color": "#a58f76",
+   "remate": "nada",
+   "porton": "no",
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
+  },
+  {
+   "ref": "huertos de poniente",
+   "p": [
     -108.7,
-    92.5,
+    102.8,
     -107.7,
-    105,
-    -106.3,
-    118.3,
-    -104.3,
-    129.8,
-    -102,
-    145,
-    -99.6,
-    161.4,
-    -96.7,
-    170
+    113.4
    ],
    "tipo": "piedra",
    "alto": 0.9,
    "color": "#a58f76",
-   "remate": "piedras",
+   "remate": "nada",
    "porton": "no",
-   "n": "Huertos de poniente: tapia baja de piedra vista en la foto aérea del IGN. Altura estimada por su sombra."
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
   },
   {
    "ref": "huertos de poniente",
    "p": [
-    -106.3,
-    57.3,
-    -105.8,
-    71.6,
+    -104.7,
+    85.5,
     -104.8,
-    80,
-    -105.1,
-    88.1,
-    -106.2,
-    92,
-    -106,
-    104,
-    -103.9,
-    118.3,
-    -102.9,
-    129.8,
-    -101.5,
-    139.4,
-    -98.1,
-    152.8,
-    -96.2,
-    163
+    88,
+    -105.8,
+    90.6
    ],
    "tipo": "piedra",
    "alto": 0.9,
    "color": "#a58f76",
-   "remate": "piedras",
+   "remate": "nada",
    "porton": "no",
-   "n": "Huertos de poniente: tapia baja de piedra vista en la foto aérea del IGN. Altura estimada por su sombra."
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
   },
   {
    "ref": "huertos de poniente",
    "p": [
-    -111.9,
-    31.1,
+    -103.7,
+    117.5,
+    -103.2,
+    127.4
+   ],
+   "tipo": "piedra",
+   "alto": 0.9,
+   "color": "#9a6a52",
+   "remate": "nada",
+   "porton": "no",
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
+  },
+  {
+   "ref": "huertos de poniente",
+   "p": [
+    -112.7,
+    31.2,
     -129.3,
     32.8,
     -128.3,
@@ -2449,16 +2482,14 @@
    "tipo": "piedra",
    "alto": 0.9,
    "color": "#a58f76",
-   "remate": "piedras",
+   "remate": "nada",
    "porton": "no",
-   "n": "Huertos de poniente: tapia baja de piedra vista en la foto aérea del IGN. Altura estimada por su sombra."
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
   },
   {
    "ref": "huertos de poniente",
    "p": [
-    -108.7,
-    92.5,
-    -109.2,
+    -109,
     93.9,
     -121.6,
     95.3,
@@ -2468,14 +2499,14 @@
    "tipo": "piedra",
    "alto": 0.9,
    "color": "#a58f76",
-   "remate": "piedras",
+   "remate": "nada",
    "porton": "no",
-   "n": "Huertos de poniente: tapia baja de piedra vista en la foto aérea del IGN. Altura estimada por su sombra."
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
   },
   {
    "ref": "huertos de poniente",
    "p": [
-    -107.5,
+    -108.2,
     107.3,
     -117.8,
     108.2
@@ -2483,14 +2514,14 @@
    "tipo": "piedra",
    "alto": 0.9,
    "color": "#a58f76",
-   "remate": "piedras",
+   "remate": "nada",
    "porton": "no",
-   "n": "Huertos de poniente: tapia baja de piedra vista en la foto aérea del IGN. Altura estimada por su sombra."
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
   },
   {
    "ref": "huertos de poniente",
    "p": [
-    -106.7,
+    -107.5,
     114.5,
     -117.3,
     115.9
@@ -2498,29 +2529,29 @@
    "tipo": "piedra",
    "alto": 0.9,
    "color": "#a58f76",
-   "remate": "piedras",
+   "remate": "nada",
    "porton": "no",
-   "n": "Huertos de poniente: tapia baja de piedra vista en la foto aérea del IGN. Altura estimada por su sombra."
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
   },
   {
    "ref": "huertos de poniente",
    "p": [
-    -106.1,
-    120.2,
+    -106.6,
+    120.3,
     -121.6,
     122.6
    ],
    "tipo": "piedra",
    "alto": 0.9,
    "color": "#a58f76",
-   "remate": "piedras",
+   "remate": "nada",
    "porton": "no",
-   "n": "Huertos de poniente: tapia baja de piedra vista en la foto aérea del IGN. Altura estimada por su sombra."
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
   },
   {
    "ref": "huertos de poniente",
    "p": [
-    -103.1,
+    -103.2,
     127.4,
     -90,
     125.8
@@ -2528,14 +2559,14 @@
    "tipo": "piedra",
    "alto": 0.9,
    "color": "#a58f76",
-   "remate": "piedras",
+   "remate": "nada",
    "porton": "no",
-   "n": "Huertos de poniente: tapia baja de piedra vista en la foto aérea del IGN. Altura estimada por su sombra."
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
   },
   {
    "ref": "huertos de poniente",
    "p": [
-    -101.7,
+    -101.4,
     137.1,
     -90,
     135.5
@@ -2543,9 +2574,9 @@
    "tipo": "piedra",
    "alto": 0.9,
    "color": "#a58f76",
-   "remate": "piedras",
+   "remate": "nada",
    "porton": "no",
-   "n": "Huertos de poniente: tapia baja de piedra vista en la foto aérea del IGN. Altura estimada por su sombra."
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
   },
   {
    "ref": "huertos de poniente",
@@ -2558,9 +2589,9 @@
    "tipo": "piedra",
    "alto": 0.9,
    "color": "#a58f76",
-   "remate": "piedras",
+   "remate": "nada",
    "porton": "no",
-   "n": "Huertos de poniente: tapia baja de piedra vista en la foto aérea del IGN. Altura estimada por su sombra."
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
   },
   {
    "ref": "huertos de poniente",
@@ -2573,9 +2604,9 @@
    "tipo": "piedra",
    "alto": 0.9,
    "color": "#a58f76",
-   "remate": "piedras",
+   "remate": "nada",
    "porton": "no",
-   "n": "Huertos de poniente: tapia baja de piedra vista en la foto aérea del IGN. Altura estimada por su sombra."
+   "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
   }
  ],
  "nUne": "Extremos de tapia llevados hasta la pared o la tapia de al lado: x y z del extremo, x y z de llegada. Repasados uno a uno con la foto aérea del IGN.",
