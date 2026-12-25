@@ -119,7 +119,7 @@ export function rematePlaza(id: string, m: Malla, d: Malla, P: Pared, o: { g: (s
   if (id === '1130508WM7013S_part1') {
     const GRIS = '#a3a59f', esquina = Math.abs(P.L - 8.18) < 0.06, plaza = Math.abs(P.L - 9.79) < 0.06;
     // Costado oeste, todo revocado: una ventana alta y estrecha cerca de la esquina y, delante, la tapia que lo une al cobertizo (Street View, 2024)
-    if (Math.abs(P.L - 3.7) < 0.06) { const [X] = P.en(0, 0, 0), ini = X > -113, S = (v: number) => (ini ? v : P.L - v), q: Hueco = { a: S(1.55) - 0.42, b: S(1.55) + 0.42, y0: o.ale - 2.45, y1: o.ale - 0.5 }; o.cortes.push(q);
+    if (Math.abs(P.L - 3.7) < 0.06) { const [X] = P.en(0, 0, 0), ini = X > -113, S = (v: number) => (ini ? v : P.L - v), q: Hueco = { a: S(1.05) - 0.42, b: S(1.05) + 0.42, y0: o.ale - 2.45, y1: o.ale - 0.5 }; o.cortes.push(q);
       ventanaR(m, d, P, q, { carp: '#54483d', pared: CREMA_CS, prof: 0.22, sem: 5, metal: true, alfeizar: '#d9ceae' }); d.con(MAT.plastico, () => P.caja(d, q.a - 0.02, q.b + 0.02, q.y1 - 0.2, q.y1 + 0.02, -0.12, 0.05, '#6f685d'));
       const e = P.en(ini ? 0 : P.L, 0, 0), T: [number, number] = [-116.6, -62.5]; tapiaCosta(m, d, T, [e[0] + 0.02, e[2]], o.g(P.L / 2) - 0.12, 2.25, P); o.segs.push([...T, e[0], e[2]] as unknown as Segmento); }
     if (!esquina && !plaza) return;

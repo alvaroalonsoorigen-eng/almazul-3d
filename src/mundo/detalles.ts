@@ -195,9 +195,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   { const P = frente([-78.7, -62.2], [-74.5, -52.5]); caja(P, 0.3, P.L - 0.1, COTA_GRADA, COTA_GRADA + 0.4, 0, 0.42, '#a0968a', MAT.hormigon);
     // Cada altura es un macizo horizontal, con su frente a plomo, el canto gastado y los dos extremos cerrados hasta el suelo.
     for (let k = 0; k < 3; k++) { const y = COTA_GRADA - k * 0.18, d0 = k ? 1.7 + 0.5 * (k - 1) - 0.06 : 0, d1 = 1.7 + 0.5 * k, c = matiz('#aaa092', azar(k), 0.05).getStyle(), e = 0.025; caja(P, 0, P.L + 0.02, y - 1.6, y - e, d0, d1, c, MAT.hormigon); caja(P, 0, P.L + 0.02, y - e, y, d0, d1 - e, c, MAT.hormigon); m.con(MAT.hormigon, () => m.quad(P.en(0, y - e, d1), P.en(P.L + 0.02, y - e, d1), P.en(P.L + 0.02, y, d1 - e), P.en(0, y, d1 - e), '#bdb4a6', [P.nx, 1, P.nz])); } }
-  // solar junto a la calle del Castillo: la tierra se mete en el asfalto y lo desgasta, sin escalón ni corte recto
-  { const f = parte([[-79.25, -73.4], [-77.6, -74.42], [-76.1, -75.3], [-75.45, -75.45], [-75, -74.9], [-73.95, -72.9]], 0.4).map(({ p: [x, z], u }, k): V3[] => { const w = 0.18 + 0.42 * azar(k * 7 + 3), pto = (d: number, h: number): V3 => { const X = x + u[1] * d, Z = z - u[0] * d; return [X, suelo(X, z - u[0] * d) + h, Z]; }; return [pto(-0.75, 0.02), pto(-0.1, 0.17), pto(0.08, 0.195), pto(w, 0.186)]; });
-    m.con(MAT.tierra, () => { for (let k = 0; k + 1 < f.length; k++) for (let i = 0; i < 3; i++) m.quad(f[k][i], f[k + 1][i], f[k + 1][i + 1], f[k][i + 1], '#a48f76', ARRIBA); }); }
+  // solar junto a la calle del Castillo: el borde de tierra lo remata la lámina de calles.ts, en curva y sin picos
   // Soledad 10: murete con pilares, dos barras granates por tramo y cancela (Catastro y Street View de abril de 2024; trazado, en la foto aérea)
   { const T: [P2, P2, number][] = [[[-31.6, 33.5], [-32.5, 31.55], 2], [[-33.25, 30.55], [-37.1, 25.2], 3]], CR = '#cdb489', GT = '#7e2f2c', pilar = 0.13;
     for (const [a, b, n] of T) { const P = frente(a, b), t = P.L / n, y = (q: number) => { const [x, , z] = P.en(q, 0, 0); return suelo(x, z) + 0.17; }; segs.push([...a, ...b]);
@@ -281,8 +279,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   { const AZUL = '#2f63ad', MAD = '#a9794a', y = (x: number, z: number) => suelo(x, z);
     const junto = (x: number) => x > -101.2; // por el lado del patio de la fuente remata el murete, no un arcén
     firme([[-115.6, -55.5], [-100.3, -56.2], [-100.3, -47.6], [-116, -47.6]], 0.13, MAT.tierra, '#b7a386', 2, junto); firme([[-107.3, -55.4], [-100.6, -55.6], [-100.6, -47.8], [-107.3, -47.8]], 0.2, MAT.asfalto, '#35353a', 1.5, junto);
-    // la plaza sigue hasta el murete del parque, corrido según la ortofoto
-    firme([[-115.85, -58.2], [-100.25, -58.2], [-100.25, -56.1], [-115.5, -55.35], [-115.85, -55.35]], 0.186, MAT.hormigon, '#b3a796', 1.6, (x) => x > -115.9); // por el oeste acaba en el murete, con su arcén
+    // la plaza sigue hasta el murete del parque: va en la lámina de calles.ts (MURETE)
     const l: P2[] = [[-115.5, -55.4], [-102.2, -56]], l2: P2[] = [[-100.2, -57.6], [-100.2, -47.4], [-110, -47.4]];
     for (const t of [l, l2]) { for (let k = 0; k + 1 < t.length; k++) { const P = frente(t[k], t[k + 1]), [mx, , mz] = P.en(P.L / 2, 0, 0); caja(P, 0, P.L, y(mx, mz) - 1.6, y(mx, mz) + 0.42, -0.1, 0.1, '#a59c8e', MAT.hormigon); const n = Math.round(P.L / 1.8), b = y(mx, mz) + 0.42; m.con(MAT.metal, () => { for (let i = 0; i <= n; i++) { const s = (P.L * i) / n; P.caja(m, s - 0.025, s + 0.025, b, b + 0.72, -0.025, 0.025, AZUL); } for (const h of [0.34, 0.7]) P.caja(m, 0, P.L, b + h, b + h + 0.045, -0.022, 0.022, AZUL); }); segs.push([...t[k], ...t[k + 1]]); } }
     // losetas de caucho: juntas cada medio metro largo

@@ -174,7 +174,7 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
       <Detalles pueblo={pueblo} mat={fino} />
       <lineSegments geometry={cables}><lineBasicMaterial color="#2a2623" /></lineSegments>
       <Arboles lista={arboles} suelo={suelo} />
-      <Matas lista={pueblo.matas} />
+      <Matas lista={pueblo.matas} suelo={suelo} />
       <AltaDefinicion datos={datos} />
       <Calidad />
       <Recupera />

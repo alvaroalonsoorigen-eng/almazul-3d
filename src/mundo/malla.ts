@@ -74,6 +74,13 @@ export class Malla {
     }
   }
 
+  /** Triángulo con normal y color por vértice, mirando hacia arriba: la lámina de pavimento. */
+  triSC(a: V3, b: V3, c: V3, ns: [V3, V3, V3], cs: [Color, Color, Color]) {
+    if ((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) < 0) { const t = b; b = c; c = t; ns = [ns[0], ns[2], ns[1]]; cs = [cs[0], cs[2], cs[1]]; }
+    const i = this.n; this.tri(a, b, c, cs[0]);
+    for (let q = 0; q < 3; q++) { const v = ns[q], e = cs[q], l = 127 / (Math.hypot(v[0], v[1], v[2]) || 1), k = (i + q) * 4; this.nor[k] = v[0] * l; this.nor[k + 1] = v[1] * l; this.nor[k + 2] = v[2] * l; this.col[k] = byte(e.r); this.col[k + 1] = byte(e.g); this.col[k + 2] = byte(e.b); }
+  }
+
   quad(a: V3, b: V3, c: V3, d: V3, color: Color | string, hacia?: V3) {
     this.tri(a, b, c, color, hacia);
     this.tri(a, c, d, color, hacia);
