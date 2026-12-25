@@ -21,7 +21,7 @@ export const PUEBLO: {
     { nombre: 'Iglesia de Nuestra Señora de la Blanca', que: 'Torre, pórtico y atrio', x: -49.5, z: 8.5, yaw: -4, pitch: 19 },
     { nombre: 'Centro Social', que: 'Plaza Mayor', x: -96, z: -61, yaw: 57, pitch: 6 },
     { nombre: 'Parque infantil', que: 'Plaza Mayor', x: -92.5, z: -57.5, yaw: 108, pitch: 1 },
-    { nombre: 'Calle las Colmenas, 54', que: 'Casa rosa de dos cuerpos', x: -27.2, z: -186.6, yaw: -112, pitch: 10 },
+    { nombre: 'Calle las Colmenas, 54', que: 'Casa rosa de dos cuerpos', x: -29.2, z: -179.6, yaw: -94, pitch: 6 },
     { nombre: 'Pista deportiva', que: 'Calle las Colmenas', x: -119.5, z: -146, yaw: 75, pitch: 2 },
     { nombre: 'Calle Real', que: 'Hacia la parte alta', x: -19, z: -63, yaw: -68, pitch: 5 },
     { nombre: 'Calle San Pedro', que: 'Casas de piedra', x: 13, z: -18.5, yaw: -58, pitch: 5 },

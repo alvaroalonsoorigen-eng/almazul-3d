@@ -803,7 +803,9 @@ function puertaCasa(m: Malla, P: Pared, s: number, g: number, c: Ctx, arco: bool
   { const d = Math.max(0, 0.1 - h.a) - Math.max(0, h.b - P.L + 0.1); h.a += d; h.b += d; s += d; }
   c.cortes.push(h);
   const rc = c.f.rc ? (c.f.rc === 'piedra' ? SILLAR_CLARO : c.f.rc) : c.piedra && c.f.rc !== '' ? SILLAR_CLARO : '';
-  if (rc) recercado(m, P, h, 0.17, rc, true);
+  // Puerta acristalada de pared a pared (tipo 5): banda pintada a ras, sin resalto que asome por la esquina.
+  if (rc && c.f.pt === 5) m.con(MAT.enfoscado, () => { P.plano(m, Math.max(0.01, h.a - 0.17), h.a, g - 0.1, h.y1 + 0.2, 0.006, rc); P.plano(m, h.b, Math.min(P.L - 0.01, h.b + 0.17), g - 0.1, h.y1 + 0.2, 0.006, rc); P.plano(m, h.a, h.b, h.y1, h.y1 + 0.2, 0.006, rc); });
+  else if (rc) recercado(m, P, h, 0.17, rc, true);
   const tp = c.f.pt ?? (c.f.e === 'mal' ? 1 : k < 0.45 ? 0 : k < 0.62 ? 1 : k < 0.85 ? 2 : 3);
   puertaR(c.mm, m, P, h, tp, c.puerta, rc ? new Color(rc) : c.pared.clone(), P.x + s * 3, c.f.kc, c.f.rv === 'adobe' ? '#7d6248' : undefined);
   const xc = s + (c.rnd('ld') < 0.5 ? -1 : 1) * (w / 2 + 0.42);

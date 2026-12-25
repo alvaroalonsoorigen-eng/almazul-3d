@@ -84,13 +84,22 @@ export function reja(m: Malla, P: Pared, a: number, b: number, y0: number, y1: n
   });
 }
 
+/** Tipo 5: dos hojas de aluminio blanco con sus fijos laterales, cristal alto y zócalo ciego (Carralgarbe 12). */
+function acristalada(m: Malla, P: Pared, a: number, b: number, y0: number, y1: number, d: number, c: C, osc: Color) {
+  const w = b - a, H = y1 - y0, X = [a + 0.05, a + w * 0.2, (a + b) / 2, b - w * 0.2, b - 0.05];
+  for (let k = 0; k < 4; k++) { const q = X[k] + 0.012, r = X[k + 1] - 0.012, e = k % 3 ? 0.07 : 0.045, v = y0 + H * 0.3;
+    m.con(MAT.metal, () => { P.caja(m, q, r, y0 + 0.02, v, d, d + 0.035, c); for (const [s, t, h0, h1] of [[q, q + e, v, y1 - 0.06], [r - e, r, v, y1 - 0.06], [q, r, y1 - 0.13, y1 - 0.06]]) P.caja(m, s, t, h0, h1, d, d + 0.035, c); if (k === 1) P.caja(m, r - 0.05, r - 0.02, y0 + H * 0.46, y0 + H * 0.52, d + 0.035, d + 0.07, osc); });
+    m.con(MAT.vidrio, () => P.plano(m, q + e, r - e, v, y1 - 0.13, d + 0.012, '#3a4146')); }
+}
+
 /** Tipos de puerta: 0 cuarterones de madera, 1 tablas viejas, 2 metálica con vidrio y barrotes, 3 cortina de calle, 4 chapa, como los portones. */
 export function puertaR(mm: Malla, m: Malla, P: Pared, h: Hueco, tipo: number, c: C, pared: C, sem: number, cortina?: string, umbral = '#9b9488') {
   const D = 0.24, { a, b, y0, y1 } = h, w = b - a, H = y1 - y0, osc = tono(c, 0.72), d = -D;
-  const mat = tipo === 2 || tipo === 4 ? MAT.metal : MAT.madera;
+  const mat = tipo === 2 || tipo === 4 || tipo === 5 ? MAT.metal : MAT.madera;
   caja_(mm, P, h, D, pared, c, mat, umbral);
   marcoHoja(m, P, a, b, y0, y1, d + 0.004, 0.06, 0.06, tono(c, 0.85), mat);
-  m.con(mat, () => {
+  if (tipo === 5) acristalada(m, P, a, b, y0, y1, d + 0.004, c, new Color('#55585c'));
+  else m.con(mat, () => {
     if (tipo === 0) {
       const dos = w > 1.15, hojas = dos ? [[a + 0.06, (a + b) / 2], [(a + b) / 2, b - 0.06]] : [[a + 0.06, b - 0.06]];
       for (const [q, r] of hojas) {

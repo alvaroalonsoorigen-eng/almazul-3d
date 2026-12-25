@@ -1,7 +1,8 @@
 import { ShapeUtils, Vector2 } from 'three';
-import { alturaFirme as alturaSuelo, azar, caja, dentro, pares, type Calle, type Datos } from '../datos';
+import { alturaFirme as alturaSuelo, alturaTerreno, azar, caja, dentro, pares, type Calle, type Datos } from '../datos';
 import { PUEBLO } from '../pueblo';
 import { faldon, faldonCerrado } from './bordes';
+import { ATRIO } from './monumentos';
 import { PATIO } from './propio';
 import { Malla, MAT, matiz, type V3 } from './malla';
 
@@ -32,23 +33,24 @@ export function corta(q: P2[], a: number, b: number, c: number): P2[] {
   return o;
 }
 /** Cubre un contorno con triángulos cortados por los mismos planos que el terreno: apoya entero, sin hundirse ni flotar. */
-export function manto(m: Malla, d: Datos, p: number[], huecos: number[][], sobre: number, color: Parameters<Malla['tri']>[3], paso = d.casco.paso) {
+export function manto(m: Malla, d: Datos, p: number[], huecos: number[][], sobre: number, color: Parameters<Malla['tri']>[3], paso = d.casco.paso, alto = (x: number, z: number) => alturaSuelo(d, x, z)) {
   const { x0, z0 } = d.casco, r = pares(p), hs = huecos.map(pares), todos = [...r, ...hs.flat()], V = (q: P2[]) => q.map((v) => new Vector2(...v));
   for (const t of ShapeUtils.triangulateShape(V(r), hs.map(V))) {
     const T = t.map((i) => todos[i]), b = caja(T.flat());
     for (let i = Math.floor((b.x0 - x0) / paso); x0 + i * paso < b.x1; i++) for (let j = Math.floor((b.z0 - z0) / paso); z0 + j * paso < b.z1; j++) {
       const X = x0 + i * paso, Z = z0 + j * paso, D = X + Z + paso, c = corta(corta(corta(corta(T, -1, 0, -X), 1, 0, X + paso), 0, -1, -Z), 0, 1, Z + paso);
-      if (c.length > 2) for (const g of [1, -1]) { const v = corta(c, g, g, g * D).map(([x, z]): V3 => [x, alturaSuelo(d, x, z) + sobre, z]); for (let k = 1; k + 1 < v.length; k++) m.tri(v[0], v[k], v[k + 1], color, [0, 1, 0]); }
+      if (c.length > 2) for (const g of [1, -1]) { const v = corta(c, g, g, g * D).map(([x, z]): V3 => [x, alto(x, z) + sobre, z]); for (let k = 1; k + 1 < v.length; k++) m.tri(v[0], v[k], v[k + 1], color, [0, 1, 0]); }
     }
   }
 }
 
 function mallaFirmes(d: Datos, m: Malla) {
   const casas = d.edificios.map((e) => ({ p: e.p, b: caja(e.p) })), enCasa = (x: number, z: number) => casas.some(({ p, b }) => x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 && dentro(x, z, p));
-  const y = (x: number, z: number) => alturaSuelo(d, x, z);
+  // La calle nunca sube al atrio: con su cota, el asfalto trepaba por el muro en el linde.
+  const atrio = ATRIO.flat(), y = (x: number, z: number) => (dentro(x, z, atrio) ? alturaTerreno(d, x, z) : alturaSuelo(d, x, z));
   const vias = d.calles.filter((c) => !c.plano), enVia = (x: number, z: number) => vias.some((c) => cercaDe(c, x, z, c.ancho / 2 - 0.05));
   for (const f of d.firmes ?? []) {
-    const mat = MAT[f.mat]; m.con(mat, () => manto(m, d, f.p, f.h, COTA_FIRME, matiz(f.color, 0.5, 0)));
+    const mat = MAT[f.mat]; m.con(mat, () => manto(m, d, f.p, f.h, COTA_FIRME, matiz(f.color, 0.5, 0), undefined, y));
     // Canto exterior: solo donde el firme acaba en tierra, no contra una pared ni contra otro firme.
     const seco = (x: number, z: number) => !!firmeEn(d, x, z) || enCasa(x, z) || enVia(x, z) || (x > PATIO.x0 - 0.8 && x < PATIO.x1 + 0.8 && z > PATIO.z0 - 0.8 && z < PATIO.z1 + 0.8);
     for (const r of [f.p, ...f.h]) faldonCerrado(m, pares(r), y, COTA_FIRME, f.color, mat, false, seco, r !== f.p);
