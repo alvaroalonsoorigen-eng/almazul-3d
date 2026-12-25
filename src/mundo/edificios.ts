@@ -40,6 +40,8 @@ type P2 = [number, number];
 /** Tejados de un agua que se ven en la foto del Catastro: hacia dónde suben, dónde está el lado alto, ancho, alto del lado bajo sobre la calle en `en`, y lo que sube. */
 const UN_AGUA: Record<string, { tx: number; tz: number; centro: number; semi: number; en: P2; bajo: number; sube: number } | undefined> = {
   '1329305WM7012N_part1': { tx: 0.9734, tz: -0.229, centro: -0.7, semi: 8.45, en: [0, 18.2], bajo: 2.6, sube: 2.4 },
+  '1230614WM7013S_part1': { tx: 0.725, tz: 0.689, centro: -98.9, semi: 3.75, en: [-62.9, -84], bajo: 1.95, sube: 1.9 },
+  '1231508WM7013S_part1': { tx: 0.9162, tz: -0.4008, centro: -13.1, semi: 7, en: [-94, -167], bajo: 2.6, sube: 1.65 },
   '1329304WM7012N_part1': { tx: 0.9542, tz: -0.2991, centro: 12.38, semi: 7.3, en: [13.6, 14.7], bajo: 3.7, sube: 3.1 },
 };
 
@@ -273,7 +275,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     pintarForja(f.fj); elegirCochera(f.po);
     const t = azar(e.id);
     const rnd = (k: string) => azar(e.id + k);
-    const nave = esNave(e) && !PLAZA[e.id], anchoTeja = plaza?.mixta ? 0.3 : 0.2;
+    const nave = esNave(e) && !PLAZA[e.id] && !e.fachada?.tn, anchoTeja = plaza?.mixta ? 0.3 : 0.2;
     const ruina = (e.estado === 'ruina' && f.e !== '') || f.e === 'ruina'; // e: '' en la ficha = la foto la muestra entera
     const [cx, cz] = centro(ext);
     const dm = detalle(cx, cz);
@@ -501,7 +503,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
           } else if (f.c2 || f.m2) {
             const pu = Math.min(Math.max(yPiso, lu), au), pw = Math.min(Math.max(yPiso, lw), aw);
             banda(u, w, lu, lw, pu, pw, cF, tipo);
-            banda(u, w, pu, pw, au, aw, cA, tipo2);
+            banda(u, w, pu, pw, au, aw, cA, lado?.m ? TIPO[lado.m] ?? tipo2 : tipo2);
           } else { const tl = lado?.m ? TIPO[lado.m] ?? tipo : tipo; banda(u, w, lu, lw, au, aw, cF, tl === 1 || tl === 4 || tl === 5 || tl >= 7 ? tl : tl + qq); }
         }
         m.marco = null;
@@ -604,7 +606,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         const en = (q: number): V3 => { const l = (ini > 0 ? l0 : l1) + ini * q * k.semi, h = k.centro + ld * (1 - q) * k.semi; return [k.tx * h - k.tz * l, ale + sube * q + 0.015, k.tz * h + k.tx * l]; }, n = Math.ceil((k.semi * 1.45) / 0.36);
         for (let i = -2; i < n; i++) { const a = en(i / n), b = en((i + 1.18) / n); if (dentro(a[0], a[2], anc)) teja(dm, a, b, 0.12, tj.copy(cTeja).multiplyScalar(0.85 + azar(i * 7 + ini + ld * 3) * 0.3), 5); }
       } });
-      if (!ruina && rnd('ant') < 0.4) antena(dm, px + k.tx * 0.5, ale + sube, pz + k.tz * 0.5, rnd('an'));
+      if (!ruina && !f.tn && rnd('ant') < 0.4) antena(dm, px + k.tx * 0.5, ale + sube, pz + k.tz * 0.5, rnd('an'));
     }
   });
   // Los detalles de los monumentos van en la malla general para que la torre se vea desde lejos.
@@ -803,7 +805,7 @@ function puertaCasa(m: Malla, P: Pared, s: number, g: number, c: Ctx, arco: bool
   const rc = c.f.rc ? (c.f.rc === 'piedra' ? SILLAR_CLARO : c.f.rc) : c.piedra && c.f.rc !== '' ? SILLAR_CLARO : '';
   if (rc) recercado(m, P, h, 0.17, rc, true);
   const tp = c.f.pt ?? (c.f.e === 'mal' ? 1 : k < 0.45 ? 0 : k < 0.62 ? 1 : k < 0.85 ? 2 : 3);
-  puertaR(c.mm, m, P, h, tp, c.puerta, rc ? new Color(rc) : c.pared.clone(), P.x + s * 3, c.f.kc);
+  puertaR(c.mm, m, P, h, tp, c.puerta, rc ? new Color(rc) : c.pared.clone(), P.x + s * 3, c.f.kc, c.f.rv === 'adobe' ? '#7d6248' : undefined);
   const xc = s + (c.rnd('ld') < 0.5 ? -1 : 1) * (w / 2 + 0.42);
   c.cont.push([xc, g + 1.35]);
 }

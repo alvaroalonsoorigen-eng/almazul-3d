@@ -85,10 +85,10 @@ export function reja(m: Malla, P: Pared, a: number, b: number, y0: number, y1: n
 }
 
 /** Tipos de puerta: 0 cuarterones de madera, 1 tablas viejas, 2 metálica con vidrio y barrotes, 3 cortina de calle, 4 chapa, como los portones. */
-export function puertaR(mm: Malla, m: Malla, P: Pared, h: Hueco, tipo: number, c: C, pared: C, sem: number, cortina?: string) {
+export function puertaR(mm: Malla, m: Malla, P: Pared, h: Hueco, tipo: number, c: C, pared: C, sem: number, cortina?: string, umbral = '#9b9488') {
   const D = 0.24, { a, b, y0, y1 } = h, w = b - a, H = y1 - y0, osc = tono(c, 0.72), d = -D;
   const mat = tipo === 2 || tipo === 4 ? MAT.metal : MAT.madera;
-  caja_(mm, P, h, D, pared, c, mat, '#9b9488');
+  caja_(mm, P, h, D, pared, c, mat, umbral);
   marcoHoja(m, P, a, b, y0, y1, d + 0.004, 0.06, 0.06, tono(c, 0.85), mat);
   m.con(mat, () => {
     if (tipo === 0) {
@@ -127,7 +127,7 @@ export function puertaR(mm: Malla, m: Malla, P: Pared, h: Hueco, tipo: number, c
     for (let i = 0; i < n; i++) { const s = a + 0.02 + (i * (w - 0.04)) / n, q = i % 2 ? 0.02 : 0; P.caja(m, s, s + (w - 0.04) / n, y0 + 0.06, y1 - 0.03, -0.07 + q, -0.05 + q, matiz(cc, azar(sem + i), 0.12)); }
   });
   m.con(MAT.metal, () => { const s = b - 0.13; P.caja(m, s - 0.02, s + 0.02, y0 + H * 0.45, y0 + H * 0.52, d + 0.03, d + 0.045, '#8c7a4a'); P.caja(m, s - 0.06, s + 0.01, y0 + H * 0.49, y0 + H * 0.505, d + 0.06, d + 0.08, '#8c7a4a'); });
-  m.con(MAT.piedra, () => P.caja(m, a - 0.02, b + 0.02, y0 - 0.2, y0 + 0.02, -D, 0.05, '#a39c90'));
+  m.con(MAT.piedra, () => P.caja(m, a - 0.02, b + 0.02, y0 - (umbral === '#9b9488' ? 0.2 : 0.1), y0 + 0.02, -D, 0.05, umbral === '#9b9488' ? '#a39c90' : umbral));
 }
 
 /** Cochera de la ficha: persiana enrollable de lamas o basculante de chapa con nervios verticales. */

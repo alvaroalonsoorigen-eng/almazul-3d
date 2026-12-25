@@ -18,7 +18,7 @@ export type Fachada = {
   cb?: number; no?: number; gi?: number; cu?: number; bu?: number[]; at?: number; vu?: number; pd?: number;
   /** pl: 1 si la cubierta es de placa ondulada; ej: 1 si la nave respeta el caballete de «eje». */
   /** az: terraza transitable en vez de tejado, con el color de su barandilla. kg: color del portón si no es el de las ventanas. */
-  kg?: string; az?: string; pl?: number; ej?: number; ac?: number; ub?: number; fj?: string; sol?: number[][]; kc?: string; otras?: { frente: number[]; h: string; c?: string; m?: string }[];
+  /** Nave o pajar con tejado de teja. */ tn?: number; kg?: string; az?: string; pl?: number; ej?: number; ac?: number; ub?: number; fj?: string; sol?: number[][]; kc?: string; otras?: { frente: number[]; h: string; c?: string; m?: string }[];
 };
 export type Calle = { id: number; tipo: string; nombre?: string; ancho: number; firme?: string; p: number[];
   /** 1 si su suelo lo dibujan las piezas de `firmes` y no la franja alrededor del eje. */

@@ -204,6 +204,8 @@ const AGUA: Record<string, [number, string, number[]][]> = {
   '1329404WM7012N_part4': [[10.29, '#e0dfd9', [0.35, 10.1]]],
   '1330701WM7013S_part2': [[12.88, '#3a2f2c', [0.12, 9.1]]],
   '1330507WM7013S_part1': [[7.39, '#b9bab6', [0.12]]],
+  '1331103WM7013S_part2': [[8.3, '#3a2f2c', []]],
+  '1331102WM7013S_part1': [[5.1, '#3a2f2c', []]],
   '1330519WM7013S_part1': [[9.97, '#dcd8cc', [0.12]]],
 };
 function canalon(d: Malla, P: Pared, o: Obra, c: string, us: number[]) {
@@ -212,7 +214,18 @@ function canalon(d: Malla, P: Pared, o: Obra, c: string, us: number[]) {
   for (const u of us) { const s = P.L - u; bajante(d, P, s, o.g(s) + 0.06, ye - 0.3, c); d.con(MAT.plastico, () => barra(d, P, [u, 0.065, ye - 0.33], [u, v + 0.06, ye + 0.03], 0.042, c)); }
 }
 
-const OBRAS: Record<string, ((m: Malla, d: Malla, P: Pared, o: Obra) => void) | undefined> = { '1330105WM7013S_part1': molduras22, '1330104WM7013S_part2': molduras20 };
+/** Carralgarbe 4: a la izquierda falta el revoco y asoma el adobe, con el borde roto (foto del Catastro; tamaño estimado). */
+function desconchon4(_m: Malla, d: Malla, P: Pared, o: Obra) {
+  if (Math.abs(P.L - 11.28) > 0.12) return;
+  const g = o.g(P.L - 1.5), n = 48, y0 = g + 1.35, y1 = Math.min(g + 4.45, o.ale - 0.05), C = '#b8764f', antes = d.marco, A = P.en(P.L, 0, 0);
+  const u = (i: number) => { const t = i / n; return Math.max(0.3, 3.3 - 0.9 * t * t + 0.15 * Math.sin(t * 8) + 0.07 * Math.sin(t * 21 + 1) + 0.05 * (azar(i * 7 + 3) - 0.5) - 1.1 * Math.max(0, 1 - t * 9) ** 2); }, y = (i: number) => y0 + ((y1 - y0) * i) / n;
+  d.marco = { ox: A[0], oz: A[2], ux: -P.ux, uz: -P.uz, tipo: 47, L: P.L };
+  for (let i = 0; i < n; i++) d.quad(P.en(P.L - 0.02, y(i), 0.008), P.en(P.L - u(i), y(i), 0.008), P.en(P.L - u(i + 1), y(i + 1), 0.008), P.en(P.L - 0.02, y(i + 1), 0.008), C, [P.nx, 0, P.nz]);
+  d.marco = antes;
+  pano(d, P, [P.L - 0.72, 0.008], [P.L - 0.03, 0.008], g - 0.1, g + 2.35, 47, C, [0, 1]);
+}
+
+const OBRAS: Record<string, ((m: Malla, d: Malla, P: Pared, o: Obra) => void) | undefined> = { '1330105WM7013S_part1': molduras22, '1330104WM7013S_part2': molduras20, '1229403WM7012N_part2': desconchon4 };
 export function piezas(id: string, m: Malla, d: Malla, P: Pared, o: Obra) {
   (OBRAS[id] ?? OBRAS2[id])?.(m, d, P, o);
   for (const [l, c, us] of AGUA[id] ?? []) if (Math.abs(P.L - l) < 0.12) canalon(d, P, o, c, us);

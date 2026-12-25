@@ -28,7 +28,7 @@ function escalera(m: Malla, d: Malla, P: Pared, o: Obra, e: Escalera) {
 }
 const ESCALERAS: Record<string, Escalera[]> = {
   '1330701WM7013S_part2': [{ L: 12.88, u0: 4.85, u1: 6.0, V: 0.95, alto: 0.5, n: 2, a: 'izq', baranda: 0.88 }],
-  '1230614WM7013S_part1': [{ L: 5.52, u0: 2.35, u1: 3.4, V: 0.85, alto: 0.95, n: 4, a: 'izq', h: 0.24, c: '#8d867c' }],
+  '1230614WM7013S_part1': [{ L: 2.28, u0: 1.05, u1: 2.24, V: 0.85, alto: 0.95, n: 4, a: 'izq', h: 0.24, c: '#8d867c' }],
   '1229402WM7013S_part1': [{ L: 9.74, u0: 3.75, u1: 5.4, V: 0.3, alto: 0.3, n: 2, a: 'frente', h: 0.24 }],
   '1328901WM7012N_part1': [{ L: 10.22, u0: 3.75, u1: 5.85, V: 0.45, alto: 0.32, n: 2, a: 'frente', h: 0.28, c: '#8b8a85' }],
   '1230608WM7013S_part1': [{ L: 12.27, u0: 3.45, u1: 5.4, V: 0.3, alto: 0.16, n: 1, a: 'frente', h: 0.3 }],

@@ -5,6 +5,7 @@ import { anotaCable, faldonCerrado } from './bordes';
 import { Color, ShapeUtils, Vector2 } from 'three';
 import { azar } from '../datos';
 import { MAT, matiz, type Malla, type V3 } from './malla';
+import { pano } from './casas';
 import { bajante } from './carpinteria';
 import { arbusto, hojas, poste } from './piezas';
 import { Pared } from './pared';
@@ -305,10 +306,12 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   // ==================== frontón ====================
   { const F: P2[] = [[-35.8, 8.9], [-27.3, 5.4], [-24.5, 14.1], [-21.1, 22.3], [-30.2, 24.15], [-32.3, 20.4]]; firme([[-36, 8.8], [-32, 20.4], [-34.9, 19.2]], 0.175, MAT.hormigon, '#a0998c', 1.8, () => true); firme(F, 0.18, MAT.hormigon, '#a0998c', 1.8, (x, z) => z < 9.6 || (x < -33.4 && z < 19));
     // raya azul de falta, a 16 m del frontis (foto del Catastro)
-    cinta([[-30.6, 23.6], [-21.9, 20.6]], 0.07, 0.195, MAT.enfoscado, '#4f7bb0', 1, 0.02);
+    cinta([[-30.6, 23.6], [-22.68, 20.87]], 0.07, 0.195, MAT.enfoscado, '#4f7bb0', 1, 0.02);
     // poyo de piedra en dos tramos y barandilla azul de aspas con su roseta
     { const P = frente([-24.3, 15], [-20.9, 23.7]), b = suelo(-22.6, 19.4) + FIRME, n = 5, Z = '#2f63b0'; segs.push([-24.3, 15, -20.9, 23.7]);
       m.marco = { ox: P.x, oz: P.z, ux: P.ux, uz: P.uz, tipo: 2, L: P.L }; caja(P, 0, P.L, b - 0.9, b + 0.62, 0, 0.55, '#a89a86', MAT.piedra); caja(P, 0, P.L, b - 0.9, b + 0.3, -0.5, 0, '#a19380', MAT.piedra); m.marco = null;
+      // testeros del poyo con su propio aparejo: con el del frente, la piedra salía estirada
+      for (const [u, g] of [[-0.004, -1], [P.L + 0.004, 1]]) { pano(m, P, [u, 0], [u, 0.55], b - 0.9, b + 0.565, 2, '#a89a86', [g, 0]); pano(m, P, [u, -0.5], [u, 0], b - 0.9, b + 0.245, 2, '#a19380', [g, 0]); }
       // losas de coronación, sueltas y con su junta
       for (const [h, z0, z1, n_] of [[0.62, -0.03, 0.58, 9], [0.3, -0.53, 0, 11]]) for (let k = 0; k < n_; k++) caja(P, (P.L * k) / n_ + 0.006, (P.L * (k + 1)) / n_ - 0.006, b + h - 0.05, b + h + 0.012 + 0.006 * azar(k * 3 + n_), z0 - 0.015 * azar(k), z1, matiz('#a99f8e', azar(k * 7 + n_), 0.12).getStyle(), MAT.hormigon);
       m.con(MAT.metal, () => { const y0 = b + 0.62; for (let i = 0; i <= n; i++) { const q = (P.L * i) / n; P.caja(m, q - 0.022, q + 0.022, y0, y0 + 0.95, 0.24, 0.284, Z); }
