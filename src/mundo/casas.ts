@@ -5,7 +5,6 @@ import { azar } from '../datos';
 import { bajante, portonR, puertaR, recercado, ventanaR, type Hueco } from './carpinteria';
 import { Malla, MAT, matiz, type V3 } from './malla';
 import type { Pared } from './pared';
-import { hojas } from './piezas';
 import type { Segmento } from './edificios';
 import { OBRAS2 } from './casas2';
 
@@ -118,7 +117,7 @@ function arco(m: Malla, P: Pared, uc: number, w: number, y0: number, y1: number,
   m.con(MAT.piedra, () => { for (let k = 0; k < n; k++) { const a = (k / n) * Math.PI, b = ((k + 1) / n) * Math.PI, q = (a + b) / 2; m.quad(p(a), p(b), p(b, -0.3), p(a, -0.3), c, [-P.ux * Math.cos(q), -Math.sin(q), -P.uz * Math.cos(q)]); } });
 }
 
-/** Real 30: tres plantas de sillar, porche de dos arcos, cochera negra con montante de barrotes y terraza cubierta con macetas (Catastro). */
+/** Real 30: tres plantas de sillar, porche de dos arcos, cochera negra con montante de barrotes y terraza cubierta (Catastro). */
 export function real30(m: Malla, d: Malla, P: Pared, _g: number, ale: number, cortes: Hueco[], c: string, gs: (s: number) => number) {
   const L = P.L, S = (u: number) => L - u, H = (u0: number, u1: number, y0: number, y1: number): Hueco => ({ a: S(u1), b: S(u0), y0, y1 }), k = (ale - gs(S(5))) / 10.4, g = gs(S(5));
   const Y = (y: number) => g + y * k, F = 1.7, PER = '#c9a48c', yp = Math.max(gs(S(0.3)), gs(S(4))) + 0.3;
@@ -154,12 +153,7 @@ export function real30(m: Malla, d: Malla, P: Pared, _g: number, ale: number, co
   // Ventanas con persiana y recercado de sillar claro.
   const fila = (y0: number, y1: number, us: P2[]) => { for (const [a, b] of us) { const h = H(a, b, Y(y0), Y(y1)); cortes.push(h); recercado(d, P, h, 0.13, '#dcc9a0', false, 0.02, MAT.piedra); ventanaR(m, d, P, h, { persiana: y0 > 8 ? 0.95 : 0.6, colorPersiana: PER, carp: '#6a4028', pared: c, prof: 0.2, sem: a * 3 + y0, alfeizar: '#d8c69e' }); } };
   fila(5.55, 6.85, [[0.87, 2.15], [2.64, 4.08], [5.75, 6.95], [7.75, 9.0]]); fila(8.55, 9.75, [[1.12, 2.32], [2.81, 4.07], [5.9, 7.1], [7.51, 8.71]]);
-  // Macetas de la terraza y del pie, y petunias bajo las ventanas de la izquierda, tal como salen en la foto.
-  const verdes = ['#3f5a2c', '#54723a', '#6b8748'], rojas = ['#b8322c', '#cf4a3a', '#54723a'], lilas = ['#b0398f', '#c958aa', '#8f2f78', '#54723a'];
-  const maceta = (u: number, q: number, y: number, r: number, t: string[]) => { const [x, , z] = P.en(S(u), y, q); d.con(MAT.barro, () => P.caja(d, S(u) - r, S(u) + r, y, y + r * 1.6, q - r, q + r, '#a5583f')); d.con(MAT.hoja, () => hojas(d, 26, u * 17 + q, 0.13, t, (a, b) => { const w = a * 6.283, s = b * 1.5 - 0.4, h = Math.sqrt(Math.max(0, 1 - s * s)); return { p: [x + Math.cos(w) * h * r * 1.6, y + r * 2.6 + s * r * 1.6, z + Math.sin(w) * h * r * 1.6], n: [Math.cos(w) * h, s, Math.sin(w) * h] }; })); };
-  for (let i = 0; i < 13; i++) maceta(T0 + 0.35 + i * 0.41, V - 0.3, yt + 0.3, 0.1, azar(i * 3.1) < 0.6 ? rojas : verdes);
-  for (const [a, b] of [[0.8, 2.2], [2.6, 4.1]]) d.con(MAT.hoja, () => hojas(d, 150, a * 31, 0.12, lilas, (i, j) => ({ p: P.en(S(a + (b - a) * i), Y(5.5) - 0.1 + j * 0.4 - 0.25, 0.1 + 0.14 * Math.sin(i * 9 + j * 5)), n: [P.nx, 0.4, P.nz] })));
-  for (const [u, q] of [[0.35, 0.75], [2.1, 0.75], [4.2, 0.75]]) maceta(u, q, gs(S(u)) + 0.02, 0.16, verdes);
+  // Sin macetas ni petunias: salían en la foto antigua del Catastro, pero en Street View (abril de 2024) ya no están.
 }
 
 /** Abanico en relieve: medio círculo con gajos alternos. */

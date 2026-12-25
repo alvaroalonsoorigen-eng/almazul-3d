@@ -1,5 +1,6 @@
 /** Piezas sueltas de las afueras y de los solares: silos de la granja del oeste y montones de tierra o escombro.
  *  Silos: Street View de 2024 desde el camino (tres cámaras) y foto aérea del IGN. Diámetros medidos en la aérea; alturas, por el ángulo en la foto. */
+import { Color } from 'three';
 import { azar } from '../datos';
 import type { Segmento } from './edificios';
 import { MAT, matiz, type Malla, type V3 } from './malla';
@@ -63,13 +64,17 @@ const MONTONES: [number, number, number, number, number, number, string][] = [
   [34.4, 87.2, 2, 0.9, -0.25, 1.9, '#a99c8c'], // piedra apilada del corral de la nave, al sur
   [-38, 42.6, 1.1, 0.6, 0.2, 1.1, '#bdb8ae'], [-32.2, 42.8, 1.2, 0.5, 0.5, 1.5, '#b3aa9c'], [-33.4, 37.6, 1.3, 0.55, 1.1, 1.3, '#aea596'], // escombro del corral de 1229407
 ];
+const PIE = new Color('#a48f76');
 function monton(m: Malla, suelo: Suelo, [x, z, r, h, g, l, c]: (typeof MONTONES)[number]) {
-  const n = 12, k = 4, u = [Math.cos(g), Math.sin(g)];
+  // El montón claro de Hospital y Colmenas se funde con el solar: más caras y el pie del color del suelo.
+  const fino = x === 9.5, n = fino ? 30 : 12, k = fino ? 7 : 4, u = [Math.cos(g), Math.sin(g)];
   const p = (i: number, j: number): V3 => {
-    const a = ((i % n) / n) * 6.2832, t = j / k, q = r * t * (0.86 + 0.28 * azar(x * 3 + (i % n) * 1.7)), s = Math.cos(a) * q * l, w = Math.sin(a) * q, X = x + u[0] * s - u[1] * w, Z = z + u[1] * s + u[0] * w;
-    return [X, suelo(X, Z) + (j === k ? -0.03 : h * Math.pow(Math.cos((t * Math.PI) / 2), 1.3) * (0.82 + 0.36 * azar(x + (j ? i % n : 0) * 5.3 + j * 2.9))), Z];
+    const a = ((i % n) / n) * 6.2832, t = j / k, q = r * t * (fino ? 0.98 + 0.09 * Math.sin(a * 2 + 1) + 0.05 * Math.sin(a * 5) : 0.86 + 0.28 * azar(x * 3 + (i % n) * 1.7)), s = Math.cos(a) * q * l, w = Math.sin(a) * q, X = x + u[0] * s - u[1] * w, Z = z + u[1] * s + u[0] * w;
+    return [X, suelo(X, Z) + (j === k ? -0.03 : h * Math.pow(Math.cos((t * Math.PI) / 2), 1.3) * (fino ? 0.95 + 0.08 * Math.sin(a * 3 + j) * t : 0.82 + 0.36 * azar(x + (j ? i % n : 0) * 5.3 + j * 2.9))), Z];
   };
-  m.con(MAT.tierra, () => { for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) m.quad(p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1), matiz(c, azar(i * 7 + j * 3 + x), 0.09), [0, 1, 0]); });
+  const giro = m.giro; if (fino) m.giro = 0.14;
+  m.con(fino ? MAT.parcela : MAT.tierra, () => { for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) m.quad(p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1), fino ? new Color('#b39c80').lerp(PIE, (j + 0.5) / k) : matiz(c, azar(i * 7 + j * 3 + x), 0.09), [0, 1, 0]); });
+  m.giro = giro;
   m.con(MAT.piedra, () => { for (let i = 0; i < 16; i++) {
     const a = azar(x + i * 3.1) * 6.2832, q = r * (0.15 + 0.8 * azar(z + i * 1.9)), s = Math.cos(a) * q * l, w = Math.sin(a) * q, X = x + u[0] * s - u[1] * w, Z = z + u[1] * s + u[0] * w, e = 0.06 + 0.13 * azar(i * 11 + x), t = Math.min(1, q / r), y = suelo(X, Z) + h * Math.pow(Math.max(0, Math.cos((t * Math.PI) / 2)), 1.3) * 0.9;
     prisma(m, X, Z, Math.cos(a * 2), Math.sin(a * 2), e * 1.5, e, y - 0.08, y + e * 0.55, matiz('#9d9488', azar(i + z), 0.2));

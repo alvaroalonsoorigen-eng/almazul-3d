@@ -3,6 +3,7 @@ import { PUEBLO } from '../pueblo';
 import { useFrame, useThree } from '@react-three/fiber';
 import { BackSide, BufferGeometry, Color, Float32BufferAttribute, type DirectionalLight, Group, type Material, Mesh as MeshCls, type Mesh, MeshStandardMaterial, PMREMGenerator, Scene, ShaderMaterial, SphereGeometry, type Texture, Vector3 } from 'three';
 import { alturaSuelo, caja, dentro, type Datos } from '../datos';
+import { recargaAqui } from '../version';
 import { LUGARES, TACTIL, URL_, entrada, getUi } from '../entrada';
 import { Paredes } from './colision';
 import { Arboles } from './verde/Arboles';
@@ -229,9 +230,7 @@ function Recupera() {
   useEffect(() => {
     const c = gl.domElement, vuelve = (e: Event) => {
       e.stopImmediatePropagation();
-      const u = new URL(location.href);
-      if (getUi().dentro) { const g = (r: number) => ((r * 180) / Math.PI).toFixed(1); u.searchParams.set('pos', `${entrada.x.toFixed(2)},${entrada.z.toFixed(2)},0`); u.searchParams.set('yaw', g(entrada.yaw)); u.searchParams.set('pitch', g(entrada.pitch)); u.searchParams.set('go', '1'); }
-      location.replace(u);
+      recargaAqui();
     };
     c.addEventListener('webglcontextrestored', vuelve, true);
     return () => c.removeEventListener('webglcontextrestored', vuelve, true);

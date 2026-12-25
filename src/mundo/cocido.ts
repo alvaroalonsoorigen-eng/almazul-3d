@@ -4,6 +4,7 @@ import { alturaSuelo, registrarSuelo, type Datos } from '../datos';
 import type { Listas } from './codec';
 import { abre, type Abierto, type Ficha, type Zona } from './abre';
 import { avance, baja } from '../baja';
+import { siHayVersionNueva } from '../version';
 import SELLO from './sello.json';
 import Trabajador from './celda.worker?worker&inline';
 
@@ -14,7 +15,8 @@ export type Pueblo = { datos: Datos; mallas: Pieza[]; segs: Float32Array; cables
 
 let hilo: Worker | null = null, sinHilo = false;
 const esperan = new Map<string, { ok: (q: Abierto) => void; mal: (e: Error) => void; avisa?: (parte: number) => void }>();
-async function pide(n: string, avisa?: (parte: number) => void): Promise<Abierto> {
+const pide = (n: string, avisa?: (parte: number) => void) => trae(n, avisa).catch((e) => { void siHayVersionNueva(e); throw e; });
+async function trae(n: string, avisa?: (parte: number) => void): Promise<Abierto> {
   const dentro = document.getElementById('coc-' + n.replace(/\W/g, '-'))?.textContent, url = new URL(`${import.meta.env.BASE_URL}cocido/${n}`, location.href).href;
   // En el archivo de doble clic los trozos van dentro de la página y se leen aquí mismo; también si el navegador no deja abrir el hilo.
   if (dentro) return abre(await baja('data:application/octet-stream;base64,' + dentro));

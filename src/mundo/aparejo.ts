@@ -412,7 +412,7 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   else if (m == 13) { s.rug = 0.95; s.c *= 0.88 + 0.2 * sin(plano.x * 55.); return s; }
   else if (m == 16 || m == 17) {
     // Lamas: perfil curvo y ranura oscura, sin gastar geometría.
-    float paso = m == 16 ? 0.052 : 0.085, y = w.y / paso, f1 = fract(y), nit = smoothstep(0.7, 0.2, fwidth(y));
+    float paso = m == 16 ? 0.052 : 0.085, y = w.y / paso, f1 = fract(y), nit = m == 16 ? smoothstep(0.7, 0.2, fwidth(y)) : smoothstep(0.32, 0.12, fwidth(y)); // cocheras: las lamas se borran antes de hacer aguas
     s.c *= mix(0.9, (0.55 + 0.5 * smoothstep(0.02, 0.22, f1)) * (0.94 + 0.1 * f1), nit);
     s.c *= 0.95 + 0.07 * ruido(vec2(plano.x * 0.7, floor(y)));
     s.uv = vec2(plano.x, y); s.rel = vec3(0.5, 0.5 + 0.38 * (f1 - 0.45) * 1.4, 0.5); s.fuerza = nit; s.rug = 0.5; return s;

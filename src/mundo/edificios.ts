@@ -571,7 +571,12 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
       dm.con(MAT.barro, () => {
         // Canal entre cobijas: cierra el hueco por el que se veía el cielo en picos.
         if (cae) { const o = 0.02, h0 = alto(p[0], p[1]), h1 = alto(q[0], q[1]); dm.quad([p[0] - nx * o, h0 - 0.01, p[1] - nz * o], [q[0] - nx * o, h1 - 0.01, q[1] - nz * o], [q[0] - nx * o, h1 + 0.062, q[1] - nz * o], [p[0] - nx * o, h0 + 0.062, p[1] - nz * o], tj.copy(cTeja).multiplyScalar(0.5), [nx, 0, nz]); }
-        if (cae) for (let sv = 0.1; sv < lon; sv += anchoTeja) {
+        // Lado alto de un tejado de una sola agua: la fila de tejas va tumbada a lo largo del borde, como un caballete; de través quedaban de pie, en peine.
+        const xm = (p[0] + q[0]) / 2, zm = (p[1] + q[1]) / 2, cima = cae && alto(xm - nx * 0.5, zm - nz * 0.5) < alto(xm, zm) - 0.03;
+        if (cima) for (let sv = 0; sv < lon - 0.05; sv += 0.36) {
+          const e = (s: number, h: number): V3 => { const t = Math.min(lon, s), x = p[0] + vx * t - nx * 0.07, z = p[1] + vz * t - nz * 0.07; return [x, alto(x, z) + h, z]; };
+          teja(dm, e(sv, 0.045), e(sv + 0.42, 0.025), 0.13, tj.copy(cTeja).multiplyScalar(0.8 + azar(a * 3 + sv) * 0.4), 5);
+        } else if (cae) for (let sv = 0.1; sv < lon; sv += anchoTeja) {
           const x = p[0] + vx * sv, z = p[1] + vz * sv, r = azar(e.id + a + sv), y = alto(x, z), dn = -(alto(x + nx, z + nz) - alto(x, z));
           teja(dm, [x + nx * (0.05 + r * 0.03), y - dn * 0.05 + 0.015, z + nz * (0.05 + r * 0.03)], [x - nx * 0.5, y + dn * 0.5 + 0.03, z - nz * 0.5], anchoTeja * 0.4, tj.copy(cTeja).multiplyScalar(0.8 + r * 0.45));
         } else for (let sv = 0.2; sv < lon; sv += 0.38) {

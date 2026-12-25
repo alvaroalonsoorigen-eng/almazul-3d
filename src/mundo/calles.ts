@@ -79,6 +79,8 @@ function mallaFirmes(d: Datos, m: Malla, rayas: ((l: Lamina) => void)[]) {
 const alejado = ([x, z]: P2) => Math.hypot(x, z) > 450 && LUGARES.every((l) => Math.hypot(l.x - x, l.z - z) > 150);
 const ENLOSADA = /^$x/;
 
+/** Tierra clara junto al garaje de la calle Real, sin parcela apuntada: el arcén salía en una tira oscura. */
+const ORILLA_GARAJE: [string, number, number] = ['#c4ae90', MAT.parcela, 0];
 export function mallaCalles(d: Datos): Malla {
   const m = new Malla(); limpia('calles'); limpia('ejes');
   const carreteras = d.calles.filter((c) => c.tipo === 'primary' || c.tipo === 'tertiary');
@@ -201,7 +203,7 @@ export function mallaCalles(d: Datos): Malla {
     }
   }
   // En una parcela la lámina no avanza por su cuenta: cierra la rendija que la separa de la calle, sin comerse su suelo.
-  const L = new Lamina(d, { duro: COTA_FIRME, tierra: 0.09, y: yFirme, veda: (x, z) => { const o = orillaEn(d, x, z); return !!o && o[1] !== MAT.hormigon; }, orilla: (x, z) => orillaEn(d, x, z), abierta: esMonumento });
+  const L = new Lamina(d, { duro: COTA_FIRME, tierra: 0.09, y: yFirme, veda: (x, z) => { const o = orillaEn(d, x, z); return !!o && o[1] !== MAT.hormigon; }, orilla: (x, z) => orillaEn(d, x, z) ?? (Math.hypot(x + 79.5, z + 78.5) < 4.5 ? ORILLA_GARAJE : null), abierta: esMonumento });
   L.pinta(m); for (const f of rayas) f(L);
   return m;
 }
