@@ -4,7 +4,7 @@
  "descripcion": "Qué ver en Almazul, en el Campo de Gómara (Soria): iglesia de Nuestra Señora de la Blanca, ermita de la Soledad, fiestas, cómo llegar y paseo en 3D.",
  "entradilla": "Almazul es un pueblo del Campo de Gómara, al este de la provincia de Soria. Está a 981 metros de altitud, sobre una ladera suave que riega el río Henar. Estos son sus lugares principales. Casi todos tienen un enlace que te deja delante, en el paseo en 3D, desde el móvil o el ordenador.",
  "lugares": [
-  {"id": "iglesia-de-nuestra-senora-de-la-blanca", "h": "Iglesia de Nuestra Señora de la Blanca", "pos": "-49.5,8.5,0&yaw=-4&pitch=19", "alt": "Iglesia de Nuestra Señora de la Blanca de Almazul, con su torre y el pórtico de tres arcos, recreada en 3D", "tipo": "Church",
+  {"id": "iglesia-de-nuestra-senora-de-la-blanca", "h": "Iglesia de Nuestra Señora de la Blanca", "pos": "-46,0,0&yaw=5&pitch=20", "alt": "Iglesia de Nuestra Señora de la Blanca de Almazul, con su torre y el pórtico de tres arcos, recreada en 3D", "tipo": "Church",
    "t": ["La iglesia parroquial es del siglo XVI. Tiene una sola nave, tres capillas laterales y un pórtico de tres arcos, con el del centro más alto que los otros dos.", "Dentro, lo más destacado es el retablo mayor, con tablas pintadas del siglo XVI sobre la infancia de Jesús. En el centro está la Virgen de la Blanca, patrona del pueblo."]},
   {"id": "ayuntamiento-y-plaza-mayor", "h": "Ayuntamiento y plaza Mayor", "pos": "-97.5,-66,0&yaw=-62&pitch=9", "alt": "Ayuntamiento de Almazul, con su arco de paso y el balcón corrido, en 3D", "tipo": "CityHall",
    "t": ["El Ayuntamiento se reconoce por el arco que atraviesa el edificio y comunica la plaza Mayor con la calle del Castillo. En el siglo XIX también albergaba la cárcel."]},

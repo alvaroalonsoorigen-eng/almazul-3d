@@ -87,5 +87,9 @@ for q in trozos(junto.buffer(.35, join_style=2).buffer(-.35, join_style=2).diffe
     t = max(suelos, key=lambda s: limite(s[1], q) if s[1].distance(q) < .1 else 0)
     if limite(junto, q) < .6 * q.length: continue
     cose.append({'t': t[0], 'p': [round(v, 2) for x in list(q.buffer(.012, join_style=2).simplify(.02).exterior.coords)[:-1] for v in x]})
+# Franjas entre una parcela y el firme leídas en la foto aérea (`cosePie`): toman el suelo de la parcela, sin cuña de otro color.
+for f in CORTE.get('cosePie', []):
+    for q in trozos(Polygon(f['p']).buffer(0).difference(junto).difference(pisado)):
+        if q.area > .05: cose.append({'t': f['t'], 'p': [round(v, 2) for x in list(q.buffer(.012, join_style=2).simplify(.02).exterior.coords)[:-1] for v in x]})
 json.dump(cose, open(R + '/scripts/costuras.json', 'w'), separators=(',', ':'))
 print(len(cose), 'costuras entre parcelas')

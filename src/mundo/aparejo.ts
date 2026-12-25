@@ -182,14 +182,16 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
       // Ladrillo cara vista: soga de 24 cm y tendel oscuro rehundido.
       float hil = 0.064, fila = floor(v / hil), uu = u + mod(fila, 2.) * 0.125;
       vec2 id = vec2(floor(uu / 0.25), fila), f2 = vec2(fract(uu / 0.25) * 0.25, fract(v / hil) * hil);
-      float nit = smoothstep(0.02, 0.005, fwidth(v)), fb = max(fwidth(u), fwidth(v)) * 0.6;
-      vec2 bo = min(f2, vec2(0.25, hil) - f2);
-      float lad = smoothstep(0.002 - fb, 0.0065 + fb, min(bo.x, bo.y));
+      // La junta se promedia sobre lo que ocupa el píxel: con un corte por distancia hacía aguas a media distancia.
+      vec2 px = max(vec2(fwidth(u), fwidth(v)), vec2(0.0008)), pz = vec2(0.25, hil), j = vec2(0.0045);
+      vec2 a0 = (vec2(uu, v) - px * 0.5 + j) / pz, a1 = (vec2(uu, v) + px * 0.5 + j) / pz;
+      vec2 cub = clamp(((floor(a1) - floor(a0)) * 2. * j + min(fract(a1) * pz, 2. * j) - min(fract(a0) * pz, 2. * j)) / px, 0., 1.);
+      float nit = smoothstep(0.022, 0.008, px.y), lad = (1. - cub.x) * (1. - cub.y), rel = smoothstep(0.005, 0.0015, max(px.x, px.y));
       vec3 cl = c * (0.86 + 0.26 * h21(id)) * mix(vec3(1.), grano(q / 1.1, 0., 1.), 0.6);
       vec3 mo = c.r > 0.25 && c.r > c.g * 2.5 ? vec3(0.62, 0.55, 0.46) : mix(c * 0.45, vec3(0.2, 0.18, 0.16), 0.4);
       s.c = mix(mix(cl, mo, 0.2), mix(mo, cl, lad), nit);
       vec2 g = vec2(f2.x < 0.0065 ? -1. : f2.x > 0.2435 ? 1. : 0., f2.y < 0.0065 ? -1. : f2.y > hil - 0.0065 ? 1. : 0.);
-      s.rel = vec3(0.5 + 0.4 * g * nit, 0.82); s.fuerza = 1.;
+      s.rel = vec3(0.5 + 0.4 * g * rel, 0.82); s.fuerza = 1.;
     }
     if (tipo == 9.) {
       // Bloque de hormigón: piezas de 40 x 20 cm a rompejuntas, con la junta rehundida.

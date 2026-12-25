@@ -102,6 +102,8 @@ export function mallaCalles(d: Datos): Malla {
     }
     muestras.push(pts[pts.length - 1]);
     if (muestras.length < 2) continue;
+    // La carretera viene con pocos puntos: se suaviza para que firme y rayas doblen en curva y no en ángulo (menos de 1 m de diferencia). Los extremos no se mueven.
+    if ((c.tipo === 'primary' || c.tipo === 'tertiary') && !c.nombre) for (let v = 0; v < 14; v++) { const u = muestras.map((p) => [...p]); for (let k = 1; k + 1 < u.length; k++) muestras[k] = [(u[k - 1][0] + 2 * u[k][0] + u[k + 1][0]) / 4, (u[k - 1][1] + 2 * u[k][1] + u[k + 1][1]) / 4]; }
     const { color, sobre: base, mat } = firme(c);
     m.mat = losas ? MAT.adoquin : mat;
     // Unos milímetros por calle: donde se cruzan dos firmes no parpadean ni hacen escalón.
