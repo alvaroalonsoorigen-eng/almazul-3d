@@ -273,7 +273,7 @@ export function lateral54(m: Malla, d: Malla, P: Pared, suelo: (s: number) => nu
   ventanaR(m, d, P, v, { carp: '#f1f1ee', pared: gris, prof: 0.2, sem: 11, metal: true });
   d.con(MAT.piedra, () => P.caja(d, t.a - 0.02, t.b + 0.02, t.y0 - 0.02, t.y0 + 0.004, -0.3, 0.03, '#b9b2a6'));
   // Las dos cajas de registro.
-  d.con(MAT.plastico, () => { for (const s of [9.3, 9.46]) P.caja(d, s, s + 0.11, gv + 2.05, gv + 2.22, 0, 0.03, '#dfe2e2'); });
+  d.con(MAT.plastico, () => { for (const s of [9.6, 9.76]) P.caja(d, s, s + 0.11, gv + 2.05, gv + 2.22, 0, 0.03, '#dfe2e2'); });
 }
 
 /** Trasera al corral (Street View de abril de 2024, desde el callejón): crema liso, con ventanuco pegado al alero, dos ventanas con persiana y bajante.
