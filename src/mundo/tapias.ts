@@ -162,7 +162,7 @@ function muroRuina(m: Malla, suelo: (x: number, z: number) => number, pts: [numb
   for (const s of [h, -h]) segs.push([A[0] + nx * s, A[1] + nz * s, B[0] + nx * s, B[1] + nz * s]);
 }
 const SILLAR = '#c2aa7c', HIERRO = '#2b2b2b', VERDE_TUBO = '#3f6b45', GRIS = '#8a8d8f';
-const PORTONES = { madera: MADERA, verde: '#3f6e3e', gris: '#8f9497', arco: '#5a3a26', negro: '#2f3032', marron: '#54392f', granate: '#6e2f30' } as const;
+const PORTONES = { madera: MADERA, verde: '#3f6e3e', gris: '#8f9497', arco: '#5a3a26', negro: '#2f3032', marron: '#54392f', granate: '#6e2f30', beige: '#b3ab99' } as const;
 
 function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, number][], tt: TipoTapia, id: string, segs: Seg[]) {
   const tipo = tt.tipo ?? (azar(id) < 0.25 ? 'encalada' : 'piedra');

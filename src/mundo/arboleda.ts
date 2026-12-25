@@ -25,6 +25,8 @@ const MASAS: [P2[], number, number, number, number, number[]][] = [
 
 /** Sueltos y en hilera: [x, z, radio de copa, especie, altura]. */
 const SUELTOS: number[][] = [
+  // castaño de la huerta de la calle Real, 1331703 (Street View de abril de 2024 y foto aérea; altura estimada)
+  [61.9, -149.9, 2.3, FRONDOSO, 6.6],
   // corral de Colmenas 54: la copa asoma sobre la tapia (foto aérea y Street View; altura estimada)
   [-16.3, -171.7, 2.1, FRONDOSO, 4.6],
   // parque de la plaza, junto a la carretera (los dos se ven como una sola copa)
