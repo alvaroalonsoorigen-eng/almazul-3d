@@ -2607,7 +2607,8 @@
    "remate": "nada",
    "porton": "no",
    "n": "Huertos de poniente: trozo de tapia baja de piedra visto en la foto aérea del IGN, por su sombra. Altura estimada."
-  }
+  },
+  {"p": [-96.2, -180.8, -87.9, -183.5, -88.7, -188.5, -97.2, -185.1, -96.2, -180.8], "tipo": "encalada", "alto": 1.9, "color": "#cfc4ad", "remate": "nada", "porton": "no", "n": "1231510, patio de hierba con muros y sin tejado (aéreas del IGN de 2020 y 2023). Alto estimado."}
  ],
  "nUne": "Extremos de tapia llevados hasta la pared o la tapia de al lado: x y z del extremo, x y z de llegada. Repasados uno a uno con la foto aérea del IGN.",
  "une": [
