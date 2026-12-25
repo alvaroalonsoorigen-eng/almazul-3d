@@ -3,11 +3,11 @@ import { azar, caja, dentro, type Datos, type TipoTapia } from '../datos';
 import { prisma } from './piezas';
 import { MAT, Malla, matiz, type V3 } from './malla';
 import { Pared } from './pared';
-import { puertaR, teja } from './carpinteria';
+import { placa, puertaR, teja } from './carpinteria';
 import { azulejo } from './casa54';
 
 const PIEDRAS = ['#b49a72', '#a89070', '#b8a07a', '#a8957a', '#b09670'];
-const ENCALADO = '#ebe6dc', TEJA = '#9a5c46', MADERA = '#6a4a32';
+const ENCALADO = '#ebe6dc', TEJA = '#86685c', MADERA = '#6a4a32';
 const GRUESO = 0.5;
 
 export function mallaTapias(d: Datos, suelo: (x: number, z: number) => number) {
@@ -109,8 +109,11 @@ function muroRuina(m: Malla, suelo: (x: number, z: number) => number, pts: [numb
     m.marco = { ox: W.x, oz: W.z, ux: W.ux, uz: W.uz, tipo: tt.marco ?? 2, L, g: (W === C ? G1 : G0) + 0.05, g1: (W === C ? G0 : G1) + 0.05 };
     const cara = (a: number, b: number, y0: number, Y0: number, y1: number, Y1: number) => m.quad(en(W, a, y0), en(W, b, Y0), en(W, b, Y1), en(W, a, y1), cM, [W.nx, 0, W.nz]);
     for (let i = 0; i + 1 < Q.length; i++) {
-      const a = Q[i], b = Q[i + 1], k = H.map(cota).find((k) => k.a < (a + b) / 2 && k.b > (a + b) / 2);
-      if (!k) cara(a, b, ras(a) - 0.6, ras(b) - 0.6, cab(a), cab(b)); else { cara(a, b, ras(a) - 0.6, ras(b) - 0.6, k.y0, k.y0); cara(a, b, k.y1, k.y1, cab(a), cab(b)); }
+      const a = Q[i], b = Q[i + 1], K = H.map(cota).filter((k) => k.a < (a + b) / 2 && k.b > (a + b) / 2).sort((u, v) => u.y0 - v.y0);
+      // Puede haber dos huecos en la misma vertical: el ventanuco encima de la puerta.
+      let y0 = ras(a) - 0.6, Y0 = ras(b) - 0.6;
+      for (const k of K) { cara(a, b, y0, Y0, k.y0, k.y0); y0 = Y0 = k.y1; }
+      cara(a, b, y0, Y0, cab(a), cab(b));
     }
   }
   // Testas.
@@ -120,7 +123,7 @@ function muroRuina(m: Malla, suelo: (x: number, z: number) => number, pts: [numb
   if (!teja_) for (let i = 0; i + 1 < Q.length; i++) m.quad(en(C, Q[i], cab(Q[i])), en(C, Q[i + 1], cab(Q[i + 1])), en(C, Q[i + 1], cab(Q[i + 1]), -GRUESO), en(C, Q[i], cab(Q[i]), -GRUESO), cT, [0, 1, 0]);
   else {
     const t = matiz(TEJA, azar(id + 't'), 0.08).clone();
-    for (const W of [C, D]) m.quad(en(W, 0, cab(0) - 0.05, 0.1), en(W, L, cab(L) - 0.05, 0.1), en(W, L, cab(L) + 0.19, -h), en(W, 0, cab(0) + 0.19, -h), t.clone().multiplyScalar(0.55), [W.nx, 1, W.nz]);
+    for (const W of [C, D]) for (let i = 0; i + 1 < Q.length; i++) m.quad(en(W, Q[i], cab(Q[i]) - 0.05, 0.1), en(W, Q[i + 1], cab(Q[i + 1]) - 0.05, 0.1), en(W, Q[i + 1], cab(Q[i + 1]) + 0.19, -h), en(W, Q[i], cab(Q[i]) + 0.19, -h), t.clone().multiplyScalar(0.55), [W.nx, 1, W.nz]);
     m.con(MAT.barro, () => { for (let q = 0.1; q < L; q += 0.2) for (const W of [C, D]) { const e = azar(id + q.toFixed(1) + (W === C)); teja(m, en(W, q, cab(q) - 0.05, 0.13 + 0.05 * e), en(W, q, cab(q) + 0.2, -h + 0.02), 0.085, t.clone().multiplyScalar(0.75 + 0.45 * e)); } });
   }
   for (const k of H) {
@@ -129,7 +132,9 @@ function muroRuina(m: Malla, suelo: (x: number, z: number) => number, pts: [numb
     m.quad(en(C, a, y0), en(C, b, y0), en(C, b, y0, -G), en(C, a, y0, -G), cT, [0, 1, 0]);
     // Dintel de madera de lado a lado del muro.
     m.con(MAT.madera, () => C.caja(m, s0 - 0.2, s1 + 0.2, y1 - 0.002, y1 + (k.t === 'puerta' ? 0.24 : 0.12), -G - 0.012, 0.018, '#7a5a42'));
-    if (k.t === 'puerta') { puertaR(m, m, C, { a: s0, b: s1, y0, y1 }, 0, c, cM, L + a); m.con(MAT.madera, () => D.plano(m, a, b, y0, y1, -G + 0.27, c)); }
+    if (k.t === 'puerta') { puertaR(m, m, C, { a: s0, b: s1, y0, y1 }, k.pt ?? 0, c, cM, L + a); m.con(k.pt === 4 ? MAT.metal : MAT.madera, () => D.plano(m, a, b, y0, y1, -G + 0.27, c)); }
+    // Contraventana vieja de tablas, metida en el muro.
+    if (k.t === 'ventana') m.con(MAT.madera, () => { const n = Math.max(3, Math.round(w / 0.13)), t = w / n; for (let i = 0; i < n; i++) C.caja(m, s0 + i * t + 0.004, s0 + (i + 1) * t - 0.004, y0, y1, -0.24, -0.2, matiz(c, azar(id + a + i), 0.1)); for (const f of [0.15, 0.8]) C.caja(m, s0, s1, y0 + (y1 - y0) * f, y0 + (y1 - y0) * f + 0.06, -0.2, -0.175, c); });
     if (k.t === 'celosia') m.con(MAT.madera, () => {
       const d = -0.2, g = 0.045, i0 = s0 + g, i1 = s1 - g, med = i0 + (i1 - i0) * 0.5, dentro_ = med + 0.03, tr = (p: number, q: number, u: number, v: number, f = 0.03) => C.caja(m, p, q, u, v, d, d + f, c);
       tr(s0, i0, y0, y1); tr(i1, s1, y0, y1); tr(i0, i1, y0, y0 + g); tr(i0, i1, y1 - g, y1);
@@ -139,6 +144,7 @@ function muroRuina(m: Malla, suelo: (x: number, z: number) => number, pts: [numb
       const e = w > 0.5 ? 0.06 : 0.05; for (let s = i0 + e; s < med - 0.03; s += e) tr(s - 0.006, s + 0.006, y0 + g, y1 - g, 0.01); for (let y = y0 + g + e; y < y1 - g; y += e) tr(i0, med - 0.03, y - 0.006, y + 0.006, 0.014);
     });
   }
+  if (tt.no) placa(m, C, H.map((k) => { const { a, b, y0, y1 } = cota(k); return { a: L - b, b: L - a, y0, y1 }; }), tt.no, ras(L / 2));
   for (const s of [h, -h]) segs.push([A[0] + nx * s, A[1] + nz * s, B[0] + nx * s, B[1] + nz * s]);
 }
 const SILLAR = '#c2aa7c', HIERRO = '#2b2b2b', VERDE_TUBO = '#3f6b45', GRIS = '#8a8d8f';

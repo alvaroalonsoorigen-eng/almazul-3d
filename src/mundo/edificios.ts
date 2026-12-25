@@ -1,4 +1,4 @@
-import { Color, ShapeUtils, Vector2 } from 'three';
+import { Color, ShapeUtils, Vector2, SRGBColorSpace } from 'three';
 import { azar, caja, dentro, registrarSuelo, type Datos, type Edificio, type Fachada } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
 import { Pared } from './pared';
@@ -25,9 +25,12 @@ function tejado(foto: string | null, t: number, nave: boolean, out: Color) {
   out.set(foto ?? TEJA);
   out.getHSL(hsl);
   if (nave && hsl.s < 0.1) return matiz(foto!, t, 0.05, out);
-  const deg = hsl.h * 360, lejos = deg > 70 && deg < 330;
-  const h = foto && !lejos ? hsl.h + ((18 / 360 - (deg >= 330 ? hsl.h - 1 : hsl.h)) * 0.7) : 18 / 360;
-  out.setHSL(h + (t - 0.5) * 0.02, 0.36 + t * 0.12, Math.min(0.5, Math.max(0.3, hsl.l * 0.72)));
+  // La foto aérea del IGN sale lavada: dice qué tejado es más claro o más rojo. Los tonos de teja, tostados y rosados, son los de las fotos del pueblo de 2015. Nave leída en sombra: pardo medio del pueblo.
+  out.getHSL(hsl, SRGBColorSpace);
+  const frio = hsl.h > 70 / 360 && hsl.h < 330 / 360, en = (x: number, a: number, b: number) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+  if (nave && foto) return hsl.l < 0.42 ? out.setHSL(21 / 360, 0.16, 0.54 + t * 0.06, SRGBColorSpace) : frio ? matiz(foto, t, 0.05, out) : out.setHSL(hsl.h > 0.9 && hsl.s < 0.15 ? 12 / 360 : hsl.h, Math.min(0.4, hsl.s * 1.05), Math.max(0.46, hsl.l * (0.76 + t * 0.06)), SRGBColorSpace);
+  const lejos = !foto || frio, rojo = lejos ? 0.2 : en(hsl.s, 0.15, 0.42), claro = lejos || hsl.l < 0.42 ? 0.5 : en(hsl.l, 0.48, 0.76);
+  out.setHSL(((((9 - 4 * rojo + (t - 0.5) * 8) / 360) + 1) % 1), 0.09 + 0.2 * rojo * rojo + (t - 0.5) * 0.05, 0.36 + 0.16 * claro + (t - 0.5) * 0.05, SRGBColorSpace);
   return out;
 }
 

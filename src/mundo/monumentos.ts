@@ -14,6 +14,8 @@ const SUSTITUIDAS = new Set<string>(['1229501WM7012N', '1231721WM7018S', '122950
 export const esMonumento = (id: string) => SUSTITUIDAS.has(id.split('_')[0]) || SUSTITUIDAS.has(id);
 
 const ROJA = '#b08a72', ROJA_CLARA = '#b59a80', ROJA_OSC = '#80634f', TEJA_A = '#9a7257', ROSADO = '#d2b8ab', MALVA = '#7d6063';
+// Tejas de la iglesia: beige tostado en la nave y algo más rosado en la torre y su tejadillo (foto de la cabecera del blog, 2015; la aérea del IGN dice lo mismo).
+const TEJA_NAVE = '#9c8682', TEJA_TORRE = '#9d7f80';
 const AMARILLO = '#dcab45', CEMENTO = '#9b968b', OCRE = '#ad937a';
 
 /** Atrio de la iglesia: explanada sostenida por la tapia, un metro por encima de la calle Soledad. */
@@ -47,8 +49,8 @@ export function mallaMonumentos(m: Malla, d: Malla, suelo: (x: number, z: number
     // cubierta de teja con el ábside a tres paños
     const e = ensanchar(nave, 0.42), P = F(4.1, 5.7), Q = F(23, 5.7), hr = y + 14;
     m.con(MAT.teja, () => {
-      m.quad(v3(e[0], y + al), v3(e[1], y + al), v3(Q, hr), v3(P, hr), TEJA_A, ARRIBA); m.quad(v3(e[4], y + al), v3(e[5], y + al), v3(P, hr), v3(Q, hr), TEJA_A, ARRIBA);
-      for (const k of [1, 2, 3]) m.tri(v3(e[k], y + al), v3(e[k + 1], y + al), v3(Q, hr), TEJA_A, ARRIBA);
+      m.quad(v3(e[0], y + al), v3(e[1], y + al), v3(Q, hr), v3(P, hr), TEJA_NAVE, ARRIBA); m.quad(v3(e[4], y + al), v3(e[5], y + al), v3(P, hr), v3(Q, hr), TEJA_NAVE, ARRIBA);
+      for (const k of [1, 2, 3]) m.tri(v3(e[k], y + al), v3(e[k + 1], y + al), v3(Q, hr), TEJA_NAVE, ARRIBA);
       e.forEach((a, k) => { const b = e[(k + 1) % 6]; m.quad(v3(a, y + al - 0.12), v3(b, y + al - 0.12), v3(b, y + al), v3(a, y + al), '#7a553f', haciaFuera(nave, k)); });
     });
     piedra(() => m.tri(v3(nave[0], y + al), v3(nave[5], y + al), v3(P, hr), ROJA, [-1, 0, 0.1]));
@@ -82,7 +84,7 @@ export function mallaMonumentos(m: Malla, d: Malla, suelo: (x: number, z: number
       const pc = F(s2, 0.4), pd = F(s0, 0.4), po = F(s0, 0.02); seg.push([...pb, ...pc], [...pm, ...pb]); for (const [a, b] of PIL) seg.push([...F(s0 + a, t0), ...F(s0 + b, t0)], [...F(s0 + a, t0 + 0.7), ...F(s0 + b, t0 + 0.7)], [...F(s0 + a, t0), ...F(s0 + a, t0 + 0.7)], [...F(s0 + b, t0), ...F(s0 + b, t0 + 0.7)]);
       piedra(() => { muro(pb, pc, hondo, hondo, y + ep, y + cr, ROJA, SILLERIA, este); muro(po, pa, hondo, hondo, y + cr - 0.12, y + ep, SAL, SILLERIA, oeste); }); seg.push([...pa, ...pd]);
       m.con(MAT.enfoscado, () => muro(F(s0 + 0.35, 0.02), F(s0 + 0.35, t0 + 0.02), y - 0.2, y - 0.2, y + ep, y + ep, BL, ENLUCIDO, este));
-      m.con(MAT.teja, () => { const a = F(s0 - 0.3, t0 - 0.42), b = F(s2 + 0.3, t0 - 0.42), c = F(s2 + 0.3, 0.4), f = F(s0 - 0.3, 0.4); m.quad(v3(a, y + ep - 0.02), v3(b, y + ep - 0.02), v3(c, y + cr), v3(f, y + cr), TEJA_A, ARRIBA); m.quad(v3(a, y + ep - 0.14), v3(b, y + ep - 0.14), v3(b, y + ep), v3(a, y + ep), '#7a553f', S); m.quad(v3(a, y + ep - 0.14), v3(b, y + ep - 0.14), v3(c, y + cr - 0.14), v3(f, y + cr - 0.14), '#8a7a66', [0, -1, 0]); m.quad(v3(a, y + ep - 0.14), v3(a, y + ep), v3(f, y + cr), v3(f, y + cr - 0.14), '#7a553f', oeste); });
+      m.con(MAT.teja, () => { const a = F(s0 - 0.3, t0 - 0.42), b = F(s2 + 0.3, t0 - 0.42), c = F(s2 + 0.3, 0.4), f = F(s0 - 0.3, 0.4); m.quad(v3(a, y + ep - 0.02), v3(b, y + ep - 0.02), v3(c, y + cr), v3(f, y + cr), TEJA_NAVE, ARRIBA); m.quad(v3(a, y + ep - 0.14), v3(b, y + ep - 0.14), v3(b, y + ep), v3(a, y + ep), '#7a553f', S); m.quad(v3(a, y + ep - 0.14), v3(b, y + ep - 0.14), v3(c, y + cr - 0.14), v3(f, y + cr - 0.14), '#8a7a66', [0, -1, 0]); m.quad(v3(a, y + ep - 0.14), v3(a, y + ep), v3(f, y + cr), v3(f, y + cr - 0.14), '#7a553f', oeste); });
       // bocas de teja del alero
       bocas(d, F(s0 - 0.3, t0 - 0.42), F(s2 + 0.3, t0 - 0.42), y + ep, 0.61);
       // interior: fondo encalado, cuarto blanco con zócalo de mampostería, techo y suelo de losas
@@ -108,7 +110,7 @@ export function mallaMonumentos(m: Malla, d: Malla, suelo: (x: number, z: number
     // cuerpo bajo del lado norte
     const N = R([[10.1, 11], [25, 11], [27.9, 8.2], [30.3, 13.8], [24.7, 14.9], [10.1, 14.4]]);
     lados(N, hondo, y + 5.4, NO, MAMPOSTERIA, [0, 1]); banda(N, y + 5.1, y + 5.28, 0.09, CO); banda(N, y + 5.28, y + 5.45, 0.18, CO2); pie(N, y - 3, y + 0.4, 0.14, NO, SILLERIA, [0, 1]);
-    const en = ensanchar(N, 0.35); inclinado([N[0], N[1], N[2], en[3], en[4], en[5]], [y + 7.3, y + 7.3, y + 7.3, y + 5.5, y + 5.5, y + 5.5], TEJA_A); m.con(MAT.teja, () => inclinado([N[0], N[1], N[2], en[3], en[4], en[5]], [y + 7.33, y + 7.33, y + 7.33, y + 5.53, y + 5.53, y + 5.53], TEJA_A));
+    const en = ensanchar(N, 0.35); inclinado([N[0], N[1], N[2], en[3], en[4], en[5]], [y + 7.33, y + 7.33, y + 7.33, y + 5.53, y + 5.53, y + 5.53], TEJA_NAVE, MAT.teja);
     piedra(() => { muro(N[5], N[0], y + 5.4, y + 5.4, y + 5.4, y + 7.3, ROJA, SILLERIA, [-1, 0, 0]); muro(N[2], N[3], y + 5.4, y + 5.4, y + 7.3, y + 5.4, ROJA, SILLERIA, [1, 0, 0]); });
     { const w = plano(N[2], N[3], y); w.rect(3.2, 3.95, 2, 3.5, 0.04, CO2); w.rect(3.35, 3.8, 2.15, 3.35, 0.06, HUECO); }
     // torre: cuerpo bajo que sobresale al sur con su tejadillo, refuerzo de mampostería a poniente y campanario retranqueado
@@ -123,7 +125,7 @@ export function mallaMonumentos(m: Malla, d: Malla, suelo: (x: number, z: number
     m.con(MAT.hoja, () => { for (let k = 0; k < 60; k++) { const g = [3.1, 5.6, 7.9][k % 3], [x, z] = F(-0.35 + 0.3 * ((k * 37) % 17) / 17, g + 0.9 * ((k * 53) % 19) / 19 - 0.45), a = k * 2.4, h = 0.25 + 0.35 * ((k * 29) % 13) / 13; m.tri([x - 0.03, y + 6.95, z], [x + 0.03, y + 6.95, z], [x + Math.cos(a) * 0.18, y + 7.05 + h, z + Math.sin(a) * 0.18], k % 2 ? '#6f7f45' : '#8b9152', [Math.cos(a), 0.5, Math.sin(a)]); } });
     for (const [h0, h1, v, c] of [[0.36, 0.26, 0.05, CO], [0.26, 0.14, 0.13, CO2], [0.14, 0, 0.24, CO]] as [number, number, number, string][]) banda(T, y + cb - h0, y + cb - h1, v, c); pie(T, y - 3, y + 0.45, 0.1, '#ad8468', SILLERIA, [1, 2]);
     // tejadillo del saliente sur
-    m.con(MAT.teja, () => { const a = F(-0.35, -0.4), b = F(4.45, -0.4), c = F(4.45, tu), f = F(-0.35, tu); m.quad(v3(a, y + cb), v3(b, y + cb), v3(c, y + cb + 0.62), v3(f, y + cb + 0.62), TEJA_A, ARRIBA); m.quad(v3(a, y + cb - 0.12), v3(b, y + cb - 0.12), v3(b, y + cb), v3(a, y + cb), '#7a553f', S); });
+    m.con(MAT.teja, () => { const a = F(-0.35, -0.4), b = F(4.45, -0.4), c = F(4.45, tu), f = F(-0.35, tu); m.quad(v3(a, y + cb), v3(b, y + cb), v3(c, y + cb + 0.62), v3(f, y + cb + 0.62), TEJA_TORRE, ARRIBA); m.quad(v3(a, y + cb - 0.12), v3(b, y + cb - 0.12), v3(b, y + cb), v3(a, y + cb), '#7a553f', S); });
     piedra(() => { for (const [s, n] of [[0, [-1, 0, 0.1]], [4.1, [1, 0, -0.1]]] as [number, V3][]) m.tri(v3(F(s, 0), y + cb), v3(F(s, tu), y + cb), v3(F(s, tu), y + cb + 0.6), ROJA, n); });
     // campanario abierto a los cuatro vientos: se ve el cielo de lado a lado, con las campanas en los huecos de poniente
     const vc = (s: number): Vano => ({ s, w: 0.98, h0: 12.25, h1: 14.25, d: 0.75, arco: true, j: '#a98868' }), VC: Vano[][] = [[vc(2.05)], [vc(2.75), vc(4.8)], [vc(2.05)], [vc(3), vc(5.05)]], BC = '#b99c74';
@@ -138,7 +140,7 @@ export function mallaMonumentos(m: Malla, d: Malla, suelo: (x: number, z: number
     const w0 = plano(C[0], C[1], y), w1 = plano(C[1], C[2], y), w2 = plano(C[2], C[3], y), w3 = plano(C[3], C[0], y);
     // dentellones bajo el alero
     for (const w of [w0, w1, w2, w3]) for (let s = 0.1; s < w.L - 0.1; s += 0.3) w.caja(s, s + 0.14, ca - 0.42, ca - 0.25, 0.13, CO2);
-    dosAguas([C[1], C[2], C[3], C[0]], y + ca, F(2.05, tu + 2.05), F(2.05, 7.4), y + ca + 0.95, TEJA_A, 0.42);
+    dosAguas([C[1], C[2], C[3], C[0]], y + ca, F(2.05, tu + 2.05), F(2.05, 7.4), y + ca + 0.95, TEJA_TORRE, 0.42);
     { const [x, z] = F(2.05, 5.7), h = y + ca + 0.9; m.con(MAT.metal, () => { for (const n of [[1, 0], [0, 1]]) { const e = (a: number, b: number): V3 => [x + n[0] * a, h + b, z + n[1] * a]; for (const g of [1, -1]) { m.quad(e(-0.02, 0), e(0.02, 0), e(0.02, 1.15), e(-0.02, 1.15), '#2a2a2c', [n[1] * g, 0, n[0] * g]); if (n[0]) { m.quad(e(-0.24, 0.85), e(0.24, 0.85), e(0.24, 0.89), e(-0.24, 0.89), '#2a2a2c', [0, 0, g]); m.quad(e(0.02, 0.4), e(0.36, 0.45), e(0.36, 0.53), e(0.02, 0.55), '#2a2a2c', [0, 0, g]); } } } }); }
     // reloj de poniente
     { const { en: q } = w3, S0 = 1.55, H0 = 13.1, disco = (r: number, v: number, c: string) => { d.mat = MAT.enfoscado; for (let k = 0; k < 28; k++) { const a = (k * Math.PI) / 14, b = ((k + 1) * Math.PI) / 14; d.tri(q(S0, H0, v), q(S0 + Math.cos(a) * r, H0 + Math.sin(a) * r, v), q(S0 + Math.cos(b) * r, H0 + Math.sin(b) * r, v), c, [-1, 0, 0]); } };

@@ -75,7 +75,7 @@ export function kit(m: Malla, d: Malla, segmentos: Segmento[], piedras: string[]
     e.forEach((a, k) => { const b = e[(k + 1) % 4]; m.quad(v(a, y - 0.15), v(b, y - 0.15), v(b, y), v(a, y), '#7a553f', haciaFuera(r, k)); });
     m.mat = MAT.liso;
   };
-  const inclinado = (r: P2[], ys: number[], c: string) => { m.mat = deColor(c);
+  const inclinado = (r: P2[], ys: number[], c: string, mat = deColor(c)) => { m.mat = mat;
     const vs = r.map(([x, z]) => new Vector2(x, z));
     for (const [i, j, k] of ShapeUtils.triangulateShape(vs, []))
       m.tri([r[i][0], ys[i], r[i][1]], [r[j][0], ys[j], r[j][1]], [r[k][0], ys[k], r[k][1]], c, ARRIBA);
