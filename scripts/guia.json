@@ -24,7 +24,7 @@
    "t": ["También en la plaza Mayor, al lado del Centro Social."]},
   {"id": "pista-deportiva", "h": "Pista deportiva", "pos": "-119.5,-146,0&yaw=75&pitch=2", "alt": "Pista deportiva de la calle las Colmenas de Almazul en 3D", "tipo": "SportsActivityLocation",
    "t": ["La pista de la calle las Colmenas reúne tres campos marcados en el mismo suelo: fútbol sala, baloncesto y tenis."]},
-  {"id": "calle-las-colmenas", "h": "Calle las Colmenas", "pos": "-37.2,-179.4,0&yaw=-92&pitch=6", "alt": "Casa rosa de dos cuerpos en la calle las Colmenas de Almazul en 3D", "tipo": "TouristAttraction",
+  {"id": "calle-las-colmenas", "h": "Calle las Colmenas", "pos": "-27.2,-186.6,0&yaw=-112&pitch=10", "alt": "Casa rosa de dos cuerpos en la calle las Colmenas de Almazul en 3D", "tipo": "TouristAttraction",
    "t": ["Es la calle de la pista deportiva. El enlace te deja delante de una casa rosa de dos cuerpos, una de las más detalladas del paseo."]},
   {"id": "torre-algarbe", "h": "Torre Algarbe", "pos": "", "alt": "", "tipo": "LandmarksOrHistoricalBuildings",
    "t": ["Junto a la carretera de Mazaterón quedan los restos de una torre medieval cuadrada, de la que apenas se conserva la base. También aparece escrita como Torre Algarve. No está en el paseo en 3D."]},

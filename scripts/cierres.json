@@ -285,44 +285,188 @@
    "n": "Tapia con puerta verde (1330501). Alto y medidas de la puerta aproximados (foto del Catastro)."
   },
   {
+   "ref": "1330404",
+   "p": [
+    42.5,
+    -104.3,
+    45,
+    -107.8
+   ],
+   "tipo": "piedra",
+   "color": "#b0775a",
+   "remate": "teja",
+   "porton": "no",
+   "perfil": [
+    [
+     0,
+     2.2
+    ],
+    [
+     4.3,
+     2.2
+    ]
+   ],
+   "huecos": [
+    {
+     "t": "paso",
+     "h": [
+      2.3,
+      0.55,
+      1.2,
+      1.95
+     ]
+    }
+   ],
+   "n": "Muro bajo con teja vieja y un hueco abierto (Street View, abril de 2024). Medidas estimadas."
+  },
+  {
+   "ref": "1330404",
    "p": [
     45,
     -107.8,
-    47.9,
-    -111.1
-   ],
-   "tipo": "piedra",
-   "alto": 2.8,
-   "color": "#a5694f",
-   "remate": "piedras",
-   "porton": "madera",
-   "porton_en": [
-    46.4,
-    -109.4
-   ],
-   "porton_w": 2.2,
-   "porton_h": 2.4,
-   "n": "Muro de ruina con portón de cuarterones (1330404). Alto y medidas de la puerta aproximados (foto del Catastro)."
-  },
-  {
-   "p": [
-    47.9,
-    -111.1,
     50.5,
     -114.3
    ],
    "tipo": "piedra",
-   "alto": 2.6,
-   "color": "#a06a52",
-   "remate": "teja",
-   "porton": "madera",
-   "porton_en": [
-    48.7,
-    -112.1
+   "color": "#b0775a",
+   "remate": "piedras",
+   "porton": "no",
+   "perfil": [
+    [
+     0,
+     3.9
+    ],
+    [
+     0.4,
+     3.8
+    ],
+    [
+     0.5,
+     3.1
+    ],
+    [
+     1.2,
+     2.8
+    ],
+    [
+     1.9,
+     2.6
+    ],
+    [
+     2.9,
+     2.6
+    ],
+    [
+     3.2,
+     3.05
+    ],
+    [
+     4.1,
+     3.1
+    ],
+    [
+     4.4,
+     2.85
+    ],
+    [
+     5.6,
+     2.8
+    ],
+    [
+     7.1,
+     2.8
+    ],
+    [
+     8.52,
+     2.65
+    ]
    ],
-   "porton_w": 0.95,
-   "porton_h": 1.9,
-   "n": "Muro de piedra con puerta de tablas (1330403). Alto y medidas de la puerta aproximados (foto del Catastro)."
+   "huecos": [
+    {
+     "t": "celosia",
+     "h": [
+      2.4,
+      0.75,
+      1.35,
+      2.2
+     ]
+    },
+    {
+     "t": "puerta",
+     "h": [
+      6.3,
+      1.85,
+      0.02,
+      2.3
+     ],
+     "c": "#7a6a58"
+    }
+   ],
+   "n": "Muro roto de la ruina, con ventana de celosía y puerta de cuarterones de dos hojas (foto del Catastro y Street View, abril de 2024). Medidas estimadas."
+  },
+  {
+   "ref": "1330404",
+   "p": [
+    45,
+    -107.8,
+    41.3,
+    -111.4
+   ],
+   "tipo": "piedra",
+   "color": "#a9745a",
+   "remate": "piedras",
+   "porton": "no",
+   "perfil": [
+    [
+     0,
+     3.6
+    ],
+    [
+     0.6,
+     2.9
+    ],
+    [
+     2.5,
+     2.4
+    ],
+    [
+     5.2,
+     2.2
+    ]
+   ],
+   "n": "Muro entre los dos recintos de la ruina (foto aérea del IGN). Alto estimado."
+  },
+  {
+   "ref": "1330404",
+   "p": [
+    41.3,
+    -111.4,
+    47.8,
+    -117.8
+   ],
+   "tipo": "piedra",
+   "color": "#a9745a",
+   "remate": "piedras",
+   "porton": "no",
+   "perfil": [
+    [
+     0,
+     2.2
+    ],
+    [
+     3,
+     2.7
+    ],
+    [
+     5,
+     2.3
+    ],
+    [
+     9.12,
+     2.9
+    ]
+   ],
+   "n": "Muro del fondo de la ruina (foto aérea del IGN). Alto estimado."
   },
   {
    "p": [

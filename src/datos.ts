@@ -52,6 +52,8 @@ export type TipoTapia = {
   marco?: number; remate?: 'teja' | 'losa' | 'piedras' | 'nada';
   /** Zócalo visto en la calle: alto en metros, color y aparejo. */
   zoc?: number; zoc_color?: string; zoc_marco?: number; celosia?: boolean; cerco?: string;
+  /** Muro de una ruina leído en foto: alto por tramos [metros desde el primer punto, alto] y huecos [centro, ancho, abajo, arriba] desde ese mismo punto. */
+  perfil?: [number, number][]; huecos?: { t: 'paso' | 'celosia' | 'puerta'; h: [number, number, number, number]; c?: string }[];
 };
 export type Datos = Json & { casco: Rejilla; entorno: Rejilla; colorCasco?: Uint8Array };
 

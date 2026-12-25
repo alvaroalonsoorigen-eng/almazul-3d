@@ -3,7 +3,7 @@ import { azar, caja, dentro, type Datos, type TipoTapia } from '../datos';
 import { prisma } from './piezas';
 import { MAT, Malla, matiz, type V3 } from './malla';
 import { Pared } from './pared';
-import { teja } from './carpinteria';
+import { puertaR, teja } from './carpinteria';
 import { azulejo } from './casa54';
 
 const PIEDRAS = ['#b49a72', '#a89070', '#b8a07a', '#a8957a', '#b09670'];
@@ -18,6 +18,7 @@ export function mallaTapias(d: Datos, suelo: (x: number, z: number) => number) {
     for (let k = 0; k < t.length; k += 2) pts.push([t[k], t[k + 1]]);
     const tt = d.tapiaTipos?.[n] ?? {};
     if (tt.porton_en?.[0] === -19.05) { corral54(m, suelo, simplificar(pts, 0.3), tt, 'tapia' + n, segmentos); return; }
+    if (tt.perfil) { muroRuina(m, suelo, simplificar(pts, 0.3), tt, 'tapia' + n, segmentos); return; }
     tapia(m, suelo, tt.porton_en ? simplificar(pts, 0.3) : pts, tt, 'tapia' + n, segmentos);
   });
   if (!d.soloVistos) contencion(d, suelo, m, segmentos);
@@ -92,6 +93,53 @@ function corral54(m: Malla, suelo: (x: number, z: number) => number, pts: [numbe
     for (const [k, g] of [[0, 1], [N, -1]]) { const y = t(r(k), k); m.quad(e(k, h, y - 1), e(k, f(k), y - 1), e(k, f(k), y), e(k, h, y), '#9b866d', [C.ux * g, 0, C.uz * g]); } });
   // Agujero de desagüe al pie, junto a la bajante.
   { const y = rasante(0.42) + 0.17; m.con(MAT.piedra, () => { C.caja(m, L - 0.6, L - 0.24, y + 0.17, y + 0.25, h - 0.02, h + 0.03, '#9c7a63'); for (const q of [0.24, 0.55]) C.caja(m, L - q - 0.05, L - q, y - 0.1, y + 0.17, h - 0.02, h + 0.025, '#a08670'); }); cara(C, 0.29, 0.55, y - 0.1, y + 0.17, h + 0.006, '#17120f'); }
+}
+/** Muro de una ruina, recto y con huecos de verdad: por el hueco de paso y la celosía se ve lo de detrás. El primer punto es el de la izquierda visto desde la calle. */
+function muroRuina(m: Malla, suelo: (x: number, z: number) => number, pts: [number, number][], tt: TipoTapia, id: string, segs: Seg[]) {
+  const A = pts[0], B = pts[pts.length - 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uz = (B[1] - A[1]) / L, h = GRUESO / 2, nx = -uz, nz = ux;
+  const G0 = suelo(...A), G1 = suelo(...B), ras = (q: number) => G0 + ((G1 - G0) * q) / L, pf = tt.perfil!, H = tt.huecos ?? [], teja_ = tt.remate === 'teja';
+  // C mira a la calle y D al interior; las dos tienen su cara en d = 0.
+  const C = new Pared(B[0] + nx * h, B[1] + nz * h, -ux, -uz, L), D = new Pared(A[0] - nx * h, A[1] - nz * h, ux, uz, L), cM = matiz(tt.color ?? '#b0775a', azar(id + 'c'), 0.03).clone();
+  const liso = (q: number) => { let k = 0; while (k < pf.length - 2 && q > pf[k + 1][0]) k++; const [a, u] = pf[k], [b, v] = pf[k + 1]; return u + (v - u) * Math.max(0, Math.min(1, (q - a) / (b - a || 1))); };
+  const cab = (q: number) => ras(q) + liso(q) + (teja_ ? 0 : 0.16 * (azar(id + 'r' + q.toFixed(2)) - 0.5));
+  const cortes = new Set([0, L, ...pf.map((p) => Math.min(L, p[0]))]); for (const { h: [c, w] } of H) { cortes.add(c - w / 2); cortes.add(c + w / 2); }
+  const Q: number[] = []; { const o = [...cortes].sort((a, b) => a - b); for (let i = 0; i + 1 < o.length; i++) { const n = Math.max(1, Math.round((o[i + 1] - o[i]) / 0.38)); for (let j = 0; j < n; j++) Q.push(o[i] + ((o[i + 1] - o[i]) * j) / n); } Q.push(L); }
+  const en = (W: Pared, q: number, y: number, d = 0) => W.en(W === C ? L - q : q, y, d), cota = (k: (typeof H)[number]) => ({ a: k.h[0] - k.h[1] / 2, b: k.h[0] + k.h[1] / 2, y0: ras(k.h[0]) + k.h[2], y1: ras(k.h[0]) + k.h[3] });
+  for (const W of [C, D]) {
+    m.marco = { ox: W.x, oz: W.z, ux: W.ux, uz: W.uz, tipo: tt.marco ?? 2, L, g: (W === C ? G1 : G0) + 0.05, g1: (W === C ? G0 : G1) + 0.05 };
+    const cara = (a: number, b: number, y0: number, Y0: number, y1: number, Y1: number) => m.quad(en(W, a, y0), en(W, b, Y0), en(W, b, Y1), en(W, a, y1), cM, [W.nx, 0, W.nz]);
+    for (let i = 0; i + 1 < Q.length; i++) {
+      const a = Q[i], b = Q[i + 1], k = H.map(cota).find((k) => k.a < (a + b) / 2 && k.b > (a + b) / 2);
+      if (!k) cara(a, b, ras(a) - 0.6, ras(b) - 0.6, cab(a), cab(b)); else { cara(a, b, ras(a) - 0.6, ras(b) - 0.6, k.y0, k.y0); cara(a, b, k.y1, k.y1, cab(a), cab(b)); }
+    }
+  }
+  // Testas.
+  for (const [q, g] of [[0, -1], [L, 1]]) { const o = en(C, q, 0); m.marco = { ox: o[0], oz: o[2], ux: C.nx, uz: C.nz, tipo: tt.marco ?? 2, L: GRUESO, g: ras(q) + 0.05 }; m.quad(en(C, q, ras(q) - 0.6), en(C, q, ras(q) - 0.6, -GRUESO), en(C, q, cab(q), -GRUESO), en(C, q, cab(q)), cM, [ux * g, 0, uz * g]); }
+  m.marco = null;
+  const cT = cM.clone().lerp(new Color('#8f8068'), 0.35);
+  if (!teja_) for (let i = 0; i + 1 < Q.length; i++) m.quad(en(C, Q[i], cab(Q[i])), en(C, Q[i + 1], cab(Q[i + 1])), en(C, Q[i + 1], cab(Q[i + 1]), -GRUESO), en(C, Q[i], cab(Q[i]), -GRUESO), cT, [0, 1, 0]);
+  else {
+    const t = matiz(TEJA, azar(id + 't'), 0.08).clone();
+    for (const W of [C, D]) m.quad(en(W, 0, cab(0) - 0.05, 0.1), en(W, L, cab(L) - 0.05, 0.1), en(W, L, cab(L) + 0.19, -h), en(W, 0, cab(0) + 0.19, -h), t.clone().multiplyScalar(0.55), [W.nx, 1, W.nz]);
+    m.con(MAT.barro, () => { for (let q = 0.1; q < L; q += 0.2) for (const W of [C, D]) { const e = azar(id + q.toFixed(1) + (W === C)); teja(m, en(W, q, cab(q) - 0.05, 0.13 + 0.05 * e), en(W, q, cab(q) + 0.2, -h + 0.02), 0.085, t.clone().multiplyScalar(0.75 + 0.45 * e)); } });
+  }
+  for (const k of H) {
+    const { a, b, y0, y1 } = cota(k), G = GRUESO, s0 = L - b, s1 = L - a, w = b - a, c = k.c ?? '#6b513b';
+    m.quad(en(C, a, y0), en(C, a, y0, -G), en(C, a, y1, -G), en(C, a, y1), cM, [ux, 0, uz]); m.quad(en(C, b, y0), en(C, b, y0, -G), en(C, b, y1, -G), en(C, b, y1), cM, [-ux, 0, -uz]);
+    m.quad(en(C, a, y0), en(C, b, y0), en(C, b, y0, -G), en(C, a, y0, -G), cT, [0, 1, 0]);
+    // Dintel de madera de lado a lado del muro.
+    m.con(MAT.madera, () => C.caja(m, s0 - 0.2, s1 + 0.2, y1 - 0.002, y1 + (k.t === 'puerta' ? 0.24 : 0.12), -G - 0.012, 0.018, '#7a5a42'));
+    if (k.t === 'puerta') { puertaR(m, m, C, { a: s0, b: s1, y0, y1 }, 0, c, cM, L + a); m.con(MAT.madera, () => D.plano(m, a, b, y0, y1, -G + 0.27, c)); }
+    if (k.t === 'celosia') m.con(MAT.madera, () => {
+      const d = -0.2, g = 0.045, i0 = s0 + g, i1 = s1 - g, med = i0 + (i1 - i0) * 0.5, dentro_ = med + 0.03, tr = (p: number, q: number, u: number, v: number, f = 0.03) => C.caja(m, p, q, u, v, d, d + f, c);
+      tr(s0, i0, y0, y1); tr(i1, s1, y0, y1); tr(i0, i1, y0, y0 + g); tr(i0, i1, y1 - g, y1);
+      // Media hoja de tablillas a la izquierda y enrejado fino a la derecha.
+      tr(med - 0.03, med + 0.03, y0 + g, y1 - g, 0.04); const n = 9, t = (y1 - y0 - 2 * g) / n;
+      for (let i = 0; i < n; i++) tr(dentro_, i1, y0 + g + i * t, y0 + g + i * t + t * 0.62, 0.02);
+      const e = w > 0.5 ? 0.06 : 0.05; for (let s = i0 + e; s < med - 0.03; s += e) tr(s - 0.006, s + 0.006, y0 + g, y1 - g, 0.01); for (let y = y0 + g + e; y < y1 - g; y += e) tr(i0, med - 0.03, y - 0.006, y + 0.006, 0.014);
+    });
+  }
+  for (const s of [h, -h]) segs.push([A[0] + nx * s, A[1] + nz * s, B[0] + nx * s, B[1] + nz * s]);
 }
 const SILLAR = '#c2aa7c', HIERRO = '#2b2b2b', VERDE_TUBO = '#3f6b45', GRIS = '#8a8d8f';
 const PORTONES = { madera: MADERA, verde: '#3f6e3e', gris: '#8f9497', arco: '#5a3a26', negro: '#2f3032', marron: '#54392f', granate: '#6e2f30' } as const;
