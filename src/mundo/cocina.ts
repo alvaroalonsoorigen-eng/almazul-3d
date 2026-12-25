@@ -14,6 +14,7 @@ import { puestos } from './Matas';
 import { arboleda, GRANDE, matasFijas } from './arboleda';
 import { MAT, type Malla } from './malla';
 import { comprime, type Tramo } from './codec';
+import { LUGARES } from '../entrada';
 
 /** A partir de esta distancia al centro no hay casas: las tiras finas de las carreteras no abren celdas de detalle. */
 const LEJOS = 450;
@@ -122,7 +123,10 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   echa(anota(g(mallaCalles(d))), 'calle', 'reparte'); echa(anota(g(mallaParcelas(d))), 'calle', 'todo'); echa(g(ed.malla), 'muros', 'todo'); echa(g(tap.malla), 'muros', 'reparte');
   echa(anota(g(urb.malla)), 'urbano', 'reparte'); echa(g(mob.malla), 'urbano', 'reparte');
   ed.detalles.forEach((q) => echa(g(q.malla), 'fino', 'fino'));
-  const B = new Paquete(), mallas = [...sacos.values()].map((s) => envasar(s, B, s.capa === 'suelo' || s.capa === 'lejos'));
+  // Las carreteras y los caminos que caen lejos de todos los sitios con botón van en otro archivo, que baja cuando ya se puede entrar.
+  const aparte = (s: Saco) => s.capa === 'calle' && LUGARES.every((l) => Math.hypot(Math.max(0, Math.abs(l.x - (s.i + 0.5) * LADO) - LADO / 2), Math.max(0, Math.abs(l.z - (s.j + 0.5) * LADO) - LADO / 2)) > 150);
+  const B = new Paquete(), mallas = [...sacos.values()].filter((s) => !aparte(s)).map((s) => envasar(s, B, s.capa === 'suelo' || s.capa === 'lejos'));
+  const A = new Paquete(), lejanas = [...sacos.values()].filter(aparte).map((s) => envasar(s, A, false));
   // Los suelos especiales (plaza, aceras, vasos) se guardan como una rejilla de alturas de 12 cm.
   const suelos = suelosExtra(d).map((s) => {
     const paso = 0.125, nx = Math.ceil((s.x1 - s.x0) / paso) + 1, nz = Math.ceil((s.z1 - s.z0) / paso) + 1, v = new Int16Array(nx * nz);
@@ -135,5 +139,5 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   for (const [k, s] of finos) { const P = new Paquete(), h = envasar(s, P, false); tri += s.p.length / 9; celdas[k] = { nombre: `c_${k.replace(',', '_')}.letux`, datos: P.cerrar({ mallas: [h] }) }; }
   aviso(`fijo: ${mallas.reduce((a, q) => a + q.x[1] / 3, 0)} triángulos en ${mallas.length} trozos; fino: ${tri} en ${finos.size}`);
   const base = B.cerrar({ mallas, suelos, segs: B.meter(segs), cables: B.meter(new Float32Array(urb.cables)), matas: B.meter(matas), celdas: Object.keys(celdas) });
-  return { base, celdas: Object.values(celdas) };
+  return { base, lejana: A.cerrar({ mallas: lejanas }), celdas: Object.values(celdas) };
 }

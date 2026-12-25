@@ -1,5 +1,6 @@
 import { ShapeUtils, Vector2 } from 'three';
 import { alturaFirme as alturaSuelo, alturaTerreno, azar, caja, dentro, pares, type Calle, type Datos } from '../datos';
+import { LUGARES } from '../entrada';
 import { PUEBLO } from '../pueblo';
 import { faldon } from './bordes';
 import { enRejilla, Lamina, limpia, plano } from './lamina';
@@ -56,6 +57,8 @@ function mallaFirmes(d: Datos, m: Malla, rayas: ((l: Lamina) => void)[]) {
   const apunta = (r: P2[], hs: P2[][], mat: number, color: string) => { const V = (q: P2[]) => q.map((v) => new Vector2(...v)), todos = [...r, ...hs.flat()]; for (const t of ShapeUtils.triangulateShape(V(r), hs.map(V))) plano('calles', todos[t[0]], todos[t[1]], todos[t[2]], COTA_FIRME, mat, color); };
   for (const f of d.firmes ?? []) apunta(pares(f.p), f.h.map(pares), MAT[f.mat], f.color);
   apunta(MURETE, [], MAT.hormigon, '#b3a796');
+  // Entrada de hormigón de la calle Real (parcela clara): va en la lámina, para que no acabe en punta sobre el asfalto.
+  for (const s of d.parcelas ?? []) if (s.t === 'claro' && dentro(-57.5, -65.5, s.p)) apunta(pares(s.p), [], MAT.hormigon, '#aca395');
   // Juntas de retracción del hormigón, a escuadra con el eje de la calle.
   for (const c of d.calles) if (c.plano && !/Plaza/.test(c.nombre ?? '')) rayas.push((L0) => m.con(MAT.liso, () => {
     let t = 0;
@@ -72,6 +75,8 @@ function mallaFirmes(d: Datos, m: Malla, rayas: ((l: Lamina) => void)[]) {
   return y;
 }
 
+/** Lejos del casco y de los sitios con botón: ahí el terreno tiene un punto cada 25 m y las cintas no necesitan una fila cada 2,5 m. */
+const alejado = ([x, z]: P2) => Math.hypot(x, z) > 450 && LUGARES.every((l) => Math.hypot(l.x - x, l.z - z) > 150);
 const ENLOSADA = /^$x/;
 
 export function mallaCalles(d: Datos): Malla {
@@ -114,7 +119,7 @@ export function mallaCalles(d: Datos): Malla {
     // Bajo una pieza de firme solo se hunde del todo a más de 2,7 m de su borde: así no queda una rendija de tierra en la junta.
     // Donde se cruzan dos firmes manda el mejor (asfalto, luego hormigón, luego tierra): el otro pasa por debajo y no asoma en picos.
     const rango = (q: number) => (q === MAT.asfalto ? 2 : q === MAT.tierra ? 0 : 1), hondo = (x: number, z: number) => [[0, 0], [2.7, 0], [-2.7, 0], [0, 2.7], [0, -2.7]].every(([i, j]) => firmeEn(d, x + i, z + j)), hunde = (x: number, z: number) => enOtra(c, x, z, (o) => !o.plano && rango(FIRMES.get(o)!) > rango(mat));
-    const filas: V3[][] = muestras.map((p, k) => {
+    const todas: V3[][] = muestras.map((p, k) => {
       const a = muestras[Math.max(0, k - 1)], b = muestras[Math.min(muestras.length - 1, k + 1)];
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       const nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l;
@@ -123,9 +128,20 @@ export function mallaCalles(d: Datos): Malla {
         return [x, alturaSuelo(d, x, z) + sobre - (hondo(x, z) || hunde(x, z) ? 0.14 : firmeEn(d, x, z) ? 0.03 : 0), z];
       });
     });
+    const normales = muestras.map((_, k): P2 => { const a = muestras[Math.max(0, k - 1)], b = muestras[Math.min(muestras.length - 1, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
+    // En lo alejado se quitan las filas que sobran: se unen mientras la recta no se aparte más de 1,5 cm del suelo (arcenes incluidos) y no haya otro firme cerca.
+    const queda = [0]; {
+      const anchas = todas.map((q, k): V3[] => [-1, 1].flatMap((g) => [0.5, 1].map((e): V3 => { const x = muestras[k][0] + normales[k][0] * g * (semi + e), z = muestras[k][1] + normales[k][1] * g * (semi + e); return [x, alturaSuelo(d, x, z) + sobre, z]; })).concat(q));
+      const suelta = muestras.map((p, k) => alejado(p) && anchas[k].every(([x, , z]) => !enOtra(c, x, z) && !firmeEn(d, x, z)));
+      const recta = (a: number, b: number) => { const L = Math.hypot(muestras[b][0] - muestras[a][0], muestras[b][1] - muestras[a][1]) || 1; for (let k = a + 1; k < b; k++) { const t = Math.hypot(muestras[k][0] - muestras[a][0], muestras[k][1] - muestras[a][1]) / L; if (anchas[k].some((v, i) => { const u = anchas[a][i], w = anchas[b][i]; return Math.abs(u[1] + (w[1] - u[1]) * t - v[1]) > 0.015 || Math.hypot(u[0] + (w[0] - u[0]) * t - v[0], u[2] + (w[2] - u[2]) * t - v[2]) > 0.05; })) return false; } return true; };
+      for (let a = 0; a + 1 < muestras.length;) { let b = a + 1; while (b + 1 < muestras.length && b - a < 12 && suelta[a] && suelta[b] && suelta[b + 1] && recta(a, b + 1)) b++; queda.push(b); a = b; }
+    }
+    const filas = queda.map((k) => todas[k]), normalDe = queda.map((k) => normales[k]), lisa = filas.map((q, k) => alejado(muestras[queda[k]]) && q.every((v, f) => Math.abs(q[0][1] + (q[q.length - 1][1] - q[0][1]) * (ancho[f] + 1) / 2 - v[1]) < 0.006));
+    muestras.splice(0, muestras.length, ...queda.map((k) => muestras[k]));
     for (let k = 0; k + 1 < filas.length; k++) {
       // Lo que queda entero bajo una pieza no se dibuja.
       if ([filas[k], filas[k + 1]].every((q) => q.every(([x, , z]) => hondo(x, z)))) continue;
+      if (lisa[k] && lisa[k + 1] && !losas) { const u = ancho.length - 1; m.quad(filas[k][0], filas[k][u], filas[k + 1][u], filas[k + 1][0], matiz(color, azar(c.id * 131 + Math.floor(k / 2) * 5), 0.045), [0, 1, 0]); continue; }
       for (let f = 0; f + 1 < ancho.length; f++) {
         const col = losas ? (k % 9 === 4 ? matiz('#b27f6c', azar(k * 7 + f), 0.06) : matiz('#a29b92', azar(c.id * 131 + k * 17 + f * 3), 0.05))
           : matiz(color, azar(c.id * 131 + Math.floor(k / 2) * 5), 0.045);
@@ -153,10 +169,11 @@ export function mallaCalles(d: Datos): Malla {
       }
     });
     // Dentro del pueblo la carretera no lleva líneas pintadas (comprobado en Street View).
-    if ((c.tipo === 'primary' || c.tipo === 'tertiary') && !c.nombre) {
+    // El ramal de Zárabes tampoco (Street View, abril de 2024).
+    if ((c.tipo === 'primary' || c.tipo === 'tertiary') && !c.nombre && c.id !== 46698674) {
       let acc = 0;
       // Normal compartida en cada vértice: las rayas doblan sin quiebros en las curvas.
-      const normal = (k: number): [number, number] => { const a = muestras[Math.max(0, k - 1)], b = muestras[Math.min(muestras.length - 1, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
+      const normal = (k: number): [number, number] => normalDe[k];
       // Los trazos discontinuos van enteros: si un cruce corta uno, no se pinta el trozo que sobra.
       const cortados = new Set<number>();
       { let t = 0; for (let k = 0; k + 1 < muestras.length; k++) { const [ax, az] = muestras[k], [bx, bz] = muestras[k + 1], t0 = t; t += Math.hypot(bx - ax, bz - az); if (cruces.some(([x, z]) => Math.hypot(ax - x, az - z) <= c.ancho + 4 || Math.hypot(bx - x, bz - z) <= c.ancho + 4)) for (let n = Math.floor(t0 / 7.5); n * 7.5 < t; n++) if (n * 7.5 + 3.5 > t0) cortados.add(n); } cortados.add(Math.floor(t / 7.5)); }
