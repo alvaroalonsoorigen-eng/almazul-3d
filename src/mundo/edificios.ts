@@ -383,7 +383,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         else if (conFachada && e.id === '1231726WM7013S_part1' && P.nx < -0.8 && L > 4) pilares(m, dm, P, ctx.cortes, ale, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6));
         else if (conFachada) fachada(dm, P, ctx, a === principal);
         // Terraza transitable sobre la planta baja: barandilla en los lados sin casa más alta al lado.
-        if (f.az && anillo === ext && L > 0.6 && !esMedianera(idx, p, q)) baranda(dm, P, [[0.03, -0.06, ale + 0.02], [L - 0.03, -0.06, ale + 0.02]], 0.95, f.az);
+        if (f.az && anillo === ext && L > 0.6 && !esMedianera(idx, p, q) && !(e.id === '1130507WM8013S_part1' && a === principal)) baranda(dm, P, [[0.03, -0.06, ale + 0.02], [L - 0.03, -0.06, ale + 0.02]], 0.95, f.az);
         if (plaza && anillo === ext) rematePlaza(e.id, m, dm, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale, vuelo, segs: segmentos, cortes: ctx.cortes, c: f.rc ?? f.c });
         if (f.fe && f.frente && conFachada) {
           const [w, cf] = f.fe, [x0, z0] = f.frente, ini = Math.hypot(p[0] - x0, p[1] - z0) < 0.4, fin = Math.hypot(q[0] - x0, q[1] - z0) < 0.4, s0 = ini ? 0 : L - w;

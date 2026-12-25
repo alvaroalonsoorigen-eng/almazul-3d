@@ -1,6 +1,7 @@
 /** Plaza Mayor, atrio de la iglesia, frontón y pista deportiva de Almazul.
  *  Situado con Street View (abril de 2024 y julio de 2018), fotos del Catastro y ortofoto del IGN. Las medidas son estimadas sobre esas imágenes. */
 import { CUMBRE_SOCIAL, chimeneaSocial } from './plaza';
+import { sueloPlaza } from './plazadetalle';
 import { anotaCable, faldonCerrado } from './bordes';
 import { Color, ShapeUtils, Vector2 } from 'three';
 import { azar } from '../datos';
@@ -160,9 +161,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   // ==================== plaza Mayor ====================
   {
     // La mancha larga del arco hacia el Centro Social va pintada en el propio hormigón (aparejo.ts, manchaPlaza).
-    // Juntas y grietas largas leídas en Street View (2024), con medio metro de error cerca del Ayuntamiento y más lejos de él.
-    const junta = (l: P2[], w: number, c: string, sem: number) => { const q = parte(l, 0.45).map(({ p, u }, k): P2 => { const o = (azar(k * 7 + sem) - 0.5) * 0.09; return [p[0] - u[1] * o, p[1] + u[0] * o]; }); cinta(q, w, 0.178, MAT.hormigon, c, 0.6, 0.12); };
-    junta([[-92, -68], [-96.5, -67.6], [-104.5, -66]], 0.018, '#8f8575', 3); junta([[-94.5, -69.5], [-99, -69], [-105, -68]], 0.034, '#9a8a70', 11); junta([[-100.2, -68.8], [-101.3, -70.4], [-101.5, -72.6]], 0.014, '#8f8575', 23); junta([[-98, -67], [-98.7, -68.9], [-100, -70.5]], 0.017, '#8f8575', 31);
+    sueloPlaza(m, suelo, cinta, choca);
     // tapas: la primera, con su cerco de hormigón claro
     { const [x, z] = [-90.1, -68.7]; m.con(MAT.hormigon, () => { for (let k = 0; k < 24; k++) { const v = (t: number, r: number): V3 => { const a = (t / 24) * 6.2832, X = x + Math.cos(a) * r, Z = z + Math.sin(a) * r; return [X, suelo(X, Z) + 0.181, Z]; }; m.quad(v(k, 0.3), v(k + 1, 0.3), v(k + 1, 0.56), v(k, 0.56), '#c3b8a6', ARRIBA); } }); tapa(x, z); }
     tapa(-89, -67.1); tapa(-100, -64); }
@@ -191,12 +190,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   { const P = frente([-93.1, -79.3], [-83.1, -61.3]), y = suelo(-82.7 - 4.9, -69.7) + 0.05; for (const [a, b] of [[0, 0], [0.012, 0], [0, 0.012], [0.012, 0.012]]) texto(P, 'AYUNTAMIENTO', 10.98 + a, y + 3.46 + b, 0.32, 0.02, '#4a2b27', true, 3.2);
     // Dintel por dentro del pasadizo: tapa el revés de las letras, que se leían en espejo desde atrás.
     m.con(MAT.enfoscado, () => P.plano(m, 9.4, 12.64, y + 3.27, y + 3.94, -0.12, '#c3a08c')); }
-  // rótulo blanco del Centro Social y luminoso de la esquina
-  { const P = frente([-105.3, -67.2], [-110.8, -75.3]), y = suelo(-105.5, -69); caja(P, 5.05, 6.5, y + 4.46, y + 4.86, 0.02, 0.05, '#26262a', MAT.plastico); caja(P, 5.07, 6.48, y + 4.48, y + 4.84, 0.05, 0.056, '#f3f3ef', MAT.plastico); texto(P, 'CENTRO SOCIAL', 5.775, y + 4.59, 0.14, 0.06, '#26262a', true, 1.25);
-    // bases de sombrilla junto a la ventana (vistas en 2024; sitio estimado)
-    for (const [s, v] of [[7.1, 0.75], [9.1, 1.3]]) { const [x, , z] = P.en(s, 0, v), b = suelo(x, z) + FIRME; m.con(MAT.hormigon, () => { for (let k = 0; k < 14; k++) { const e = (t: number, r: number, h: number): V3 => [x + Math.cos((t / 14) * 6.2832) * r, b + h, z + Math.sin((t / 14) * 6.2832) * r], a = ((k + 0.5) / 14) * 6.2832; m.quad(e(k, 0.23, -0.03), e(k + 1, 0.23, -0.03), e(k + 1, 0.21, 0.08), e(k, 0.21, 0.08), '#97938a', [Math.cos(a), 0, Math.sin(a)]); m.tri(e(k, 0.21, 0.08), e(k + 1, 0.21, 0.08), [x, b + 0.1, z], '#a6a298', ARRIBA); } }); m.con(MAT.metal, () => poste(m, x, z, suelo(x, z) - 0.05, b + 0.32, 0.045, GRIS)); choca(x, z, 0.2); } }
-  // luminoso de la esquina: se lee CENTRO SOCIAL arriba; la publicidad de debajo no se reproduce
-  { const P = frente([-112, -62.5], [-105.3, -67.2]), M = P.en(P.L / 2, 0, 0.6), y = suelo(M[0], M[2]), O = P.en(7.57, 0, 0.46); for (const g of [1, -1]) { const Q = hacia(O[0], O[2], [O[0] + P.ux * g * 9, O[2] + P.uz * g * 9]); caja(Q, -0.32, 0.32, y + 5.42, y + 5.425, 0.066, 0.074, '#55565a', MAT.plastico); texto(Q, 'CENTRO', 0, y + 5.66, 0.1, 0.075, '#26262a', true, 0.52); texto(Q, 'SOCIAL', 0, y + 5.49, 0.1, 0.075, '#26262a', true, 0.52); } }
+  // rótulos, luminoso y bases de sombrilla del Centro Social: centrosocial.ts y plazadetalle.ts
   // plataforma con gradas junto al costado de Real 1: tres alturas y, pegado a la casa, un banco corrido (Street View, 2024; medidas estimadas)
   { const P = frente([-78.7, -62.2], [-74.5, -52.5]); caja(P, 0.3, P.L - 0.1, COTA_GRADA, COTA_GRADA + 0.4, 0, 0.42, '#a0968a', MAT.hormigon);
     // Cada altura es un macizo horizontal, con su frente a plomo, el canto gastado y los dos extremos cerrados hasta el suelo.

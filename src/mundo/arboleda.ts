@@ -48,7 +48,7 @@ const SUELTOS: number[][] = [
   // cementerio: cipreses y coníferas, por dentro y por fuera de la tapia
   [73, 364.5, 2.8, CONIFERA, 10], [71.5, 374.5, 0.6, CIPRES, 8], [84.5, 364.5, 4, CONIFERA, 14], [91, 375, 1.4, CIPRES, 14], [100, 386, 1, CIPRES, 13], [102.6, 386.5, 0.9, CIPRES, 11], [104.2, 368, 1, CIPRES, 15], [107, 366.8, 1.7, CIPRES, 13], [127, 367.5, 3.8, CONIFERA, 12], [125, 383.5, 4.3, CONIFERA, 14], [121.5, 397, 3.4, CONIFERA, 12],
   // cabecera del pueblo, por el norte
-  [-7, -207.5, 4.5, PINO, 13], [-13.6, -206.8, 4.2, PINO, 12], [4.2, -213.6, 2.5, FRONDOSO, 6], [-1.3, -245.9, 2.8, FRONDOSO, 7], [-55.2, -226.5, 2, FRUTAL, 6],
+  [-7, -207.5, 4.5, PINO, 13], [-13, -206.6, 4, PINO, 12], [4.2, -213.6, 2.5, FRONDOSO, 6], [-1.3, -245.9, 2.8, FRONDOSO, 7], [-55.2, -226.5, 2, FRUTAL, 6],
   // huerto de frutales jóvenes de la cabecera (matas separables en la aérea de 2023)
   [0.6, -236.8, 1.2, FRUTAL, 2.8], [4.7, -235.6, 1.2, FRUTAL, 2.8], [8.3, -235.8, 1.2, FRUTAL, 2.7], [2.8, -230.6, 1.2, FRUTAL, 2.8],
   // jardín delante de Colmenas 1231510: el de la izquierda, ancho desde abajo; el de la derecha, de tronco claro (foto del Catastro)
@@ -84,7 +84,7 @@ const SUELTOS: number[][] = [
   [-137, -231, 3, FRONDOSO, 6], [-130, -229, 3, FRONDOSO, 6], [-136, -221, 3.2, FRONDOSO, 6], [-129, -218, 3.2, FRONDOSO, 6], [-134, -212, 3, FRONDOSO, 5],
   ...[[-232, -223], [-226, -221], [-220, -224], [-214, -219], [-207, -222], [-226, -214], [-219, -213]].map(([x, z]) => [x, z, 2, FRUTAL, 3.6]),
   // naves del este
-  [378, -257, 3.2, FRONDOSO, 5], [399, -243, 3.6, FRONDOSO, 7],
+  [381, -258, 2.8, FRONDOSO, 5], [400.8, -243.4, 3, FRONDOSO, 7],
 ];
 /** Plantación joven junto al arroyo: cuatro hileras. */
 const HILERAS: [P2, P2, number][] = [[[-127, 191], [-114, 224], 9], [[-119, 188], [-108, 222], 9], [[-116, 183], [-103, 219], 9], [[-108, 183], [-98, 218], 8]];
