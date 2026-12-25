@@ -86,7 +86,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
 
   // ---- mobiliario ----
   /** Señal de dirección blanca en flecha: borde y punta negros, kilómetros junto a la punta y emblema en la cola. */
-  const direccion = (x: number, z: number, cam: P2, y: number, l1: string, l2: string, km: string, izq: boolean, via = '', w = 1.45, emblema = true) => {
+  const direccion = (x: number, z: number, cam: P2, y: number, l1: string, l2: string, km: string, izq: boolean, via = '', w = 1.45, emblema = true, cVia = '#e6b422') => {
     const P = hacia(x, z, cam), b = suelo(x, z) + y, H = via ? 0.6 : 0.44, a = w / 2, k = izq ? -1 : 1, h0 = via ? 0 : 0;
     const f = (e: number, t: number): P2[] => [[(-a + e) * k, b + e], [(a - 0.21 - e * 0.5) * k, b + e], [(a - t) * k, b + H / 2], [(a - 0.21 - e * 0.5) * k, b + H - e], [(-a + e) * k, b + H - e]];
     m.con(MAT.plastico, () => { poli(P, f(0, 0), 0.03, NEGRO); poli(P, f(0.016, 0.06), 0.036, '#f3f2ee'); });
@@ -95,7 +95,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
     const q0 = -a + (emblema ? 0.3 : 0.12), q1 = a - 0.2 - (km ? 0.2 : 0.02), max = q1 - q0, linea = (t: string, yy: number, h: number) => { const n = anchoTexto(t, h, max); texto(P, t, izq ? -q0 - n : q0, yy, h, 0.041, NEGRO, false, max); };
     if (emblema) { const s = (-a + 0.17) * k, c = b + h0 + (via ? 0.2 : H / 2); m.con(MAT.plastico, () => { const e = (r: number): P2[] => [[s - 0.055 * r, c + 0.05 * r], [s - 0.055 * r, c - 0.03 * r], [s, c - 0.085 * r], [s + 0.055 * r, c - 0.03 * r], [s + 0.055 * r, c + 0.05 * r]]; poli(P, e(1), 0.04, '#7c3a2a'); poli(P, e(0.8), 0.043, '#d9a45a'); P.plano(m, s - 0.022, s + 0.022, c - 0.035, c + 0.025, 0.046, '#a8402f'); poli(P, [[s - 0.045, c + 0.06], [s + 0.045, c + 0.06], [s + 0.055, c + 0.1], [s + 0.02, c + 0.08], [s, c + 0.105], [s - 0.02, c + 0.08], [s - 0.055, c + 0.1]], 0.04, '#c98a3a'); }); }
     if (l2) { linea(l1, b + 0.225, 0.13); linea(l2, b + 0.085, 0.085); } else linea(l1, b + H / 2 - 0.065, 0.13);
-    if (via) { const c = ((q0 + q1) / 2) * k; P.plano(m, c - 0.29, c + 0.29, b + 0.42, b + 0.54, 0.038, '#e6b422'); texto(P, via, c, b + 0.445, 0.07, 0.041, NEGRO); }
+    if (via) { const c = ((q0 + q1) / 2) * k; P.plano(m, c - 0.29, c + 0.29, b + 0.42, b + 0.54, 0.038, cVia); texto(P, via, c, b + 0.445, 0.07, 0.041, NEGRO); }
     if (km) texto(P, km, (a - 0.29) * k, b + (via ? 0.2 : H / 2) - 0.065, 0.13, 0.041, NEGRO);
   };
   const patas = (x: number, z: number, cam: P2, h: number, s = 0.45) => { const P = hacia(x, z, cam); for (const q of [-s, s]) { const [a, , b] = P.en(q, 0, -0.075); palo(a, b, h, 0.07); } };
@@ -459,6 +459,28 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   // entrada y salida de la población
   { const cartel = (x: number, z: number, cam: P2, fin: boolean) => { palo(x, z, 1.95); const P = hacia(x, z, cam), y = suelo(x, z) + 1.6, a = 0.47, q: P2[] = [[-a, y], [a, y], [a, y + 0.3], [-a, y + 0.3]]; dorso(P, q, 0.042); m.con(MAT.plastico, () => { poli(P, q, 0.045, fin ? NEGRO : '#c9242c'); poli(P, [[-a + 0.018, y + 0.018], [a - 0.018, y + 0.018], [a - 0.018, y + 0.282], [-a + 0.018, y + 0.282]], 0.05, '#f3f2ee'); if (fin) poli(P, [[-a + 0.02, y + 0.02], [-a + 0.075, y + 0.02], [a - 0.02, y + 0.28], [a - 0.075, y + 0.28]], 0.06, '#c9242c'); }); texto(P, 'ALMAZUL', 0, y + 0.085, 0.13, 0.055, NEGRO, true, 0.82); };
     cartel(-26.7, 171.4, [-33, 150], true); cartel(-170.3, -101, [-184, -122], false); cartel(-163.1, -106, [-152, -84], true); }
+  // cruce de la SO-350 con el ramal de Zárabes (Street View, abril de 2024; sitios triangulados entre cuatro vistas y la aérea, error de 1 a 2 m)
+  { const zar = (x: number, z: number, cam: P2, izq: boolean) => { patas(x, z, cam, 1.1, 0.42); direccion(x, z, cam, 0.98, 'ZÁRABES', '', '4,2', izq, 'SO-P-3112', 1.45, false, '#b06aa8'); };
+    zar(-207.9, -165, [-204.7, -157.4], true); zar(-202.9, -155.3, [-203.6, -163], false);
+    // Gómara a la izquierda y Deza a la derecha, a tope
+    { const c: P2 = [-201.9, -157.6], P = hacia(-195, -161.7, c); for (const [q, t, km, izq] of [[-0.53, 'GÓMARA', '9', true], [0.53, 'DEZA', '16', false]] as [number, string, string, boolean][]) { const [x, , z] = P.en(q, 0, 0), g: P2 = [x + P.nx * 8, z + P.nz * 8]; patas(x, z, g, 1.15, 0.28); direccion(x, z, g, 0.85, t, '', km, izq, '', 1.05, false); } }
+    // STOP octogonal
+    { const x = -202.6, z = -153.9, P = hacia(x, z, [-212, -158.5]), y = suelo(x, z) + 2.05, oct = (q: number): P2[] => Array.from({ length: 8 }, (_, k): P2 => { const a = ((k + 0.5) / 8) * Math.PI * 2; return [(Math.cos(a) * q) / 0.924, y + (Math.sin(a) * q) / 0.924]; }); palo(x, z, 2.3); dorso(P, oct(0.3), 0.045); m.con(MAT.plastico, () => { poli(P, oct(0.3), 0.05, '#f1efea'); poli(P, oct(0.278), 0.055, '#c4402f'); }); texto(P, 'STOP', 0, y - 0.095, 0.19, 0.06, '#f1efea', true, 0.46); }
+    // límite de 50 para quien baja de Gómara; el número se lee pintado en la calzada, justo detrás
+    { const x = -207.9, z = -166.6, P = hacia(x, z, [-215, -181]), y = suelo(x, z) + 2.05; palo(x, z, 2.3); redonda(P, y, 0.3, '#f3f2ee'); texto(P, '50', 0, y - 0.12, 0.24, 0.06, NEGRO, true, 0.36); }
+    // pintura gastada: `pon` coloca en el suelo un dibujo con su izquierda a derecha y su abajo a arriba
+    const pinta = (c: P2, dir: P2, tris: P2[][], color: string, alto = PINTURA) => { const l = Math.hypot(...dir), u = dir[0] / l, w = dir[1] / l; m.con(MAT.enfoscado, () => { for (const T of tris) { const [a, b, q] = T.map(([s, t]): V3 => { const x = c[0] - w * s + u * t, z = c[1] + u * s + w * t; return [x, suelo(x, z) + alto, z]; }); m.tri(a, b, q, color, ARRIBA); } }); };
+    const cuadro = (s0: number, s1: number, t0: number, t1: number): P2[][] => [[[s0, t0], [s1, t0], [s1, t1]], [[s0, t0], [s1, t1], [s0, t1]]];
+    const letrero = (t: string, ancho: number, alto: number, y0: number, quita: (s: number, v: number, ch: string) => boolean = () => false) => { const W = [...t].reduce((q, ch) => q + (GLIFOS[ch]?.[0] ?? 0.4), 0), e = ancho / W, o: P2[][] = []; let x = -ancho / 2; for (const ch of t) { for (const f of glifo(ch)) { const T = f.map(([a, b]): P2 => [x + a * e, y0 + b * alto]); if (!quita((f[0][0] + f[1][0] + f[2][0]) / 3, (f[0][1] + f[1][1] + f[2][1]) / 3, ch)) o.push(T); } x += (GLIFOS[ch]?.[0] ?? 0.4) * e; } return o; };
+    // STOP en la boca del ramal, con la P a medio borrar, y restos de la línea de detención
+    pinta([-204.6, -158.7], [0.995, -0.099], letrero('STOP', 1.95, 1.6, -0.8, (_, v, ch) => ch === 'P' && v < 0.45), '#aaa69c');
+    for (const [q, w] of [[-1.5, 0.5], [0.1, 0.75], [1.35, 0.35]]) pinta([-202.9 + q * 0.42, -158.8 + q * 0.9], [0.862, -0.507], cuadro(-w / 2, w / 2, -0.13, 0.13), '#9b978e');
+    // SO-350, carril que entra al pueblo: círculo con el 50 y dos juegos de trazos cruzados
+    const EJE: P2 = [-199.1, -160.1], U: P2 = [0.507, 0.862], en = (t: number, s: number): P2 => [EJE[0] - U[0] * t - U[1] * s, EJE[1] - U[1] * t + U[0] * s], B = '#c3bfb4';
+    { const c = en(11.5, 1.45), aro: P2[][] = [], N = 32; for (let k = 0; k < N; k++) { const p = (i: number, r: number): P2 => { const a = (i / N) * Math.PI * 2; return [Math.cos(a) * 1.15 * r, Math.sin(a) * 1.9 * r]; }; aro.push([p(k, 1), p(k + 1, 1), p(k + 1, 0.82)], [p(k, 1), p(k + 1, 0.82), p(k, 0.82)]); } pinta(c, U, aro, B); pinta(c, U, letrero('50', 1.2, 2, -1), B); }
+    for (const [t, l] of [[4.8, [0.9, 1.95]], [6.4, [0.6, 1.65]], [7.9, [0.35, 1.3, 2.25]], [15, [0.35, 1.3, 2.25]], [16.5, [0.6, 1.65]], [18, [0.9, 1.95]]] as [number, number[]][]) for (const s of l) pinta(en(t, s), U, cuadro(-0.28, 0.28, -0.26, 0.26), B);
+    // parche oscuro y cuarteado del ramal
+    m.con(MAT.asfalto, () => { const c: P2 = [-208.6, -158.9], N = 18, p = (k: number): V3 => { const a = (k / N) * Math.PI * 2, r = 0.95 + 0.1 * azar((k % N) * 3 + 1) + 0.08 * Math.sin((k % N) * 1.05), x = c[0] + Math.cos(a) * r * 1.25, z = c[1] + Math.sin(a) * r * 0.85; return [x, suelo(x, z) + PINTURA - 0.008, z]; }; for (let k = 0; k < N; k++) m.tri([c[0], suelo(...c) + PINTURA - 0.008, c[1]], p(k), p(k + 1), '#66635f', ARRIBA); }); }
   // espejo convexo de la esquina de Real con San Pedro
   { const P = frente([61.4, -117.7], [51.7, -108.2]), s = 1.8, q = P.en(s, 0, 0.4), y = suelo(q[0], q[2]) + 2.56; m.con(MAT.metal, () => barra(P.en(s, y, -0.05), P.en(s, y, 0.22), 0.025, GRIS));
     const n: V3 = [P.nx * 0.85 - P.ux * 0.45, -0.18, P.nz * 0.85 - P.uz * 0.45], l = Math.hypot(...n), N = n.map((v) => v / l), U = [N[2] / Math.hypot(N[0], N[2]), 0, -N[0] / Math.hypot(N[0], N[2])], W = [U[1] * N[2] - U[2] * N[1], U[2] * N[0] - U[0] * N[2], U[0] * N[1] - U[1] * N[0]], o = P.en(s, y, 0.3), v = (r: number, a: number, d: number): V3 => [0, 1, 2].map((k) => o[k] + (U[k] * Math.cos(a) + W[k] * Math.sin(a)) * r + N[k] * d) as V3;
