@@ -25,6 +25,17 @@ export function mallaTapias(d: Datos, suelo: (x: number, z: number) => number) {
   return { malla: m, segmentos };
 }
 
+/** Larguero entre dos puntos con cotas distintas: sigue la cuesta, igual que los barrotes. h0 y h1 se cuentan desde cada cota. */
+function larguero(m: Malla, a: [number, number], b: [number, number], ya: number, yb: number, ancho: number, h0: number, h1: number, c: Color | string) {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L, w = ancho / 2;
+  const A = (s: number, h: number): V3 => [a[0] - uz * s, ya + h, a[1] + ux * s], B = (s: number, h: number): V3 => [b[0] - uz * s, yb + h, b[1] + ux * s];
+  for (const s of [w, -w]) m.quad(A(s, h0), B(s, h0), B(s, h1), A(s, h1), c, [-uz * Math.sign(s), 0, ux * Math.sign(s)]);
+  m.quad(A(w, h1), A(-w, h1), B(-w, h1), B(w, h1), c, [0, 1, 0]);
+  m.quad(A(w, h0), A(-w, h0), B(-w, h0), B(w, h0), c, [0, -1, 0]);
+  m.quad(A(w, h0), A(-w, h0), A(-w, h1), A(w, h1), c, [-ux, 0, -uz]);
+  m.quad(B(w, h0), B(-w, h0), B(-w, h1), B(w, h1), c, [ux, 0, uz]);
+}
+
 type Seg = [number, number, number, number];
 
 function simplificar(pts: [number, number][], tol: number): [number, number][] {
@@ -289,16 +300,16 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
         const f = i / nPost, x = ax + ux * L * f, z = az + uz * L * f, y = base0 + (base1 - base0) * f;
         prisma(m, x, z, ux, uz, reja.tablas ? 0.09 : 0.05, reja.tablas ? 0.09 : 0.05, y - (reja.malla ? 0.2 : 0), y + H + (reja.malla ? 0.2 : 0), reja.color);
       }
-      const mx = (ax + bx) / 2, mz = (az + bz) / 2, ym = (base0 + base1) / 2;
+      const barra = (ancho: number, h0: number, h1: number, c: string) => larguero(m, [ax, az], [bx, bz], base0, base1, ancho, h0, h1, c);
       if (reja.tablas) {
-        for (const hh of [0.12, 0.42, 0.72]) prisma(m, mx, mz, ux, uz, L, 0.03, ym + hh, ym + hh + 0.2, reja.color);
+        for (const hh of [0.12, 0.42, 0.72]) barra(0.03, hh, hh + 0.2, reja.color);
       } else if (reja.malla) {
-        prisma(m, mx, mz, ux, uz, L, 0.05, ym + H + 0.15, ym + H + 0.2, GRIS);
-        if (tt.opaca) prisma(m, mx, mz, ux, uz, L, 0.02, ym + 0.05, ym + H + 0.1, '#2f5a3c');
-        else for (const hh of [0.35, 0.75, 1.15]) prisma(m, mx, mz, ux, uz, L, 0.015, ym + hh, ym + hh + 0.015, '#9ea5a9');
+        barra(0.05, H + 0.15, H + 0.2, GRIS);
+        if (tt.opaca) barra(0.02, 0.05, H + 0.1, '#2f5a3c');
+        else for (const hh of [0.35, 0.75, 1.15]) barra(0.015, hh, hh + 0.015, '#9ea5a9');
       } else {
-        prisma(m, mx, mz, ux, uz, L + 0.04, 0.05, ym + H - 0.05, ym + H, reja.color);
-        prisma(m, mx, mz, ux, uz, L, 0.03, ym + 0.08, ym + 0.11, reja.color);
+        barra(0.05, H - 0.05, H, reja.color);
+        barra(0.03, 0.08, 0.11, reja.color);
         const nb = Math.max(1, Math.round(L / reja.paso));
         for (let i = 1; i < nb; i++) {
           const f = i / nb;
