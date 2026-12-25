@@ -23,7 +23,7 @@ for c in d['calles']:
 d['calles'] = [c for c in d['calles'] if c['id'] not in fuera] + nuevas
 d['firmes'] = F['firmes']
 S, X = lee('parcelas.json'), lee('cierres.json')
-d['parcelas'] = [{'t': s['t'], 'p': s['p']} for s in S.get('suelos', [])]
+d['parcelas'] = [{'t': s['t'], 'p': s['p']} for s in S.get('suelos', []) + (lee('costuras.json') if os.path.exists(R + '/scripts/costuras.json') else [])]
 def parte(p):
     """Puntos cada 2,5 m como mucho, para que la tapia siga el terreno sin saltos."""
     o = p[:2]

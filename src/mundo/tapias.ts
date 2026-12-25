@@ -189,7 +189,7 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
   if (tt.marco) marco = tt.marco === 7 && tt.tipo !== 'piedra' ? 57 : tt.marco;
   if (tt.remate) remate = tt.remate;
   if (remate === 'teja') matiz(TEJA, azar(id + 't'), 0.08, cRem);
-  else if (remate === 'piedras') matiz('#8f8068', azar(id + 't'), 0.05, cRem);
+  else if (remate === 'piedras') { matiz('#8f8068', azar(id + 't'), 0.05, cRem); cRem.lerp(cMuro, 0.55); }
   else if (remate === 'nada') cRem.copy(cMuro).lerp(new Color('#8d8a80'), 0.55);
   else cRem.copy(cMuro).offsetHSL(0, -0.03, 0.06);
   let porton = -1;
@@ -279,7 +279,7 @@ function tapia(m: Malla, suelo: (x: number, z: number) => number, pts: [number, 
         for (const s of [v, -v]) m.quad(P(p0, s, ya - 0.02), P(p1, s, yb - 0.02), P(p1, s, yb + 0.08), P(p0, s, ya + 0.08), cRem, [nx * Math.sign(s), 0, nz * Math.sign(s)]);
       } else if (remate === 'piedras') {
         // La altura se decide en cada nudo y la comparten las dos piezas: el remate ondula con la pendiente, sin saltos.
-        const nP = Math.max(1, Math.round(L / 0.45)), hh = (i: number) => 0.13 + azar(id + 'r' + (acum + (i * L) / nP).toFixed(1)) * 0.08;
+        const nP = Math.max(1, Math.round(L / 0.45)), hh = (i: number) => 0.12 + azar(id + 'r' + (acum + (i * L) / nP).toFixed(1)) * 0.03;
         for (let i = 0; i < nP; i++) {
           const f0 = i / nP, f1 = (i + 1) / nP, h0 = hh(i), h1 = hh(i + 1);
           const q0: [number, number] = [p0[0] + (p1[0] - p0[0]) * f0, p0[1] + (p1[1] - p0[1]) * f0], q1: [number, number] = [p0[0] + (p1[0] - p0[0]) * f1, p0[1] + (p1[1] - p0[1]) * f1];

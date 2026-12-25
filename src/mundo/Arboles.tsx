@@ -10,10 +10,10 @@ const E: Especie[] = [
   { alto: 2.1, copa: [1.3, 1, 1.3], tronco: 1, grueso: 0.09, verde: '#b3c274', corteza: '#5d4c3c', celda: 1, ramos: 85, tam: 0.45, ramas: 6, lobulo: 0.2 },
   { alto: 6, copa: [3.2, 3.6, 3.2], tronco: 2.8, grueso: 0.19, verde: '#a9bd68', corteza: '#6d5d49', celda: 0, ramos: 190, tam: 0.95, ramas: 7, lobulo: 0.24 },
   { alto: 9, copa: [2.1, 6.4, 2.1], tronco: 3, grueso: 0.18, verde: '#b9c971', corteza: '#8b8574', celda: 0, ramos: 220, tam: 0.85, ramas: 6, lobulo: 0.14 },
-  { alto: 6.4, copa: [0.9, 6.3, 0.9], tronco: 0.5, grueso: 0.13, verde: '#6d8a5a', corteza: '#5d4c3c', celda: 2, ramos: 200, tam: 0.5, ramas: 0 },
+  { alto: 6.4, copa: [0.9, 6.3, 0.9], tronco: 2.6, grueso: 0.13, verde: '#6d8a5a', corteza: '#5d4c3c', celda: 2, ramos: 200, tam: 0.5, ramas: 0 },
   { alto: 5, copa: [2.8, 3.1, 2.8], tronco: 1.6, grueso: 0.2, verde: '#7d9a62', corteza: '#5a4736', celda: 2, ramos: 230, tam: 0.8, ramas: 6, lobulo: 0.18 },
   { alto: 7.8, copa: [5.3, 4.6, 5.3], tronco: 2.8, grueso: 0.32, verde: '#a8bb68', corteza: '#6f6252', celda: 0, ramos: 460, tam: 1.1, ramas: 9, lobulo: 0.22 },
-  { alto: 5, copa: [2.7, 4.9, 2.7], tronco: 0.8, grueso: 0.2, verde: '#6f8f52', corteza: '#5a4736', celda: 2, ramos: 300, tam: 0.8, ramas: 0, lobulo: 0.12 },
+  { alto: 5, copa: [2.7, 4.9, 2.7], tronco: 1.7, grueso: 0.2, verde: '#6f8f52', corteza: '#5a4736', celda: 2, ramos: 300, tam: 0.8, ramas: 0, lobulo: 0.12 },
 ];
 const MAX = 260;
 

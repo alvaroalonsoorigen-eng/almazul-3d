@@ -291,7 +291,7 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   }
   if (m == 1) { capa = 6.; t = 2.2; f = 0.95; rel = 1.6; s.c *= 0.8 + 0.4 * nubes(w.xz * 0.5); }
   else if (m == 2) { capa = 7.; t = 1.6; f = 0.75; rel = 0.7; }
-  else if (m == 3) { s.rug = 0.42; s.met = 0.35; s.c *= 0.9 + 0.2 * ruido(w.xz * 6. + w.y * 9.); return s; }
+  else if (m == 3) { s.rug = 0.42; s.met = 0.35; s.c *= 0.97 + 0.06 * ruido(plano * vec2(5., 0.7)) ; return s; }
   else if (m == 4) { s.rug = 0.06; s.met = 0.; s.c *= 0.7 + 0.6 * nubes(plano * 0.8); return s; }
   else if (m == 5) { capa = 0.; t = 2.4; }
   else if (m == 6) { capa = 8.; t = 3.; f = 0.7; rel = 0.5; s.c *= 1. - 0.42 * manchaPlaza(ws);

@@ -102,7 +102,8 @@ export function mallaCalles(d: Datos): Malla {
     const { color, sobre: base, mat } = firme(c);
     m.mat = losas ? MAT.adoquin : mat;
     // Unos milímetros por calle: donde se cruzan dos firmes no parpadean ni hacen escalón.
-    const sobre = base + (losas ? 0.03 : 0) + (orden++ % 5) * 0.0025;
+    // El asfalto y el hormigón de las cintas van a la misma cota que las piezas del casco: en el cruce no hay escalón.
+    const sobre = (mat === MAT.tierra ? base : COTA_FIRME - 0.012) + (losas ? 0.03 : 0) + (orden++ % 5) * 0.0025;
     const semi = c.ancho / 2;
     // Bajo una pieza de firme solo se hunde del todo a más de 2,7 m de su borde: así no queda una rendija de tierra en la junta.
     // Donde se cruzan dos firmes manda el mejor (asfalto, luego hormigón, luego tierra): el otro pasa por debajo y no asoma en picos.
@@ -117,6 +118,8 @@ export function mallaCalles(d: Datos): Malla {
       });
     });
     for (let k = 0; k + 1 < filas.length; k++) {
+      // Lo que queda entero bajo una pieza no se dibuja.
+      if ([filas[k], filas[k + 1]].every((q) => q.every(([x, , z]) => hondo(x, z)))) continue;
       for (let f = 0; f + 1 < ancho.length; f++) {
         const col = losas ? (k % 9 === 4 ? matiz('#b27f6c', azar(k * 7 + f), 0.06) : matiz('#a29b92', azar(c.id * 131 + k * 17 + f * 3), 0.05))
           : matiz(color, azar(c.id * 131 + Math.floor(k / 2) * 5), 0.045);

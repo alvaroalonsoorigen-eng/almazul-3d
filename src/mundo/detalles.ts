@@ -183,7 +183,9 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
   { const G = (s: number, v: number): P2 => [-93.1 + 0.4856 * s - 0.8742 * v, -79.3 + 0.8742 * s + 0.4856 * v]; firme([G(9.37, 0.05), G(12.67, 0.05), G(12.67, -7.45), G(9.37, -7.45)], 0.19, MAT.asfalto, '#5d5c5c', 1.2); }
   choca(-93.1 + 0.4856 * 1.8 - 0.8742 * 0.62, -79.3 + 0.8742 * 1.8 + 0.4856 * 0.62, 0.2); // papelera de ayuntamiento.ts
   // rótulo del Ayuntamiento, sobre el arco
-  { const P = frente([-93.1, -79.3], [-83.1, -61.3]), y = suelo(-82.7 - 4.9, -69.7) + 0.05; for (const [a, b] of [[0, 0], [0.012, 0], [0, 0.012], [0.012, 0.012]]) texto(P, 'AYUNTAMIENTO', 10.98 + a, y + 3.46 + b, 0.32, 0.02, '#4a2b27', true, 3.2); }
+  { const P = frente([-93.1, -79.3], [-83.1, -61.3]), y = suelo(-82.7 - 4.9, -69.7) + 0.05; for (const [a, b] of [[0, 0], [0.012, 0], [0, 0.012], [0.012, 0.012]]) texto(P, 'AYUNTAMIENTO', 10.98 + a, y + 3.46 + b, 0.32, 0.02, '#4a2b27', true, 3.2);
+    // Dintel por dentro del pasadizo: tapa el revés de las letras, que se leían en espejo desde atrás.
+    m.con(MAT.enfoscado, () => P.plano(m, 9.4, 12.64, y + 3.27, y + 3.94, -0.12, '#c3a08c')); }
   // rótulo blanco del Centro Social y luminoso de la esquina
   { const P = frente([-105.3, -67.2], [-110.8, -75.3]), y = suelo(-105.5, -69); caja(P, 5.05, 6.5, y + 4.46, y + 4.86, 0.02, 0.05, '#26262a', MAT.plastico); caja(P, 5.07, 6.48, y + 4.48, y + 4.84, 0.05, 0.056, '#f3f3ef', MAT.plastico); texto(P, 'CENTRO SOCIAL', 5.775, y + 4.59, 0.14, 0.06, '#26262a', true, 1.25);
     // bases de sombrilla junto a la ventana (vistas en 2024; sitio estimado)
@@ -304,7 +306,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
     fuente(); }
 
   // ==================== frontón ====================
-  { const F: P2[] = [[-35.8, 8.9], [-27.3, 5.4], [-24.5, 14.1], [-21.1, 22.3], [-30.2, 24.15], [-32.3, 20.4]]; firme([[-36, 8.8], [-32, 20.4], [-34.9, 19.2]], 0.175, MAT.hormigon, '#a0998c', 1.8, () => true); firme(F, 0.18, MAT.hormigon, '#a0998c', 1.8, (x, z) => z < 9.6 || (x < -33.4 && z < 19));
+  { const F: P2[] = [[-35.8, 8.9], [-27.3, 5.4], [-24.5, 14.1], [-21.1, 22.3], [-30.2, 24.15], [-32.3, 20.4]]; firme([[-36, 8.8], [-32, 20.4], [-34.9, 19.2]], 0.175, MAT.hormigon, '#a0998c', 1.8, () => true); firme(F, 0.18, MAT.hormigon, '#a0998c', 1.8, () => true);
     // raya azul de falta, a 16 m del frontis (foto del Catastro)
     cinta([[-30.6, 23.6], [-22.68, 20.87]], 0.07, 0.195, MAT.enfoscado, '#4f7bb0', 1, 0.02);
     // poyo de piedra en dos tramos y barandilla azul de aspas con su roseta
@@ -312,6 +314,8 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
       m.marco = { ox: P.x, oz: P.z, ux: P.ux, uz: P.uz, tipo: 2, L: P.L }; caja(P, 0, P.L, b - 0.9, b + 0.62, 0, 0.55, '#a89a86', MAT.piedra); caja(P, 0, P.L, b - 0.9, b + 0.3, -0.5, 0, '#a19380', MAT.piedra); m.marco = null;
       // testeros del poyo con su propio aparejo: con el del frente, la piedra salía estirada
       for (const [u, g] of [[-0.004, -1], [P.L + 0.004, 1]]) { pano(m, P, [u, 0], [u, 0.55], b - 0.9, b + 0.565, 2, '#a89a86', [g, 0]); pano(m, P, [u, -0.5], [u, 0], b - 0.9, b + 0.245, 2, '#a19380', [g, 0]); }
+      // tabica del escalón bajo por el lado de la calle: `caja` no cierra el fondo y la grada parecía volar
+      pano(m, P, [0, -0.503], [P.L, -0.503], b - 0.9, b + 0.255, 2, '#a19380', [0, -1]);
       // losas de coronación, sueltas y con su junta
       for (const [h, z0, z1, n_] of [[0.62, -0.03, 0.58, 9], [0.3, -0.53, 0, 11]]) for (let k = 0; k < n_; k++) caja(P, (P.L * k) / n_ + 0.006, (P.L * (k + 1)) / n_ - 0.006, b + h - 0.05, b + h + 0.012 + 0.006 * azar(k * 3 + n_), z0 - 0.015 * azar(k), z1, matiz('#a99f8e', azar(k * 7 + n_), 0.12).getStyle(), MAT.hormigon);
       m.con(MAT.metal, () => { const y0 = b + 0.62; for (let i = 0; i <= n; i++) { const q = (P.L * i) / n; P.caja(m, q - 0.022, q + 0.022, y0, y0 + 0.95, 0.24, 0.284, Z); }
