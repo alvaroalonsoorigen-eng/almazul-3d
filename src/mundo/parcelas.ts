@@ -11,6 +11,14 @@ const MANTO = {
   solar: ['#a48f76', MAT.parcela, 0.14], claro: ['#aca395', MAT.hormigon, 0],
 } as const;
 
+const CAJAS = new WeakMap<Datos, { s: SueloParcela; b: ReturnType<typeof caja> }[]>();
+/** Suelo de la parcela que hay en un punto, para que el arcén de la calle tome su color. */
+export function orillaEn(d: Datos, x: number, z: number): [string, number, number] | null {
+  let l = CAJAS.get(d); if (!l) CAJAS.set(d, l = (d.parcelas ?? []).map((s) => ({ s, b: caja(s.p) })));
+  const q = l.find(({ s, b }) => x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 && dentro(x, z, s.p)); if (!q) return null;
+  const [c, mat, cubre] = MANTO[q.s.t]; return [c, mat, cubre];
+}
+
 export function mallaParcelas(d: Datos) {
   const m = new Malla();
   (d.parcelas ?? []).forEach((s, n) => {

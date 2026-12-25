@@ -3,6 +3,7 @@ import { alturaFirme as alturaSuelo, alturaTerreno, azar, caja, dentro, pares, t
 import { PUEBLO } from '../pueblo';
 import { faldon, faldonCerrado } from './bordes';
 import { ATRIO } from './monumentos';
+import { orillaEn } from './parcelas';
 import { PATIO } from './propio';
 import { Malla, MAT, matiz, type V3 } from './malla';
 
@@ -17,7 +18,7 @@ function firme(c: Calle): { color: string; sobre: number; mat: number } {
 }
 
 /** Suelo de las calles del casco: piezas que encajan sin solaparse, cortadas por las parcelas del Catastro (scripts/firmes.json). */
-export type PiezaFirme = { mat: 'asfalto' | 'hormigon' | 'tierra'; color: string; p: number[]; h: number[][] };
+export type PiezaFirme = { mat: 'asfalto' | 'hormigon' | 'tierra' | 'adoquin'; color: string; p: number[]; h: number[][] };
 export const COTA_FIRME = 0.17;
 type P2 = [number, number];
 const CAJAS = new WeakMap<Datos, { f: PiezaFirme; b: ReturnType<typeof caja> }[]>();
@@ -47,13 +48,13 @@ export function manto(m: Malla, d: Datos, p: number[], huecos: number[][], sobre
 function mallaFirmes(d: Datos, m: Malla) {
   const casas = d.edificios.map((e) => ({ p: e.p, b: caja(e.p) })), enCasa = (x: number, z: number) => casas.some(({ p, b }) => x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 && dentro(x, z, p));
   // La calle nunca sube al atrio: con su cota, el asfalto trepaba por el muro en el linde.
-  const atrio = ATRIO.flat(), y = (x: number, z: number) => (dentro(x, z, atrio) ? alturaTerreno(d, x, z) : alturaSuelo(d, x, z));
+  const atrio = ATRIO.flat(), y = (x: number, z: number) => (dentro(x, z, atrio) || (x > PATIO.x0 - 0.01 && x < PATIO.x1 + 0.01 && z > PATIO.z0 - 0.01 && z < PATIO.z1 + 0.01) ? alturaTerreno(d, x, z) : alturaSuelo(d, x, z)); // en el borde del patio de la fuente, la cota del patio torcía el pavimento en una tira clara
   const vias = d.calles.filter((c) => !c.plano), enVia = (x: number, z: number) => vias.some((c) => cercaDe(c, x, z, c.ancho / 2 - 0.05));
   for (const f of d.firmes ?? []) {
     const mat = MAT[f.mat]; m.con(mat, () => manto(m, d, f.p, f.h, COTA_FIRME, matiz(f.color, 0.5, 0), undefined, y));
     // Canto exterior: solo donde el firme acaba en tierra, no contra una pared ni contra otro firme.
     const seco = (x: number, z: number) => !!firmeEn(d, x, z) || enCasa(x, z) || enVia(x, z) || (x > PATIO.x0 - 0.8 && x < PATIO.x1 + 0.8 && z > PATIO.z0 - 0.8 && z < PATIO.z1 + 0.8);
-    for (const r of [f.p, ...f.h]) faldonCerrado(m, pares(r), y, COTA_FIRME, f.color, mat, false, seco, r !== f.p);
+    for (const r of [f.p, ...f.h]) faldonCerrado(m, pares(r), y, COTA_FIRME, f.color, mat, false, seco, r !== f.p, (x, z) => orillaEn(d, x, z));
   }
   // Juntas de retracción del hormigón, a escuadra con el eje de la calle.
   for (const c of d.calles) if (c.plano && !/Plaza/.test(c.nombre ?? '')) m.con(MAT.liso, () => {
@@ -131,8 +132,9 @@ export function mallaCalles(d: Datos): Malla {
     // Bordes y testeros: el firme se deshace en un arcén que baja al terreno, sin canto de lámina.
     { const u = ancho.length - 1, dir = (k: number, g: number): [number, number] => { const a = filas[k][0], b = filas[k][u], l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1; return [((b[0] - a[0]) / l) * g, ((b[2] - a[2]) / l) * g]; };
       const y = (x: number, z: number) => alturaSuelo(d, x, z), no = (x: number, z: number) => enOtra(c, x, z) || !!firmeEn(d, x, z), tr = mat === MAT.tierra ? matizado(color) : '#80766a';
-      faldon(m, filas.map((q) => q[0]), (k) => dir(k, -1), y, color, m.mat, c.id % 997, no, tr); faldon(m, filas.map((q) => q[u]), (k) => dir(k, 1), y, color, m.mat, (c.id % 997) + 1, no, tr);
-      for (const [k, h] of [[0, 1], [filas.length - 1, filas.length - 2]]) { const a = filas[k][Math.floor(u / 2)], b = filas[h][Math.floor(u / 2)], l = Math.hypot(a[0] - b[0], a[2] - b[2]) || 1, e: [number, number] = [(a[0] - b[0]) / l, (a[2] - b[2]) / l]; faldon(m, filas[k], () => e, y, color, m.mat, c.id % 991, no, tr); } }
+      const ori = mat === MAT.tierra ? undefined : (x: number, z: number) => orillaEn(d, x, z);
+      faldon(m, filas.map((q) => q[0]), (k) => dir(k, -1), y, color, m.mat, c.id % 997, no, tr, ori); faldon(m, filas.map((q) => q[u]), (k) => dir(k, 1), y, color, m.mat, (c.id % 997) + 1, no, tr, ori);
+      for (const [k, h] of [[0, 1], [filas.length - 1, filas.length - 2]]) { const a = filas[k][Math.floor(u / 2)], b = filas[h][Math.floor(u / 2)], l = Math.hypot(a[0] - b[0], a[2] - b[2]) || 1, e: [number, number] = [(a[0] - b[0]) / l, (a[2] - b[2]) / l]; faldon(m, filas[k], () => e, y, color, m.mat, c.id % 991, no, tr, ori); } }
     // Juntas de retracción del hormigón y su línea central, como en las calles reales del pueblo.
     if (mat === MAT.hormigon && !losas && c.tipo !== 'service') m.con(MAT.liso, () => {
       const J = '#6d675d', e = 0.012, sube = (v: V3): V3 => [v[0], v[1] + 0.006, v[2]];

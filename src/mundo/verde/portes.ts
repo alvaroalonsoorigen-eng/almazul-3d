@@ -74,7 +74,9 @@ const baja = (a: number, b: number, n: number) => Array.from({ length: n + 1 }, 
 /** Tronco con pie ensanchado y raíz honda: en una ladera ningún lado queda en el aire. */
 function tronco(O: Obra, alto: number, g: number, fin: number, c: Color, lisa: boolean, r: () => number, tuerce = 0.1, lados = 8): Vector3[] {
   const h = [-0.9, 0, 0.16, 0.5, ...[0.4, 0.7, 1].map((t) => 0.5 + (alto - 0.5) * t)], pts = h.map((y, i) => V(i > 3 ? (r() - 0.5) * tuerce * 2 : 0, y, i > 3 ? (r() - 0.5) * tuerce * 2 : 0));
-  O.rama(pts, [g * 1.95, g * 1.6, g * 1.22, g, ...[0.4, 0.7, 1].map((t) => g + (fin - g) * t)], lados, c, lisa, 1, 0.1); return pts;
+  O.rama(pts, [g * 1.95, g * 1.6, g * 1.22, g, ...[0.4, 0.7, 1].map((t) => g + (fin - g) * t)], lados, c, lisa, 1, 0.1);
+  if (fin > 0.08) { const p = pts.at(-1)!; O.rama([p, p.clone().add(V(0, fin * 0.7, 0)), p.clone().add(V(0, fin * 1.1, 0))], [fin, fin * 0.75, 0.01], lados, c, lisa, 1); }
+  return pts;
 }
 /** Ramas del tronco a cada racimo, y ramillas que se abren dentro. */
 function ramaje(O: Obra, desde: (q: Racimo) => Vector3, R: Racimo[], g: number, c: Color, lisa: boolean, r: () => number, cae = 0.2, principales = 99) {
@@ -107,14 +109,18 @@ const HACER: Record<Porte, (O: Obra, r: () => number) => void> = {
   podado(O, r) {
     // Poda de plaza: tronco corto, brazos con muñones y una copa ancha y alta de brotes. En hilera, los flancos se tocan y hacen banda.
     const c = new Color('#bdb5a0'), cruz = tronco(O, 1.85, 0.17, 0.16, c, true, r, 0.04, 8).at(-1)!, R: Racimo[] = [{ c: V(0.1, 3.2, 0), r: V(1.0, 0.92, 1.0) }];
-    for (let k = 0; k < 7; k++) { const a = k * 0.8976 + r() * 0.3, p = V(Math.cos(a) * 1.05, 2.6 + r() * 0.18, Math.sin(a) * 1.05); O.rama([cruz, V(p.x * 0.55, 2.28, p.z * 0.55), p], [0.12, 0.09, 0.075], 6, c, true, k % 2 ? -1 : 1); O.rama([p, p.clone().add(V(p.x * 0.07, 0.1, p.z * 0.07)), p.clone().add(V(p.x * 0.1, 0.2, p.z * 0.1))], [0.08, 0.12, 0.05], 6, c, true, -1); const q = 0.72 + r() * 0.16; R.push({ c: V(p.x * 1.02, 2.78 + r() * 0.42, p.z * 1.02), r: V(q, 0.86 + r() * 0.2, q) }); }
+    O.rama([cruz.clone().setY(1.7), cruz, cruz.clone().add(V(0, 0.13, 0)), cruz.clone().add(V(0, 0.2, 0))], [0.165, 0.185, 0.13, 0.01], 8, c, true, 1); // nudo que cierra el corte
+    for (let k = 0; k < 7; k++) { const a = k * 0.8976 + r() * 0.3, p = V(Math.cos(a) * 1.05, 2.6 + r() * 0.18, Math.sin(a) * 1.05); O.rama([V(cruz.x, 1.72, cruz.z), V(p.x * 0.2, 1.98, p.z * 0.2), V(p.x * 0.58, 2.3, p.z * 0.58), p], [0.1, 0.115, 0.088, 0.075], 6, c, true, k % 2 ? -1 : 1); O.rama([p, p.clone().add(V(p.x * 0.07, 0.1, p.z * 0.07)), p.clone().add(V(p.x * 0.1, 0.2, p.z * 0.1))], [0.08, 0.12, 0.05], 6, c, true, -1); const q = 0.72 + r() * 0.16; R.push({ c: V(p.x * 1.02, 2.78 + r() * 0.42, p.z * 1.02), r: V(q, 0.86 + r() * 0.2, q) }); }
     follaje(O, { racimos: R, centro: V(0, 2.5, 0), celda: ANCHA, verde: '#768f50', ramos: 430, tam: 0.33 }, r);
   },
   cipres(O, r) {
-    tronco(O, 5, 0.13, 0.05, new Color('#8b7a68'), false, r, 0.02, 6); const c = new Color('#738565');
-    for (let k = 0; k < 270; k++) {
-      const t = Math.pow((k + 0.5) / 270, 0.92), a = k * 2.39996 + r() * 0.4, w = 0.96 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.16 + t * 0.84)), 0.62) * (t > 0.6 ? 1 - (t - 0.6) * 0.75 : 1) * (0.9 + 0.13 * Math.sin(a * 3 + t * 11)), f = 0.7 + 0.3 * r(), l = V(Math.cos(a), 0, Math.sin(a)), s = 0.46 * (1 - t * 0.35) * (0.85 + r() * 0.3);
-      O.hoja(l.clone().multiplyScalar(w * f * 0.86).setY(0.42 + t * 8.0), l.clone().add(V((r() - 0.5) * 0.9, (r() - 0.5) * 0.3, (r() - 0.5) * 0.9)).normalize(), V(l.x * 0.12, 1, l.z * 0.12), s * 0.72, s * 1.25, ESCAMA, c.clone().multiplyScalar((0.55 + 0.45 * ((f - 0.7) / 0.3)) * (0.82 + 0.2 * t) * (0.88 + r() * 0.24)), l.clone().add(V(0, 0.25, 0)).normalize(), k % 3 ? -1 : 1.6);
+    tronco(O, 5, 0.13, 0.05, new Color('#8b7a68'), false, r, 0.02, 6); const c = new Color('#738565'), ancho = (t: number) => 0.96 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.16 + t * 0.84)), 0.62) * (t > 0.6 ? 1 - (t - 0.6) * 0.75 : 1);
+    // Corazón oscuro: tapa la vista de lado a lado, y las ramillas pueden ser pequeñas.
+    const N = [0, 0.05, 0.25, 0.5, 0.75, 0.93]; O.rama(N.map((t) => V(0, 0.5 + t * 8.1, 0)), N.map((t, i) => (i ? ancho(t) * 0.7 : 0.05)), 8, new Color('#55664a'), false, 1);
+    const n = TACTIL ? 380 : 560;
+    for (let k = 0; k < n; k++) {
+      const t = Math.pow((k + 0.5) / n, 0.92), a = k * 2.39996 + r() * 0.9, w = ancho(t) * (0.9 + 0.1 * Math.sin(a * 3 + t * 11) + 0.07 * (r() - 0.5)), f = 0.72 + 0.28 * r(), l = V(Math.cos(a), 0, Math.sin(a)), s = (TACTIL ? 0.45 : 0.38) * (1 - t * 0.3) * (0.7 + r() * 0.6), lado = (r() - 0.5) * 0.7;
+      O.hoja(l.clone().multiplyScalar(w * f * 0.9).setY(0.72 + t * 7.8 + (r() - 0.5) * 0.2), l.clone().add(V((r() - 0.5) * 1.1, (r() - 0.5) * 0.4, (r() - 0.5) * 1.1)).normalize(), V(l.x * 0.22 - l.z * lado, 1, l.z * 0.22 + l.x * lado), s * 0.8, s * 1.15, ESCAMA, c.clone().multiplyScalar((0.68 + 0.32 * ((f - 0.72) / 0.28)) * (0.8 + 0.22 * t) * (0.8 + r() * 0.4)), l.clone().add(V(0, 0.25, 0)).normalize(), k % 3 ? -1 : 1.6);
     }
   },
   pino(O, r) {

@@ -18,6 +18,7 @@ casas = unary_union([Polygon(par(e['p'])).buffer(0) for e in d['edificios']])
 muros = unary_union([LineString(par(t)).buffer(.22, cap_style=2, join_style=2) for t in d['tapias'] if len(t) > 3])
 cerca = casas.buffer(40)
 def firme(c):
+    if 'Quiñoner' in (c.get('nombre') or ''): return 'hormigon'      # como en src/pueblo.ts: esa carretera se dibuja clara
     if c.get('firme') == 'asphalt' or c['tipo'] in ('primary', 'tertiary'): return 'asfalto'
     return 'tierra' if c['tipo'] in ('track', 'path', 'footway') else 'hormigon'
 cinta = [(firme(c), LineString([(c['p'][k], c['p'][k + 2]) for k in range(0, len(c['p']), 3)]).buffer(c['ancho'] / 2, cap_style=2).intersection(cerca)) for c in d['calles'] if not c.get('plano') and len(c['p']) > 5]
@@ -26,9 +27,12 @@ cintas = unary_union([g for m, g in cinta if m != 'tierra'])
 ruta = unary_union([LineString([(c['p'][k], c['p'][k + 2]) for k in range(0, len(c['p']), 3)]).buffer(c['ancho'] / 2 + .3, cap_style=2).intersection(cerca) for c in d['calles'] if c['tipo'] in ('primary', 'secondary', 'tertiary')])
 # Donde no se toca: lo hecho a mano y las parcelas con suelo propio.
 CORTE = json.load(open(R + '/scripts/firmes_calles.json')) if os.path.exists(R + '/scripts/firmes_calles.json') else {}
+# Retoques leídos en foto sobre las piezas base: `quitaFirme` (ahí es tierra) y `ponFirme` (paño con otro suelo, que manda sobre los demás).
+quita = unary_union([Polygon(q['p']).buffer(0) for q in CORTE.get('quitaFirme', [])]); pon = [(f['mat'], f['color'], Polygon(f['p']).buffer(0).difference(casas.buffer(-.1, join_style=2))) for f in CORTE.get('ponFirme', [])]
+pieza = [(m, c, g.difference(quita).difference(unary_union([p for _, _, p in pon]))) for m, c, g in pieza] + pon
 veda = unary_union([Polygon(p).buffer(0) for p in CORTE.get('noRelleno', [])] + [Polygon(par(s['p'])).buffer(0) for s in d.get('parcelas', [])])
 duro = unary_union([g for m, _, g in pieza if m != 'tierra'])
-verde = unary_union([Polygon(p).buffer(0) for p in CORTE.get('verde', [])])   # isletas: solo se les redondea la muesca, no se invaden
+verde = unary_union([Polygon(p).buffer(0) for p in CORTE.get('verde', [])] + [quita])   # isletas: solo se les redondea la muesca, no se invaden
 # 1. Picos: las lenguas de menos de 70 cm que no van pegadas a una pared se quitan.
 pico = [q for q in trozos(duro.difference(abre(duro, PICO))) if q.area > .02 and q.distance(casas) > .3 and q.distance(cintas) > .3]
 # Y las esquinas vivas que dan a campo abierto se redondean: en la foto el borde gastado nunca hace escuadra.
@@ -62,6 +66,9 @@ sale = []
 for i, (m, c, g) in enumerate(pieza): sale.append((m, c, unary_union([g] + [q.buffer(.015, join_style=2) for q in suma.pop(i, [])])))
 for (m, c), l in suma.items(): sale.append((m, c, unary_union([q.buffer(.015, join_style=2) for q in l])))
 firmes, hecho = [], Polygon()
+# Junto a una cinta del mismo firme la pieza monta 45 cm sobre ella: a tope quedaba un hilo de tierra en la junta.
+monta = {t: unary_union([g for m, g in cinta if m == t]).difference(unary_union([g for m, g in cinta if m not in (t, 'tierra')])).difference(dentro).difference(quita) for t in ('asfalto', 'hormigon')}
+sale = [(m, c, unary_union([g, g.buffer(.45, join_style=2).intersection(monta[m])]) if m in monta else g) for m, c, g in sale]
 for m, c, g in sale:
     g = g.difference(hecho); hecho = hecho.union(g)
     for q in trozos(g):
