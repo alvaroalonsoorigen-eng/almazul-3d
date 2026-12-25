@@ -5,6 +5,7 @@ import { bajante, caja_, type Hueco } from './carpinteria';
 import { MAT, matiz, type Malla, type V3 } from './malla';
 import type { Pared } from './pared';
 import { arbusto, hojas, prisma } from './piezas';
+import { nube, rasgado, rotura, suave, velo } from './revocos';
 
 type Suelo = (x: number, z: number) => number;
 type K = { m: Malla; d: Malla; P: Pared; L: number; g: (u: number) => number; ale: number; techo: (u: number) => number; cortes: Hueco[] };
@@ -71,7 +72,10 @@ const OBRA: Record<string, [number, Pieza][] | undefined> = {
   // Hospital 6: jambas y dintel de cemento claro; en el costado del callejón, piedra abajo y barro donde falta el revoco.
   '1330412WM7013S_part1': [
     [4.01, (k) => capa(k, 0, k.L, (u) => k.g(u) - 0.1, () => k.g(2) + 3.35, 3, '#c6b79b')],
-    [7.93, (k) => { capa(k, 0, k.L, (u) => k.g(u) - 0.1, (u) => k.g(u) + 1.25 + 0.3 * onda(u * 1.7), 2, '#96705a'); capa(k, k.L - 3.1, k.L - 0.5, (u) => k.g(u) + 1.05, (u) => k.g(u) + 1.15 + Math.min(1, 1.6 * (u - k.L + 3.1), 1.6 * (k.L - 0.5 - u)) * (0.55 + 0.9 * onda(u * 1.5 + 2) + 0.35 * onda(u * 5.3)), 47, '#8f5d43', 0.01); }],
+    [7.93, (k) => { const s = k.L - 0.55;
+      rotura(k, [k.L - 3.2, 1.2, s, 3.6], (u, y) => { const x = (u - k.L + 1.75) / 1.2; return Math.min(3.05 * Math.sqrt(Math.max(0, 1 - Math.abs(x) ** 2.6)) - y, 1) + 0.75 * (nube(u * 1.3 + 5, y * 1.3) - 0.5) + 0.3 * (nube(u * 6, y * 6) - 0.5); }, '#8f705a', 47, 0.009, 0.05);
+      velo(k, [k.L - 2.6, 1.4, k.L - 1.0, 2.7], (u, y) => suave(0.95, 0.6, Math.hypot((u - k.L + 1.8) / 0.62, (y - 2.0) / 0.62) + 0.5 * (nube(u * 4, y * 4) - 0.5)), '#b7957a', { d: 0.0135, E: 0.06, base: '#8f705a', tipo: 47 });
+      rotura(k, [0, -0.2, k.L, 2.1], (u, y) => rasgado(k, u, y, 1.4), '#96705a', 2, 0.018); }],
   ],
   // Real 23: adobe pálido sobre la mampostería, con borde irregular.
   '1330419WM7013S_part1': [[5.27, (k) => capa(k, 0, k.L, (u) => k.g(u) + 1.45 + 0.5 * onda(u * 1.1), k.techo, 47, '#bd8a68')], [6.87, (k) => capa(k, 0, k.L, (u) => k.g(u) + 1.7 + 0.5 * onda(u * 1.1 + 4), k.techo, 47, '#b5704c')]],

@@ -5,6 +5,7 @@ import { entrante, metida, pano } from './casas';
 import { bajante, type Hueco } from './carpinteria';
 import { MAT, matiz, type Malla, type V3 } from './malla';
 import { Pared } from './pared';
+import { nube, rasgado, rotura, suave, velo } from './revocos';
 
 type P2 = [number, number];
 type Suelo = (x: number, z: number) => number;
@@ -63,7 +64,11 @@ const OBRA: Record<string, [number, Pieza][] | undefined> = {
   // Colmenas 21: escombro y roca al pie, en la esquina.
   '1231509WM7013S_part1': [[8.9, (k) => pedriza(k, 1.2, k.L - 0.02, 0.95, 0.8, '#80503f')], [3.13, (k) => pedriza(k, 0.02, 1.2, 0.7, 0.5, '#80503f')]],
   // Colmenas 24: costado a la calle con el revoco por capas: cemento gris en diagonal, junta blanca y pie rojizo gastado.
-  '1231904WM7013S_part1': [[8.62, (k) => { parche(k, 0.02, k.L - 0.02, (u) => 2.9 + 0.17 * u, 3, '#9a8a74', 0.008); parche(k, 0.02, k.L - 0.02, () => 1.75, 3, '#9a7763', 0.014); parche(k, 0.02, k.L - 0.02, () => 0.55, 2, '#8b7468', 0.02); }]],
+  '1231904WM7013S_part1': [[8.62, (k) => {
+    velo(k, [0, 1.2, k.L, 5.4], (u, y) => suave(-0.1, 0.12, rasgado(k, u, y, 2.9 + 0.17 * u, 0.7, 0.3)) * (0.8 + 0.3 * nube(u * 1.3, y * 1.3)), '#9a8a74', { E: 0.1 });
+    velo(k, [0, 0.2, k.L, 2.6], (u, y) => suave(-0.12, 0.12, rasgado(k, u + 20, y, 1.75, 0.6, 0.3)) * (0.75 + 0.35 * nube(u * 1.1 + 9, y * 1.1)), '#9a7763', { E: 0.1, d: 0.0125, base: '#9a8a74', tipo: 3 });
+    rotura(k, [0, -0.2, k.L, 1.1], (u, y) => rasgado(k, u + 40, y, 0.55), '#8b7468', 2, 0.018); }]],
+
   // Carretera, casa amarilla: esquinas blancas en relieve y triángulos del cuerpo bajo.
   '1328202WM7012N_part1': [[12.65, (k) => k.d.con(MAT.enfoscado, () => { for (const [a, b] of [[0, 0.38], [k.L - 0.38, k.L]]) k.P.caja(k.d, a, b, k.g(k.L - (a + b) / 2) - 0.15, k.ale - 0.02, 0, 0.03, '#e9e6dd'); })]],
   '1328202WM7012N_part3': [[3.23, (k) => k.d.con(MAT.metal, () => { const y = k.g(1.6) + 2.75; for (let i = 0; i < 5; i++) { const u = 0.55 + i * 0.53; k.d.tri(en(k, u - 0.13, y, 0.02), en(k, u + 0.13, y, 0.02), en(k, u, y + 0.2, 0.02), '#4b4438', [k.P.nx, 0, k.P.nz]); } })]],

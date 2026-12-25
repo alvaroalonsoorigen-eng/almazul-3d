@@ -3,6 +3,7 @@
 import { bajante, puertaR, recercado, ventanaR, type Hueco } from './carpinteria';
 import { baranda, barra, entrante, fondo, metida, pano, type Obra } from './casas';
 import { type Malla, MAT } from './malla';
+import { hojas } from './piezas';
 import { Pared } from './pared';
 
 type P2 = [number, number];
@@ -57,12 +58,14 @@ export function real30(m: Malla, d: Malla, P: Pared, _g: number, ale: number, co
   mata(d, P, [[7.55, 0.55], [7.6, 1.2], [7.7, 1.9]].map(([u, y]) => [u, gs(S(u)) + y]), 0.24, 11);
 }
 
-/** Planta trepadora: hojas sueltas pegadas al muro a lo largo de una línea [u, cota]. */
+/** Planta trepadora: hojas pegadas al muro a lo largo de una línea [u, cota], más anchas a trechos; el mismo recurso que la de Real 15. */
 function mata(d: Malla, P: Pared, r: number[][], ancho: number, sem: number) {
-  const az = (n: number) => { const v = Math.sin(n * 127.1 + sem * 311.7) * 43758.5453; return v - Math.floor(v); }; let i = 0;
-  d.con(MAT.hoja, () => { for (let k = 0; k + 1 < r.length; k++) { const [a, ya] = r[k], [b, yb] = r[k + 1], n = Math.ceil(Math.hypot(b - a, yb - ya) * 26);
-    for (let j = 0; j < n; j++, i++) { const t = j / n, u = a + (b - a) * t + (az(i) - 0.5) * 2 * ancho, y = ya + (yb - ya) * t + (az(i + 500) - 0.5) * 2 * ancho, q = 0.03 + az(i + 900) * 0.11, l = 0.05 + az(i + 77) * 0.05, g = (az(i + 33) - 0.5) * 0.06, s = P.L - u, c = ['#4f6b35', '#5d7a3e', '#42592d', '#6b8447'][i % 4];
-      d.quad(P.en(s - l, y - l * 0.7, q), P.en(s + l, y - l, q + g), P.en(s + l * 0.8, y + l, q + g), P.en(s - l * 0.9, y + l * 0.8, q), c, [P.nx, 0.4, P.nz]); } } });
+  const l = r.slice(1).map((q, k) => Math.hypot(q[0] - r[k][0], q[1] - r[k][1])), L = l.reduce((a, b) => a + b, 0);
+  d.con(MAT.hoja, () => { for (const [n, tam, q, ab, T] of [[230, 0.1, 0.03, 0.8, ['#2f4722', '#3a5528']], [200, 0.085, 0.1, 1, ['#3f5c2a', '#4f7034', '#5d7f3b']]] as [number, number, number, number, string[]][]) hojas(d, Math.round(n * L), sem * 17.3 + q, tam, T, (a, b) => {
+    let t = a * L, k = 0; while (k < l.length - 1 && t > l[k]) t -= l[k++];
+    const f = Math.min(1, t / l[k]), [u0, y0] = r[k], [u1, y1] = r[k + 1], dx = (u1 - u0) / l[k], dy = (y1 - y0) / l[k], w = ancho * ab * (0.62 + 0.38 * Math.sin(a * 23 + sem) + 0.18 * Math.sin(a * 61)), v = (b * 2 - 1) * Math.abs(b * 2 - 1) ** 0.4 * w;
+    return { p: P.en(P.L - (u0 + (u1 - u0) * f - dy * v), y0 + (y1 - y0) * f + dx * v - 0.03, q + 0.05 * (1 - (v / w) ** 2)), n: [P.nx - P.ux * -dy * v, 0.3, P.nz - P.uz * -dy * v] };
+  }); });
 }
 
 /** Nave de San Pedro 35: el marco rojo del portón de chapa, su viga y la puertecita (foto del Catastro). */
@@ -108,7 +111,7 @@ function casa53(d: Malla, P: Pared, o: Obra) {
 /** San Pedro 51 (1330504), costado al nordeste: cerco de sillar de sus dos ventanas (Street View). */
 function costado51(d: Malla, P: Pared, o: Obra) {
   if (Math.abs(P.L - 10.82) > 0.12) return;
-  const s = P.L - 5.57, g = o.g(s); for (const [w, a, b] of [[0.7, 1.95, 2.8], [0.7, 4.5, 5.65]]) recercado(d, P, { a: s - w / 2, b: s + w / 2, y0: g + a, y1: g + b }, 0.17, '#b8976c', false, 0.02, MAT.piedra);
+  const s = P.L - 6.07, g = o.g(s); for (const [w, a, b] of [[0.65, 1.95, 2.75], [0.65, 4.75, 5.9]]) recercado(d, P, { a: s - w / 2, b: s + w / 2, y0: g + a, y1: g + b }, 0.17, '#b8976c', false, 0.02, MAT.piedra);
 }
 
 /** Contraventana de tablas con un ventanillo, y su cerco encalado. */

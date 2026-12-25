@@ -7,6 +7,7 @@ import { MAT, matiz, type Malla, type V3 } from './malla';
 import type { Pared } from './pared';
 import { silo } from './campo';
 import type { Segmento } from './edificios';
+import { nube, rasgado, suave, velo } from './revocos';
 
 type Suelo = (x: number, z: number) => number;
 type P2 = [number, number];
@@ -133,7 +134,8 @@ const MUROS: [string, P2, P2, (x: Cx) => void][] = [
   }],
   ['42033A00305036_part1', [141.1, -75.5], [135.7, -66.5], (x) => {
     for (const [u, w] of [[3.39, 0.7], [6.7, 0.75]]) tapada(x, u, w, x.g(u) + 2.75, x.g(u) + 3.85, '#6d2a2b', '#d5c6a8');
-    parche(x, 0.05, 8.1, (u) => x.g(u) + 1.75 + 0.35 * Math.sin(u * 1.7) * 0.5 + (u > 7.4 ? -0.5 : 0), 57, '#c9b48e');
+    // Encalado del pie: mancha pálida con el barro asomando a ronchas, que se pierde hacia la esquina del portón.
+    velo(x, [0, -0.2, 8.6, 2.5], (u, y) => suave(-0.08, 0.14, Math.min(rasgado(x, u, y, 1.9, 0.35, 0.22), rasgado(x, y + 9, u, 7.7, 0.7, 0.3))) * (0.98 - 0.75 * suave(0.52, 0.68, nube(u * 1.5 + 3, y * 1.9))), '#d3c09c', { E: 0.09 });
   }],
   // Pajar de adobe del camino: puerta de chapa oscura, sin timbre ni nada más.
   ['42033A00305022_part1', [158.2, 3.6], [161.2, -0.4], (x) => {

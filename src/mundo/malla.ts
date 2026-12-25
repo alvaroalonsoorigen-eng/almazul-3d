@@ -74,6 +74,14 @@ export class Malla {
     }
   }
 
+  /** Triángulo de pared con un color en cada vértice: manchas que se funden con el revoco. */
+  triV(a: V3, b: V3, c: V3, ca: Color, cb: Color, cc: Color, hacia: V3) {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    if ((uy * vz - uz * vy) * hacia[0] + (uz * vx - ux * vz) * hacia[1] + (ux * vy - uy * vx) * hacia[2] < 0) { const t = b, k = cb; b = c; c = t; cb = cc; cc = k; }
+    const i = this.n; this.tri(a, b, c, ca);
+    [ca, cb, cc].forEach((e, q) => { const k = (i + q) * 4; this.col[k] = byte(e.r); this.col[k + 1] = byte(e.g); this.col[k + 2] = byte(e.b); });
+  }
+
   /** Triángulo con normal y color por vértice, mirando hacia arriba: la lámina de pavimento. */
   triSC(a: V3, b: V3, c: V3, ns: [V3, V3, V3], cs: [Color, Color, Color]) {
     if ((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) < 0) { const t = b; b = c; c = t; ns = [ns[0], ns[2], ns[1]]; cs = [cs[0], cs[2], cs[1]]; }

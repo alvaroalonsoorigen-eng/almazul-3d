@@ -5,6 +5,7 @@ import { barra } from './casas';
 import { bajante, type Hueco } from './carpinteria';
 import { MAT, matiz, type Malla, type V3 } from './malla';
 import { Pared } from './pared';
+import { actual, nube, suave, velo, velos, zonas as campo } from './revocos';
 
 type P2 = [number, number];
 type Suelo = (x: number, z: number) => number;
@@ -32,13 +33,16 @@ function pano8(k: K, u0: number, u1: number, abajo: (u: number) => number, alto:
 
 /** Revoco caído, parche o mancha de borde irregular. Zonas [u, y, radio u, radio y, cantidad de 0 a 1]; no pisa los huecos. */
 function mancha(k: K, zonas: [number, number, number, number, number][], c: string, tipo = 0, d = 0.008, E = 0.07) {
+  if (tipo === 2 || k.tope) E = Math.min(E, 0.045);
+  // En las tapias no se sabe el color exacto de debajo: allí se queda el contorno rasgado.
+  if (!tipo && d < 0.0145 && !k.tope) { const { caja: q, A } = campo(k, zonas); velo(k, q, A, c, { d }); return; }
   const S = zonas[0][0] * 97 + k.P.x, memo = new Map<number, number>();
   const al = (x: number, y: number) => { const n = x * 4099 + y; let v = memo.get(n); if (v === undefined) memo.set(n, (v = azar(n + S))); return v; };
   const ru = (x: number, y: number) => { const a = Math.floor(x), b = Math.floor(y), i = (x - a) ** 2 * (3 - 2 * (x - a)), j = (y - b) ** 2 * (3 - 2 * (y - b)); return (al(a, b) * (1 - i) + al(a + 1, b) * i) * (1 - j) + (al(a, b + 1) * (1 - i) + al(a + 1, b + 1) * i) * j; };
   const F = (x: number, y: number) => {
     let q = -1; for (const [a, b, rx, ry, n] of zonas) q = Math.max(q, n * (1 - Math.hypot((x - a) / rx, (y - b) / ry)));
     if (q <= 0 || y > (k.tope ?? 99) || k.g(x) + y > k.ale - 0.04 || !libre(k, x, k.g(x) + y, 0.07)) return -0.2;
-    return 0.5 * ru(x * 3.6, y * 3) + 0.32 * ru(x * 9 + 40, y * 7 + 9) + 0.18 * ru(x * 21 + 80, y * 17 + 30) - 0.7 + 0.42 * q;
+    return 0.42 * ru(x * 3.6, y * 3) + 0.3 * ru(x * 9 + 40, y * 7 + 9) + 0.28 * ru(x * 21 + 80, y * 17 + 30) - 0.7 + 0.42 * q;
   };
   const x0 = Math.max(0.02, Math.min(...zonas.map((z) => z[0] - z[2]))), x1 = Math.min(k.L - 0.02, Math.max(...zonas.map((z) => z[0] + z[2]))), y0 = Math.min(...zonas.map((z) => z[1] - z[3])), y1 = Math.max(...zonas.map((z) => z[1] + z[3]));
   const nx = Math.max(1, Math.floor((x1 - x0) / E)), ny = Math.ceil((y1 - y0) / E), V = Array.from({ length: ny + 1 }, (_, b) => Array.from({ length: nx + 1 }, (_, a) => F(x0 + a * E, y0 + b * E)));
@@ -85,12 +89,14 @@ function bajo10(k: K, alto = 1.75) {
 }
 /** Castillo 12, esquina de Hospital: cerco de humedad con verdín sobre el resalto del revoco (foto del Catastro). Nace en punta, engorda hacia la esquina y se afina al final. */
 function ocre12(k: K, raya: (u: number) => number, izq: boolean) {
-  const n = Math.ceil(k.L / 0.07), v = (i: number) => (k.L * i) / n, s = (q: number) => { const e = Math.min(1, Math.max(0, q)); return e * e * (3 - 2 * e); };
-  const G = (u: number) => { const q = u / k.L; return izq ? s((q - 0.15) / 0.2) * (0.6 + 0.4 * q) : (0.45 + 0.55 * s((1 - q) / 0.55)) * s((1 - q) / 0.12); };
-  const cinta = (gr: number, c: string, d: number, ruido: number, sem: number) => k.d.con(MAT.enfoscado, () => { const e = (i: number): [number, number] => { const u = v(i), w = gr * G(u), m = k.g(u) + raya(u) + 0.05 * onda(u * 1.3 + k.P.x); return [m - w * (0.55 + ruido * (onda(u * 2.9 + sem) + 0.3 * onda(u * 9 + sem))), m + w * (0.45 + ruido * 0.7 * (onda(u * 3.7 + sem + 9) + 0.25 * onda(u * 11 + sem)))]; };
-    for (let i = 0; i < n; i++) { const [a0, a1] = e(i), [b0, b1] = e(i + 1); if (a1 - a0 < 0.004 && b1 - b0 < 0.004) continue; k.d.quad(en(k, v(i), a0, d), en(k, v(i + 1), b0, d), en(k, v(i + 1), b1, d), en(k, v(i), a1, d), c, fuera(k)); } });
-  cinta(0.26, '#b99a5e', 0.009, 0.45, 3); { const Z: [number, number, number, number, number][] = [], Y: typeof Z = []; for (let u = 0.1; u < k.L; u += 0.2) { const q = G(u); if (q > 0.12) { Z.push([u, raya(u), 0.5, 0.05 + 0.17 * q, 0.62 + 0.3 * q]); Y.push([u, raya(u) - 0.01, 0.4, 0.03 + 0.1 * q, 0.55 + 0.25 * q]); } } mancha(k, Z, '#a08852', 0, 0.014, 0.05); mancha(k, Y, '#8b794d', 0, 0.019, 0.04); }
-  mancha(k, [[k.L * 0.25, 1.0, 1.5, 0.8, 0.45], [k.L * 0.7, 2.7, 1.7, 0.8, 0.4]], '#c6a468', 0, 0.009); mancha(k, [[k.L * 0.5, 0.05, k.L * 0.6, 0.35, 0.7]], '#b08d58', 0, 0.009);
+  // Resalto del revoco con su cerco de humedad: una sola franja seguida, más ancha hacia la esquina, que se pierde en la punta.
+  const G = (u: number) => { const q = u / k.L; return izq ? suave(0.12, 0.45, q) * (0.55 + 0.45 * q) : (0.4 + 0.6 * suave(0, 0.55, 1 - q)) * suave(0, 0.1, 1 - q); }, S = k.P.x + k.P.z;
+  const linea = (u: number) => raya(u) + 0.09 * (nube(u * 0.9 + 4, 1) - 0.5) + 0.05 * (nube(u * 4 + 7, 2) - 0.5), y0 = 1.1, y1 = 2.3;
+  velos(k, [0, y0, k.L, y1], [
+    [(u, y) => { const w = G(u), t = y - linea(u); return 0.5 * suave(0.05, 0.3, w) * suave(t > 0 ? 0.2 : 0.42, 0, Math.abs(t)) * (0.5 + 0.9 * nube(u * 2 + S, y * 1.2)); }, '#a88a58'],
+    [(u, y) => { const w = G(u), t = y - linea(u), a = 0.05 + 0.1 * w + 0.06 * (nube(u * 5 + S, y * 5) - 0.5); return Math.min(0.95, 1.3 * w) * suave(a + 0.03, a - 0.03, Math.abs(t)) * (0.62 + 0.6 * nube(u * 6, y * 9 + S)); }, '#6f6249'],
+  ], { E: 0.05, d: 0.012 });
+  mancha(k, [[k.L * 0.25, 1.0, 1.5, 0.8, 0.6], [k.L * 0.7, 2.7, 1.7, 0.8, 0.6]], '#c6a468'); mancha(k, [[k.L * 0.5, 0.05, k.L * 0.6, 0.45, 0.9]], '#a98a58');
 }
 /** Hierro de la acometida: perfil sujeto a la pared que sube por encima del tejado, con sus aisladores. */
 function hierro(k: K, u: number) {
@@ -110,7 +116,7 @@ function cochera12(k: K) {
 /** Castillo 4: cal muy caída, con la piedra y el barro a la vista, y el pasamanos de la escalera. */
 function encalada4(k: K, puerta: boolean) {
   const L = k.L; mancha(k, [[L * 0.2, 0.5, L * 0.3, 1.1, 0.95], [L * 0.62, 0.35, L * 0.45, 0.8, 1], [L * 0.5, 1.5, L * 0.5, 0.7, 0.5]], '#9a7d62', 2, 0.009); mancha(k, [[L * 0.55, 1.35, L * 0.25, 0.5, 0.95]], '#8d8069', 0, 0.013);
-  if (puerta) { const a = cara(k, [-63.15, -79.25], [-60.1, -74.1]), T = a.P.nx < 0 ? a : cara(k, [-60.1, -74.1], [-63.15, -79.25]); mancha(T, [[1.6, 0.3, 1.8, 0.7, 1], [4.2, 0.3, 1.9, 0.8, 1], [3.2, 1.2, 1.6, 0.6, 0.6]], '#9a7d62', 2, 0.009); mancha(T, [[1.8, 1.3, 1.4, 0.55, 1.5]], '#94866f', 0, 0.013); }
+  if (puerta) { const a = cara(k, [-63.15, -79.25], [-60.1, -74.1]), T = a.P.nx < 0 ? a : cara(k, [-60.1, -74.1], [-63.15, -79.25]); mancha(T, [[1.6, 0.3, 1.8, 0.7, 1], [4.2, 0.3, 1.9, 0.8, 1], [3.2, 1.2, 1.6, 0.6, 0.6]], '#9a7d62', 2, 0.009); mancha(T, [[1.8, 1.3, 1.5, 0.6, 1.4]], '#b3a996', 0, 0.013); mancha(T, [[1.8, 1.28, 1.2, 0.45, 1.25]], '#9c8f79', 0, 0.0175); }
   if (puerta) k.d.con(MAT.metal, () => barra(k.d, k.P, [0.1, 0.1, k.g(0.1) + 1.3], [1.12, 0.1, k.g(1.1) + 1.95], 0.016, '#6b3a2a'));
 }
 /** Castillo 6: adobe arriba y, abajo, piedra rojiza con restos de revoco alrededor de los huecos. */
@@ -170,11 +176,12 @@ function real13(k: K, frente: boolean) {
   pano8(k, 0, 3.9, () => -0.5, () => 1.0, 6, C, 0, 0.035); pano8(k, 3.9, k.L, () => -0.5, () => 2.05, 3, '#93886c', 0, 0.02);
 }
 /** Real 11: zócalo azulado gastado, con el cemento claro a la vista. */
-const real11 = (k: K) => mancha(k, [[4.6, 0.55, 0.9, 0.5, 0.8], [8.1, 0.5, 0.8, 0.7, 0.95], [1.6, 0.4, 1.4, 0.4, 0.6]], '#b9ab97', 0, 0.045);
+const real11 = (k: K) => velo(k, [0, 0.1, k.L, 1.0], (u, y) => 0.6 * suave(0.98, 0.7, y) * suave(0.5, 0.72, nube(u * 0.55 + 6, y * 1.6) + 0.22 * (nube(u * 5, y * 7) - 0.5) + 0.1 * suave(0.5, 1.2, y)), '#aeb0aa', { E: 0.09, d: 0.045, tipo: 3, base: '#' + actual.zoc.getHexString() });
 /** Real 3: abajo, imitación de sillares marcada en el revoco, y rodapié naranja. */
 function real3(k: K, sillares: boolean) {
-  if (sillares) pano8(k, 0.02, k.L - 0.02, () => 0.1, () => 1.12, 5, '#dccfae', 0, 0.045);
-  pano8(k, 0.02, k.L - 0.02, () => -0.4, () => 0.27, 0, '#b8733c', 0, 0.055);
+  // Por tramos: ni la banda ni el rodapié pisan el marco de la puerta.
+  const M = sillares ? 0.175 : 0.3, H = k.cortes.filter((h) => h.y0 < k.g(k.L - (h.a + h.b) / 2) + 0.6).map((h) => [k.L - h.b - M, k.L - h.a + M]).sort((a, b) => a[0] - b[0]);
+  let u = 0.02; for (const [a, b] of [...H, [k.L - 0.02, k.L]]) { if (a - u > 0.03) { if (sillares) pano8(k, u, a, () => 0.1, () => 1.12, 5, '#dccfae', 0, 0.045); pano8(k, u, a, () => -0.4, () => 0.27, 0, '#b8733c', 0, 0.055); } u = Math.max(u, b); }
 }
 
 const cerca = (P: Pared, x: number, z: number) => Math.hypot(P.x + (P.ux * P.L) / 2 - x, P.z + (P.uz * P.L) / 2 - z) < 0.7;

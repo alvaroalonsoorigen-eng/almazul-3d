@@ -161,21 +161,28 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
           s.rel = vec3(s.rel.xy + 0.13 * gj * visto * nn, s.rel.b); s.fuerza = 1.1;
         } else if (acabado > 5.5) {
           // Parches de cemento gris de borde irregular en la mitad baja.
-          float kc = nubes(q * vec2(0.62, 0.85) + 3.) + 0.12 * (ruido(q * 5.) - 0.5) + mix(0.17, -0.2, smoothstep(0.6, 3.6, hp)), ce = smoothstep(0.52, 0.55, kc);
+          float kc = nubes(q * vec2(0.42, 0.7) + 3.) + 0.14 * (ruido(gira(q, 0.6) * 4.) - 0.5) + 0.11 * (nubes(gira(q, 1.1) * 9.) - 0.5) + mix(0.2, -0.34, smoothstep(0.5, 2.7, hp)), ce = 0.9 * smoothstep(0.47, 0.6, kc);
           vec3 gris = vec3(0.37, 0.355, 0.32) * g * (0.86 + 0.24 * nubes(q * 1.3 + 60.));
           base = mix(base * (1. - 0.12 * smoothstep(0.47, 0.52, kc)), gris, ce);
           debajo = mix(debajo, gris * 0.75, ce);
         }
+        if (acabado > 4.5 && acabado < 5.5) {
+          // Cal gastada: lavados amplios que dejan ver el tono de debajo, con el borde roído y sin repetirse.
+          float lav = smoothstep(0.44, 0.6, nubes(q * vec2(0.36, 0.62) + 71.) + 0.16 * (ruido(gira(q, 0.7) * 6.) - 0.5) + 0.14 * (nubes(gira(q, 1.2) * 11.) - 0.5) * nn);
+          base *= mix(vec3(1.), vec3(0.87, 0.8, 0.73), lav * 0.6);
+        }
         float cerca = max(smoothstep(0.75, 0.05, hp - 0.4 * ond), smoothstep(0.5, 0.05, alero > 0.01 ? alero : 9.));
-        float kf = nubes(q * vec2(2.1, 2.7) + 51.) + 0.16 * cerca, fa = smoothstep(0.7, 0.745, kf);
+        float kf = nubes(q * vec2(2.1, 2.7) + 51.) + 0.24 * cerca - 0.09 + 0.08 * (ruido(q * 13.) - 0.5), fa = smoothstep(0.69, 0.76, kf);
         s.c = mix(base * (1. - 0.12 * smoothstep(0.64, 0.7, kf)), debajo * grano(q / 2.3, 3., 0.5), fa * 0.8);
         s.fuerza = mix(s.fuerza, 1.2, fa);
       } else if (tipo == 7.) {
         // Revoco viejo: asoma la mampostería por donde se ha caído, más cerca del suelo.
         float alto = pie > -900. ? clamp((v - pie) / 4., 0., 1.) : 0.6;
         float k = nubes(q * vec2(0.9, 1.1) + 11.) + (leve ? 0.03 - alto * 0.1 : 0.16 - alto * 0.2);
+        vec3 gp = grano(q / 2.3, 3., 1.), piedra = vec3(0.47, 0.36, 0.23) * gp;
         float borde = smoothstep(0.57, 0.6, k);
-        vec3 piedra = vec3(0.47, 0.36, 0.23) * grano(q / 2.3, 3., 1.);
+        // En una casa en uso no hay calvas de camuflaje: asoman las caras de las piedras, una a una, más donde el barro está más gastado.
+        if (leve) { float pl = dot(gp, vec3(0.33)); borde = 0.8 * smoothstep(0.02, 0.3, (nubes(q * vec2(0.4, 0.55) + 11.) - 0.5) * 1.1 + (pl - 1.05) * 0.75 + 0.2 * (ruido(q * 4.) - 0.5) - alto * 0.08); piedra = mix(piedra, c * 1.35 * gp, 0.5); k = 0.; }
         s.c = mix(s.c * mix(1., 0.75, smoothstep(0.5, 0.57, k)), piedra, borde);
         s.rel = mix(s.rel, relie(q / 2.3, 3.).rgb, borde);
         s.fuerza = mix(s.fuerza, 1.3, borde);
