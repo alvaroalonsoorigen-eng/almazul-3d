@@ -1,7 +1,7 @@
 /** Recorrido crítico de la mitad sur: lo que enseña Street View (abril de 2024) y el motor general no dibujaba.
  *  `u`: metros desde la esquina izquierda, vista la pared desde la calle. Medidas por proporción sobre la foto, con la planta del Catastro. */
 import { azar } from '../datos';
-import type { Hueco } from './carpinteria';
+import { teja, type Hueco } from './carpinteria';
 import { barra } from './casas';
 import { type Malla, MAT, matiz, type V3 } from './malla';
 import { Pared } from './pared';
@@ -90,7 +90,29 @@ const sanPedro3: Pieza = (_m, d, P, o) => {
   d.con(MAT.barro, () => P.caja(d, s - 0.3, s + 0.3, y + 1.05, y + 1.12, -3.6, -3.0, '#8a6552'));
 };
 
+/** Hospital 30: puerta de chapa parda con cristal, abierta después de la foto del Catastro, bajo un tejadillo de teja a dos aguas (Street View, abril de 2024). */
+const hospital30: Pieza = (_m, d, P, o) => {
+  if (!esPared(P, 41.3, -135.8, 48.3, -130.2)) return;
+  const h = o.cortes.find((q) => Math.abs(P.L - (q.a + q.b) / 2 - 5.28) < 0.3 && q.y1 - q.y0 > 1.6); if (!h) return;
+  const { a, b, y0, y1 } = h, c = (a + b) / 2, F = 0.55, B = 0.84, yc = y1 + 0.52, ye = y1 + 0.12, N: V3 = [P.nx, 0, P.nz], MAD = '#6e402d';
+  // Hoja: cristal oscuro con barrotes, y chapa abajo.
+  d.con(MAT.metal, () => { P.caja(d, a + 0.06, b - 0.06, y0 + 0.62, y1 - 0.08, -0.172, -0.166, '#201b19'); for (let i = 0; i < 7; i++) { const s = a + 0.13 + ((b - a - 0.26) * i) / 6; P.caja(d, s - 0.008, s + 0.008, y0 + 0.6, y1 - 0.06, -0.166, -0.15, i === 3 || i === 4 ? '#a8a4a0' : '#5a3527'); } P.caja(d, a + 0.02, b - 0.02, y0 + 0.03, y0 + 0.62, -0.172, -0.158, '#4a2c22'); });
+  // Jamba izquierda chapada en baldosa rosada, con sus juntas.
+  d.con(MAT.enfoscado, () => { P.caja(d, b - 0.012, b - 0.001, y0, y1, -0.165, 0.004, '#b98472'); for (let y = y0 + 0.4; y < y1 - 0.1; y += 0.42) P.caja(d, b - 0.015, b - 0.001, y, y + 0.012, -0.165, 0.005, '#d8c6b8'); });
+  // Dintel, dos canes y viga de cumbre de madera.
+  d.con(MAT.madera, () => { P.caja(d, a - 0.24, b + 0.24, y1 + 0.005, y1 + 0.1, 0, 0.07, MAD); for (const s of [a - 0.2, b + 0.2]) P.caja(d, s - 0.05, s + 0.05, y1 + 0.03, y1 + 0.12, 0, F - 0.04, MAD); P.caja(d, c - 0.045, c + 0.045, yc - 0.12, yc - 0.035, 0, F - 0.04, MAD); });
+  // Faldones: tablero pardo por debajo, canto de mortero y tejas encima.
+  for (const l of [-1, 1]) {
+    const e = (t: number, y: number, v: number) => P.en(c + l * B * t, yc + (ye - yc) * t + y, v), U: V3 = [P.ux * l, 0, P.uz * l], q = 0.05;
+    d.con(MAT.madera, () => d.quad(e(0, -q, 0), e(1, -q, 0), e(1, -q, F), e(0, -q, F), '#5f3a2b', [0, -1, 0]));
+    d.con(MAT.enfoscado, () => { d.quad(e(0, 0, 0), e(1, 0, 0), e(1, 0, F), e(0, 0, F), '#cdbfa9', [0, 1, 0]); d.quad(e(0, -q, F), e(1, -q, F), e(1, 0, F), e(0, 0, F), '#d3c7b4', N); d.quad(e(1, -q, 0), e(1, -q, F), e(1, 0, F), e(1, 0, 0), '#d3c7b4', U); });
+    d.con(MAT.barro, () => { for (let i = 0; i < 3; i++) for (const [t0, t1, y] of [[1.03, 0.45, 0], [0.56, 0.02, 0.022]]) teja(d, e(t0, y, 0.1 + i * 0.175), e(t1, y, 0.1 + i * 0.175), 0.082, matiz('#b0745a', azar(i * 3.7 + l + t0), 0.12)); });
+  }
+  d.con(MAT.barro, () => { for (const v of [0.02, 0.29]) teja(d, P.en(c, yc + 0.055 + v * 0.03, v + 0.31), P.en(c, yc + 0.05 + v * 0.03, v), 0.1, matiz('#a86c54', azar(v * 9), 0.1), 5); });
+};
+
 const OBRAS: Record<string, Pieza | undefined> = {
+  '1331706WM7013S_part4': hospital30,
   '1330116WM7013S_part1': pieDeMuro(3.51, -15.82, 9.71, -20.42, 1.15, 5.7, 1, [6.35, 1.0, 0.06, 1.88], '#8d6f55'), '1330115WM7013S_part1': pieDeMuro(9.7, -20.47, 17.6, -25.17, 2.1, 7.2, 4, [7.85, 0.95, 0.22, 1.95], '#75685a'),
   '1330117WM7013S_part1': sanPedro5, '1330114WM7013S_part2': sanPedro11, '1330110WM7013S_part1': sanPedro19, '1229409WM7012N_part1': carretera9, '1229409WM7012N_part2': cochera9, '1330118WM7012N_part1': sanPedro3,
 };

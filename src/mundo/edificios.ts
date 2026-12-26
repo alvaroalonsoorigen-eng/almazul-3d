@@ -370,7 +370,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const medida = f.frente && !e.id.endsWith('_part4') ? A_MEDIDA[e.id.split('_')[0]] : undefined;
     const decorada = DECORADA[e.id.split('_')[0]];
     const ctx: Ctx = {
-      e, f, ale, vuelo, rnd, suelo, carp: new Color(f.k), puerta: new Color(f.k),
+      e, f, ale, vuelo, rnd, suelo, carp: new Color(f.kw ?? f.k), puerta: new Color(f.k),
       piedra: f.m === 's' || f.m === 'm' || (f.m === 'x' && f.pb !== 2), alfeizar: '', hueco: null,
       mm: m, cortes: [], cont: [], pared: f.m === 'l' ? cFach : cFach, paredAlta: cAlta, yAlta: f.c2 || f.m2 ? yPiso : 1e9, techo: alto,
     };
@@ -535,7 +535,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
             banda(u, w, hq.y, hq.y, au, aw, cF, tipo === 1 || tipo === 4 || tipo === 5 ? tipo : tipo);
             continue;
           }
-          if (hz) { // también en la pared pegada solo en parte a otra: antes el zócalo se cortaba en la esquina
+          if (hz && !lado?.sz) { // también en la pared pegada solo en parte a otra: antes el zócalo se cortaba en la esquina
             const zu = Math.min(gz(u[0], u[1]) + hz, au - 0.3), zw = Math.min(gz(w[0], w[1]) + hz, aw - 0.3);
             banda(u, w, lu, lw, zu, zw, cZoc, f.zc === 'piedra' ? 6 : 3);
             lu = zu; lw = zw;
@@ -857,7 +857,7 @@ function puertaCasa(m: Malla, P: Pared, s: number, g: number, c: Ctx, arco: bool
   if (w > P.L - 0.2) return;
   { const d = Math.max(0, 0.1 - h.a) - Math.max(0, h.b - P.L + 0.1); h.a += d; h.b += d; s += d; }
   c.cortes.push(h);
-  const rc = c.f.rc ? (c.f.rc === 'piedra' ? SILLAR_CLARO : c.f.rc) : c.piedra && c.f.rc !== '' ? SILLAR_CLARO : '';
+  const rc = c.f.rp ? c.f.rp : c.f.rc ? (c.f.rc === 'piedra' ? SILLAR_CLARO : c.f.rc) : c.piedra && c.f.rc !== '' ? SILLAR_CLARO : '';
   // Puerta acristalada de pared a pared (tipo 5): banda pintada a ras, sin resalto que asome por la esquina.
   if (rc && c.f.pt === 5) m.con(MAT.enfoscado, () => { P.plano(m, Math.max(0.01, h.a - 0.17), h.a, g - 0.1, h.y1 + 0.2, 0.006, rc); P.plano(m, h.b, Math.min(P.L - 0.01, h.b + 0.17), g - 0.1, h.y1 + 0.2, 0.006, rc); P.plano(m, h.a, h.b, h.y1, h.y1 + 0.2, 0.006, rc); });
   else if (rc) recercado(m, P, h, 0.17, rc, true);

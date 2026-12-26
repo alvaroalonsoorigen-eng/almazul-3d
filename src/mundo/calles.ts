@@ -1,4 +1,4 @@
-import { ShapeUtils, Vector2 } from 'three';
+import { Color, ShapeUtils, Vector2 } from 'three';
 import { alturaFirme as alturaSuelo, alturaTerreno, azar, caja, dentro, pares, type Calle, type Datos } from '../datos';
 import { LUGARES } from '../entrada';
 import { PUEBLO } from '../pueblo';
@@ -172,7 +172,16 @@ export function mallaCalles(d: Datos): Malla {
         m.quad(sube(w(A[2], A[1], tr)), sube(w(A[2], A[3], tr)), sube(w(B[2], B[3], tr)), sube(w(B[2], B[1], tr)), J, [0, 1, 0]);
       }
     });
-    // Dentro del pueblo la carretera no lleva líneas pintadas (comprobado en Street View).
+    // SO-350 (Street View, abril de 2024 y julio de 2018; trazos medidos en cinco vistas): sin eje pintado, trazos cortos y gastados a los dos lados, junta en el centro y carril de poniente más claro.
+    if (c.id === 852638348) rayas.push((L) => {
+      const T: number[] = [0]; for (let k = 1; k < muestras.length; k++) T.push(T[k - 1] + Math.hypot(muestras[k][0] - muestras[k - 1][0], muestras[k][1] - muestras[k - 1][1]));
+      const cara = (t: number) => { let k = 0; while (k + 2 < T.length && T[k + 1] < t) k++; const e = Math.min(1, Math.max(0, (t - T[k]) / (T[k + 1] - T[k] || 1))), mz = (a: P2, b: P2): P2 => [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e]; return { p: mz(muestras[k] as P2, muestras[k + 1] as P2), n: mz(normalDe[k], normalDe[k + 1]) }; };
+      const va = (a: number, b: number, o: number, w: number, col: string, alto: number, mt: number) => { const A = cara(a), B = cara(b), q = (Q: typeof A): P2 => [Q.p[0] + Q.n[0] * o, Q.p[1] + Q.n[1] * o]; if (enRejilla(d, ...q(A)) && enRejilla(d, ...q(B))) L.tira(m, q(A), q(B), w, col, alto, mt, A.n, B.n); };
+      const S0 = 18.4, fin = T[T.length - 1] - 1, corte = (t: number, l: [number, number][]) => l.some(([a, b]) => t - S0 > a && t - S0 < b); // S0: la calzada empieza 18,4 m antes del cero de scripts/so350.py
+      for (let t = S0 + 54; t < fin; t += 2) { const f = Math.min(1, (t - S0 - 54) / 24), col = '#' + new Color(color).lerp(new Color('#7b7269'), f).getHexString(); for (const o of [0.475, 1.42, 2.365]) va(t, Math.min(fin, t + 2), o, 0.95, col, 0.012, MAT.asfalto); if (f > 0.4) va(t, Math.min(fin, t + 2), 0, 0.03, '#605a54', 0.022, MAT.liso); }
+      for (let t = S0 + 84; t < S0 + 640; t += 2.1) for (const s of [-1, 1]) if (!corte(t + 0.55, s < 0 ? [[188, 203], [407, 416], [488, 500], [563, 579]] : [[486, 496], [570, 999]])) va(t, t + 1.1, s * 2.42, 0.1, '#' + matiz('#b0aca1', azar(Math.round(t * 7) + s), 0.12).getHexString(), 0.03, MAT.liso);
+    });
+    // En el resto del pueblo tampoco hay líneas pintadas.
     // El ramal de Zárabes tampoco (Street View, abril de 2024).
     if ((c.tipo === 'primary' || c.tipo === 'tertiary') && !c.nombre && c.id !== 46698674) {
       let acc = 0;

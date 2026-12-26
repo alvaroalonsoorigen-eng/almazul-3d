@@ -3,12 +3,12 @@ import { caja, dentro, type Datos } from '../datos';
 import { manto } from './calles';
 import { Malla, MAT, matiz } from './malla';
 
-/** prado: hierba verde; seco: hierba agostada; rastrojo: paja clara; solar: tierra y grava; labrado: tierra roja recién arada; claro: patio de hormigón. */
-export type SueloParcela = { t: 'prado' | 'seco' | 'rastrojo' | 'solar' | 'labrado' | 'claro'; p: number[] };
+/** prado: hierba verde; seco: hierba agostada; rastrojo: paja clara; solar: tierra y grava; labrado: tierra roja recién arada; sembrado: cereal verde; cuneta: hierba alta y oscura; claro: patio de hormigón. */
+export type SueloParcela = { t: 'prado' | 'seco' | 'rastrojo' | 'solar' | 'labrado' | 'sembrado' | 'cuneta' | 'claro'; p: number[] };
 /** Color, material y parte cubierta de hierba (0 a 1). */
 const MANTO = {
   prado: ['#5f6446', MAT.parcela, 0.84], seco: ['#7d745b', MAT.parcela, 0.55], rastrojo: ['#978a6c', MAT.parcela, 0.74],
-  solar: ['#a48f76', MAT.parcela, 0.14], labrado: ['#8f6a55', MAT.parcela, 0.05], claro: ['#9e8b75', MAT.hormigon, 0],
+  solar: ['#a48f76', MAT.parcela, 0.14], labrado: ['#8f6a55', MAT.parcela, 0.05], sembrado: ['#667a3c', MAT.parcela, 0.95], cuneta: ['#4d5636', MAT.parcela, 0.9], claro: ['#9e8b75', MAT.hormigon, 0],
 } as const;
 
 const CAJAS = new WeakMap<Datos, { s: SueloParcela; b: ReturnType<typeof caja> }[]>();
@@ -30,7 +30,7 @@ export function mallaParcelas(d: Datos) {
 
 const ruido = (a: number, b: number) => { const s = Math.sin(a * 91.7 + b * 247.3) * 43758.5453; return s - Math.floor(s); };
 /** Hierba de las parcelas: separación entre matas y reparto (hierba alta, mata verde; el resto, mata seca baja). */
-const HIERBA = { prado: [1.75, 0.42, 0.4], seco: [1.75, 0.34, 0.06], rastrojo: [2.3, 0.12, 0], solar: [3, 0.16, 0.05], labrado: [6, 0.05, 0] } as const;
+const HIERBA = { prado: [1.75, 0.42, 0.4], seco: [1.75, 0.34, 0.06], rastrojo: [2.3, 0.12, 0], solar: [3, 0.16, 0.05], labrado: [6, 0.05, 0], sembrado: [4, 0, 0.08], cuneta: [1.3, 0.5, 0.45] } as const;
 /** Matas sueltas de las parcelas vacías, [x, z, talla], lejos de paredes y tapias. En los patios de hormigón, ninguna. */
 export function matasParcelas(d: Datos): number[][] {
   const out: number[][] = [], casas = d.edificios.map((e) => ({ p: e.p, b: caja(e.p) }));
