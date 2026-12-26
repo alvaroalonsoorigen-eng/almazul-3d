@@ -12,7 +12,7 @@ const AGUASN: Record<string, [P2, P2, number, number] | undefined> = {
   '1431901WM7013S_part1': [[0.855, -0.519], [121.4, -199.4], 2.5, 1.7],
 };
 /** Alto de la piedra bajo el adobe, sobre la planta (estimado sobre foto). */
-export const PISON: Record<string, number | undefined> = { '1431901WM7013S_part1': 1.45 };
+export const PISON: Record<string, number | undefined> = { '1431901WM7013S_part1': 1.45, '1231727WM7013S_part1': 1.4 };
 export function aguaN(e: Edificio) {
   const a = AGUASN[e.id]; if (!a) return;
   const [[tx, tz], en, bajo, sube] = a, v = e.p.flatMap((x, k) => (k % 2 ? [] : [x * tx + e.p[k + 1] * tz])), alto = Math.max(...v);

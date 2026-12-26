@@ -21,8 +21,18 @@ function real50(d: Malla, P: Pared, g: (s: number) => number) {
     P.caja(d, a - 0.2, b + 0.2, y1 + 0.004, y1 + 0.1, -0.03, 0.03, '#6b5242');
   });
 }
+/** Colmenas 2 (1231727): hueco alto cegado con adobe encima del portón, con cargadero y alféizar de madera. */
+function nicho1231727(d: Malla, P: Pared, g: (s: number) => number) {
+  const s = P.L - 5.8, a = s - 0.48, b = s + 0.48, y = g(s) + 2.98, n = 7, h = 0.82 / n;
+  d.con(MAT.enfoscado, () => {
+    P.caja(d, a, b, y, y + 0.82, 0, 0.006, '#6f452f');
+    for (let i = 0; i < n; i++) { const c = i % 2 ? [a, a + 0.16, s, b - 0.16, b] : [a, a + 0.32, b - 0.32, b]; for (let k = 0; k + 1 < c.length; k++) P.caja(d, c[k] + 0.008, c[k + 1] - 0.008, y + i * h + 0.008, y + (i + 1) * h - 0.008, 0, 0.016, matiz('#a5633f', ((i * 3 + k) * 0.29) % 1, 0.1)); }
+  });
+  d.con(MAT.madera, () => { P.caja(d, a - 0.12, b + 0.12, y + 0.82, y + 0.9, 0, 0.035, '#6b4a34'); P.caja(d, a - 0.04, b + 0.04, y - 0.05, y, 0, 0.03, '#6b4a34'); });
+}
 const cerca = (P: Pared, x: number, z: number) => { const p = P.en(P.L / 2, 0, 0); return Math.hypot(p[0] - x, p[2] - z) < 0.6; };
 export function criticaN2(id: string, d: Malla, P: Pared, g: (s: number) => number) {
   if (id === '1331702WM7013S_part1' && cerca(P, 61.4, -166.55)) hospital36(d, P, g);
+  else if (id === '1231727WM7013S_part1' && cerca(P, -101.8, -108.9)) nicho1231727(d, P, g);
   else if (id === '1431901WM7013S_part1' && cerca(P, 123.85, -200.7)) real50(d, P, g);
 }
