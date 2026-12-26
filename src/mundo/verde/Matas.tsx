@@ -25,8 +25,10 @@ export const deHuerta: Traductor = (v, t, t2) => (v > 1 ? { forma: 'zarza', r: v
 const TROZO = 20, CERCA = TACTIL ? 11 : 24, LEJOS = TACTIL ? 46 : 88, LEJOS_SETO = 110;
 const SECO = ['#c9b982', '#d2c492', '#b8ab74', '#b0aa70', '#c2b07c'].map((h) => new Color(h)), VERDE = ['#84915a', '#76854f', '#949a64', '#9c9a68', '#6e7d4a'].map((h) => new Color(h));
 
+/** Las formas se hacen una vez y las comparten las matas de cerca y las lejanas. */
+let moldes: ReturnType<typeof mata>[] | null = null;
 export function Matas({ lista, traduce = comunes, suelo }: { lista: Float32Array; traduce?: Traductor; /** Cota del terreno: con ella cada mata se tumba con su cuesta. */ suelo?: Suelo }) {
-  const geos = useMemo(() => FORMAS.map((f) => mata(f)), []), grupo = useRef<Group>(null), t = useRef(1);
+  const geos = useMemo(() => (moldes ??= FORMAS.map((f) => mata(f))), []), grupo = useRef<Group>(null), t = useRef(1);
   const trozos = useMemo(() => {
     const r = new Map<string, number[]>();
     for (let k = 0; k < lista.length; k += 4) { const x = lista[k], z = lista[k + 2], m = traduce(lista[k + 3], azar(x * 17 + z * 3), azar(x * 5 + z)), c = [Math.floor(x / TROZO), Math.floor(z / TROZO), FORMAS.indexOf(m.forma), m.fijo ? 1 : 0].join(), l = r.get(c); if (l) l.push(k); else r.set(c, [k]); }

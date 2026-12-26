@@ -19,6 +19,8 @@ const TONO: Record<string, number> = { suelo: 2, lejos: 3 };
 const POR_CUADROS = new Set(['muros', 'calle', 'urbano']);
 /** Hasta aquí llega, desde el punto de partida, lo que va entero en el archivo de inicio. */
 const CERCA = Number(globalThis.process?.env?.CERCA ?? 45), LEJOS = 150, GRUPO = 4;
+/** Hasta aquí van en el de inicio las matas, y hasta la mitad alrededor de cada sitio del menú; se dibujan a 46 m en el móvil y a 88 en ordenador. */
+const MATAS = 110;
 
 /** Suelo con un color por triángulo, distinto del vecino: ahí un escalón doble de tono no se distingue. */
 const moteado = (s: Saco) => { let n = 0; for (let k = 0; k < s.c.length; k += 9) if (s.c[k] === s.c[k + 3] && s.c[k] === s.c[k + 6] && s.c[k + 1] === s.c[k + 4] && s.c[k + 1] === s.c[k + 7]) n++; return n * 9 > s.c.length * 0.9; };
@@ -103,7 +105,9 @@ export function empaqueta(q: Todo, web: Record<string, unknown>, escribe: (nombr
   for (const s of q.suelos) rejilla(I.e, s.v, s.nx);
   numeros(I.e, Array.from(q.segs, (v) => Math.round(v * 1000)), 4);
   // En orden de cuadros de ocho metros, vecina con vecina: así pesan la mitad.
-  const M = q.matas, matas: number[] = [], C = (v: number) => Math.floor(v / 8), fila = Array.from({ length: M.length / 4 }, (_, k) => k * 4).sort((a, b) => C(M[a + 2]) - C(M[b + 2]) || C(M[a]) - C(M[b]) || M[a] - M[b]); for (const k of fila) matas.push(Math.round(M[k] * 50), Math.round((M[k + 1] - q.suelo(M[k], M[k + 2])) * 100), Math.round(M[k + 2] * 50), Math.round(M[k + 3] * 1000)); numeros(I.e, matas, 4);
+  const M = q.matas, matas: number[] = [], C = (v: number) => Math.floor(v / 8), fila = Array.from({ length: M.length / 4 }, (_, k) => k * 4).sort((a, b) => C(M[a + 2]) - C(M[b + 2]) || C(M[a]) - C(M[b]) || M[a] - M[b]); const lejanas: number[] = [];
+  for (const k of fila) (sitios.some((p, i) => Math.hypot(M[k] - p.x, M[k + 2] - p.z) < (i ? MATAS / 2 : MATAS)) ? matas : lejanas).push(Math.round(M[k] * 50), Math.round((M[k + 1] - q.suelo(M[k], M[k + 2])) * 100), Math.round(M[k + 2] * 50), Math.round(M[k + 3] * 1000)); numeros(I.e, matas, 4);
+  const F = new Archivo(); numeros(F.e, lejanas, 4); const resto = escribe('matas', F.cierra({ matas: lejanas.length }));
   numeros(I.e, Array.from(q.cables, (v) => Math.round(v * 200)), 3);
-  return escribe('inicio', I.cierra({ inicio: { datos, terreno: rejas, suelos: q.suelos.map(({ x0, z0, paso, nx, nz }) => ({ x0, z0, paso, nx, nz })), segs: q.segs.length, matas: matas.length, cables: q.cables.length, celdas, zonas } }));
+  return escribe('inicio', I.cierra({ inicio: { datos, terreno: rejas, suelos: q.suelos.map(({ x0, z0, paso, nx, nz }) => ({ x0, z0, paso, nx, nz })), segs: q.segs.length, matas: matas.length, resto, cables: q.cables.length, celdas, zonas } }));
 }

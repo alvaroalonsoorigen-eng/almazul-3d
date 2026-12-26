@@ -11,7 +11,7 @@ import Trabajador from './celda.worker?worker&inline';
 export type Pieza = { capa: string; g: BufferGeometry; o: number[]; esc: number; r: number; grande: number; medio: number; total: number };
 /** Trozo que baja cuando ya se puede entrar. `r` son sus cuadros de LADO metros; `silueta`, lo que se ve mientras llega. */
 export type Lejania = { n: string; r: [number, number][]; silueta: Pieza[] };
-export type Pueblo = { datos: Datos; mallas: Pieza[]; segs: Float32Array; cables: Float32Array; matas: Float32Array; celdas: Map<string, string>; zonas: Lejania[] };
+export type Pueblo = { datos: Datos; mallas: Pieza[]; segs: Float32Array; cables: Float32Array; matas: Float32Array; /** Matas de lejos del punto de partida: bajan cuando ya se puede entrar. */ masMatas: () => Promise<Float32Array>; celdas: Map<string, string>; zonas: Lejania[] };
 
 let hilo: Worker | null = null, sinHilo = false;
 const esperan = new Map<string, { ok: (q: Abierto) => void; mal: (e: Error) => void; avisa?: (parte: number) => void }>();
@@ -58,10 +58,11 @@ export async function cargarPueblo(): Promise<Pueblo> {
     registrarSuelo(datos, { x0: r.x0, z0: r.z0, x1: r.x0 + (r.nx - 1) * r.paso, z1: r.z0 + (r.nz - 1) * r.paso, dentro: (x, z) => en(x, z) > -32768, y: (x, z) => en(x, z) / 200 });
   }
   // Cada mata guarda cuánto se levanta del suelo; su cota se calcula aquí con el mismo suelo que se pisa.
-  const matas = i.matas; for (let k = 0; k < matas.length; k += 4) { matas[k + 1] = matas[k + 1] / 2 + alturaSuelo(datos, matas[k], matas[k + 2]); matas[k + 3] /= 20; }
+  const asienta = (matas: Float32Array) => { for (let k = 0; k < matas.length; k += 4) { matas[k + 1] = matas[k + 1] / 2 + alturaSuelo(datos, matas[k], matas[k + 2]); matas[k + 3] /= 20; } return matas; };
+  let resto: Promise<Float32Array> | null = null; const matas = asienta(i.matas), masMatas = () => (resto ??= pide(i.resto).then((q) => asienta(q.matas!), (e) => { resto = null; throw e; }));
   const piezas = q.mallas.map(monta); let s = piezas.length - i.zonas.reduce((a, z) => a + z.s, 0); const mallas = piezas.slice(0, s);
   const zonas = i.zonas.map((z: Zona) => ({ n: z.n, r: z.r, silueta: piezas.slice(s, s += z.s) }));
-  return { datos, mallas, segs: i.segs, cables: i.cables, matas, celdas: nombres = new Map(Object.entries(i.celdas)), zonas };
+  return { datos, mallas, segs: i.segs, cables: i.cables, matas, masMatas, celdas: nombres = new Map(Object.entries(i.celdas)), zonas };
 }
 export const cargarCelda = (k: string): Promise<Pieza> => pide(nombres.get(k)!).then((q) => monta(q.mallas[0]));
 export const cargarZona = (z: Lejania): Promise<Pieza[]> => pide(z.n).then((q) => q.mallas.map(monta));

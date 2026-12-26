@@ -7,6 +7,7 @@ import { enRejilla, Lamina, limpia, plano } from './lamina';
 import { ATRIO, esMonumento } from './monumentos';
 import { orillaEn } from './parcelas';
 import { PATIO } from './propio';
+import { enCabezal, fina } from './remates';
 import { Malla, MAT, matiz, type V3 } from './malla';
 
 function firme(c: Calle): { color: string; sobre: number; mat: number } {
@@ -22,6 +23,7 @@ function firme(c: Calle): { color: string; sobre: number; mat: number } {
 /** Suelo de las calles del casco: piezas que encajan sin solaparse, cortadas por las parcelas del Catastro (scripts/firmes.json). */
 export type PiezaFirme = { mat: 'asfalto' | 'hormigon' | 'tierra' | 'adoquin'; color: string; p: number[]; h: number[][] };
 export const COTA_FIRME = 0.17;
+const FINO = 20;
 type P2 = [number, number];
 const CAJAS = new WeakMap<Datos, { f: PiezaFirme; b: ReturnType<typeof caja> }[]>();
 /** Pieza de firme que hay en un punto, si la hay. */
@@ -40,10 +42,13 @@ export function manto(m: Malla, d: Datos, p: number[], huecos: number[][], sobre
   const { x0, z0 } = d.casco, r = pares(p), hs = huecos.map(pares), todos = [...r, ...hs.flat()], V = (q: P2[]) => q.map((v) => new Vector2(...v));
   for (const t of ShapeUtils.triangulateShape(V(r), hs.map(V))) {
     const T = t.map((i) => todos[i]), b = caja(T.flat());
-    for (let i = Math.floor((b.x0 - x0) / paso); x0 + i * paso < b.x1; i++) for (let j = Math.floor((b.z0 - z0) / paso); z0 + j * paso < b.z1; j++) {
-      const X = x0 + i * paso, Z = z0 + j * paso, D = X + Z + paso, c = corta(corta(corta(corta(T, -1, 0, -X), 1, 0, X + paso), 0, -1, -Z), 0, 1, Z + paso);
+    // Donde el terreno lleva malla fina (la zanja del cabezal), el manto se parte igual de menudo.
+    const cuadro = (X: number, Z: number, paso: number) => {
+      if (paso === d.casco.paso && fina(X + 0.1, Z + 0.1)) { for (let i = 0; i < FINO; i++) for (let j = 0; j < FINO; j++) cuadro(X + (i * paso) / FINO, Z + (j * paso) / FINO, paso / FINO); return; }
+      const D = X + Z + paso, c = corta(corta(corta(corta(T, -1, 0, -X), 1, 0, X + paso), 0, -1, -Z), 0, 1, Z + paso);
       if (c.length > 2) for (const g of [1, -1]) { const v = corta(c, g, g, g * D).map(([x, z]): V3 => [x, alto(x, z) + sobre, z]); for (let k = 1; k + 1 < v.length; k++) m.tri(v[0], v[k], v[k + 1], color, [0, 1, 0]); }
-    }
+    };
+    for (let i = Math.floor((b.x0 - x0) / paso); x0 + i * paso < b.x1; i++) for (let j = Math.floor((b.z0 - z0) / paso); z0 + j * paso < b.z1; j++) cuadro(x0 + i * paso, z0 + j * paso, paso);
   }
 }
 
@@ -214,7 +219,7 @@ export function mallaCalles(d: Datos): Malla {
     }
   }
   // En una parcela la lámina no avanza por su cuenta: cierra la rendija que la separa de la calle, sin comerse su suelo.
-  const L = new Lamina(d, { duro: COTA_FIRME, tierra: 0.09, y: yFirme, veda: (x, z) => { const o = orillaEn(d, x, z); return !!o && o[1] !== MAT.hormigon; }, orilla: (x, z) => orillaEn(d, x, z) ?? (Math.hypot(x + 79.5, z + 78.5) < 4.5 ? ORILLA_GARAJE : null), abierta: esMonumento });
+  const L = new Lamina(d, { duro: COTA_FIRME, tierra: 0.09, y: yFirme, veda: (x, z) => { const o = orillaEn(d, x, z); return !!o && o[1] !== MAT.hormigon; }, orilla: (x, z) => orillaEn(d, x, z) ?? (Math.hypot(x + 79.5, z + 78.5) < 4.5 ? ORILLA_GARAJE : null), abierta: esMonumento, sinArcen: enCabezal });
   L.pinta(m); for (const f of rayas) f(L);
   return m;
 }

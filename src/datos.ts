@@ -8,7 +8,7 @@ export type Edificio = {
 export type Fachada = {
   m: string; c: string; k: string; b?: number; arco?: number; z?: number; e?: string; frente?: number[]; h?: string;
   zc?: string; pb?: number; pj?: number; rc?: string; q?: number; al?: string; bc?: number; jb?: string; mi?: number; ch?: number;
-  /** sp: color de la piedra de zócalo y esquinas. */ sp?: string; /** ct: grueso del borde del tejado, si no es el corriente. */ ct?: number;
+  /** sp: color de la piedra de zócalo y esquinas. */ sp?: string; /** ct: grueso del borde del tejado, si no es el corriente; kt, su color. */ ct?: number; kt?: string;
   rj?: number; po?: string; pu?: string; te?: number; mp?: number;
  gw?: number; gh?: number;
   /** rv: acabado de la pared vieja (`e: 'mal'`): adobe a la vista, cal o barro gastado, revoco con parches de cemento, o revoco caído con la piedra asomando. Sin nada, 'cal'. */

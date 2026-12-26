@@ -4,7 +4,7 @@
 export type Listas = { p: Int16Array; n: Int8Array; c: Uint8Array; m: Int16Array | null; x: Uint16Array | Uint32Array };
 /** Datos de una pieza para volver a montarla. `paso` en metros; `o` es el origen, en pasos. */
 export type Traza = { v: number; t: number; o: [number, number, number]; paso: number; muro: 0 | 1; suave: 0 | 1 };
-const NOMBRES = ['xa', 'xb', 'xc', 'ra', 'rb', 'pxa', 'pxb', 'pxc', 'pya', 'pyb', 'pyc', 'pza', 'pzb', 'pzc', 'nf', 'nx', 'ny', 'nz', 'cf', 'cg', 'cr', 'cb', 't', 'g', 'uf', 'ua', 'ub', 'uc', 'vf', 'va', 'vb', 'vc', 'wf', 'wa', 'wb', 'wc', 'ia', 'ib', 'ic', 'id'] as const;
+const NOMBRES = ['xa', 'xb', 'xc', 'ra', 'rb', 'pxa', 'pxb', 'pxc', 'pya', 'pyb', 'pyc', 'pza', 'pzb', 'pzc', 'nf', 'nx', 'ny', 'nz', 'cf', 'cg', 'cr', 'cb', 't', 'g', 'uf', 'ua', 'ub', 'uc', 'vf', 'va', 'vb', 'vc', 'wf', 'wa', 'wb', 'wc', 'ia', 'ib', 'ic', 'id', 'k'] as const;
 type F = (typeof NOMBRES)[number];
 
 export class Escribe {
@@ -44,6 +44,15 @@ function previstas(q: Int32Array, x: ArrayLike<number>, sitio: Int32Array, suave
   return N;
 }
 
+/** Vértices de cada punto del terreno, del último al primero. */
+class Puntos {
+  readonly ult: Int32Array; readonly sig: Int32Array; private igual: (a: number, b: number) => boolean;
+  constructor(nv: number, igual: (a: number, b: number) => boolean) { this.ult = new Int32Array(nv).fill(-1); this.sig = new Int32Array(nv); this.igual = igual; }
+  pon(p: number, v: number) { this.sig[v] = this.ult[p]; this.ult[p] = v; }
+  /** El vértice de ese punto con el color de la esquina anterior del triángulo; -1, uno nuevo. */
+  toca(p: number, de: number): number { if (de < 0) return -1; let w = this.ult[p]; while (w >= 0 && !this.igual(w, de)) w = this.sig[w]; return w; }
+}
+
 export type Cruda = { q: Int32Array; tipo: Int8Array | number[]; n: number[]; giro: number[]; c: number[]; m: number[] | null; x: number[]; paso: number; suave: boolean };
 export function cifra(e: Escribe, s: Cruda): Traza {
   const { q, x } = s, nv = q.length / 3, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
@@ -51,12 +60,21 @@ export function cifra(e: Escribe, s: Cruda): Traza {
   const o = [0, 1, 2].map((k) => Math.round((lo[k] + hi[k]) / 2)) as [number, number, number];
   if ([0, 1, 2].some((k) => hi[k] - o[k] > 32700)) throw new Error('Pieza demasiado grande para su rejilla');
   let hay = 0;
-  for (const v of x) { const d = v === hay ? (hay++, 0) : hay - v; e.b('xa', d); e.b('xb', d >>> 8); e.b('xc', d >>> 16); }
-  const sitio = new Int32Array(nv), visto = new Map<string, number>(), lista: number[] = [], ant = [...o];
+  if (!s.suave) for (const v of x) { const d = v === hay ? (hay++, 0) : hay - v; e.b('xa', d); e.b('xb', d >>> 8); e.b('xc', d >>> 16); }
+  const sitio = new Int32Array(nv), pto = new Int32Array(nv), visto = new Map<string, number>(), lista: number[] = [], ant = [...o];
   for (let i = 0; i < nv; i++) {
     const k = `${q[i * 3]},${q[i * 3 + 1]},${q[i * 3 + 2]}`, h = visto.get(k);
-    if (h !== undefined && lista.length - h < 65535) { const d = lista.length - h; e.b('ra', d); e.b('rb', d >>> 8); sitio[i] = lista[h]; }
-    else { e.b('ra', 0); e.b('rb', 0); e.z('px', q[i * 3] - ant[0]); e.z('py', q[i * 3 + 1] - ant[1]); e.z('pz', q[i * 3 + 2] - ant[2]); for (let c = 0; c < 3; c++) ant[c] = q[i * 3 + c]; visto.set(k, lista.length); lista.push(i); sitio[i] = i; }
+    if (h !== undefined && lista.length - h < 65535) { const d = lista.length - h; if (!s.suave) { e.b('ra', d); e.b('rb', d >>> 8); } sitio[i] = lista[h]; pto[i] = h; }
+    else { if (!s.suave) { e.b('ra', 0); e.b('rb', 0); } pto[i] = lista.length; e.z('px', q[i * 3] - ant[0]); e.z('py', q[i * 3 + 1] - ant[1]); e.z('pz', q[i * 3 + 2] - ant[2]); for (let c = 0; c < 3; c++) ant[c] = q[i * 3 + c]; visto.set(k, lista.length); lista.push(i); sitio[i] = i; }
+  }
+  // En el terreno cada punto lo comparten varios vértices de distinto color: se guarda el punto y, solo si no es el que toca por color, cuál de ellos es.
+  if (s.suave) {
+    const P = new Puntos(nv, (a, b) => s.c[a * 3] === s.c[b * 3] && s.c[a * 3 + 1] === s.c[b * 3 + 1] && s.c[a * 3 + 2] === s.c[b * 3 + 2]); let np = 0;
+    for (let i = 0; i < x.length; i++) {
+      const v = x[i], p = pto[v], d = p === np ? 0 : np - p; e.b('xa', d); e.b('xb', d >>> 8); e.b('xc', d >>> 16);
+      if (d) { const es = v === hay ? -1 : v; let k = 0; if (P.toca(p, i % 3 ? x[i - 1] : -1) !== es) { k = 1; for (let w = P.ult[p]; w !== es && w >= 0; w = P.sig[w]) k++; } if (k > 255) throw new Error('Demasiados colores en un punto del terreno'); e.b('k', k); } else np++;
+      if (v === hay) P.pon(p, hay++);
+    }
   }
   const N = previstas(q, x, sitio, s.suave ? 1 : 0), cn = [0, 0, 0], cc = [0, 0, 0]; let gi = 0, b0 = 0, b1 = 0, w = 0;
   for (let i = 0; i < nv; i++) {
@@ -85,10 +103,23 @@ function metros(q: Int32Array, N: Float64Array, i: number, paso: number) {
 
 export function descifra(e: Lee, f: Traza): Listas {
   const nv = f.v, x = nv < 65536 ? new Uint16Array(f.t) : new Uint32Array(f.t), q = new Int32Array(nv * 3), p = new Int16Array(nv * 4), n = new Int8Array(nv * 4), c = new Uint8Array(nv * 4), m = f.muro ? new Int16Array(nv * 4) : null;
-  let hay = 0; { const d = e.d, o = e.o; let a = o.xa, b = o.xb, g = o.xc; for (let i = 0; i < f.t; i++) { const v = d[a++] | (d[b++] << 8) | (d[g++] << 16); x[i] = v ? hay - v : hay++; } o.xa = a; o.xb = b; o.xc = g; }
-  const sitio = new Int32Array(nv), lista = new Int32Array(nv); let nl = 0, ax = f.o[0], ay = f.o[1], az = f.o[2];
+  const sitio = new Int32Array(nv), lista = new Int32Array(nv), pto = f.suave ? new Int32Array(nv) : null; let hay = 0;
+  if (pto) {
+    const P = new Puntos(nv, (a, b) => c[a * 4] === c[b * 4] && c[a * 4 + 1] === c[b * 4 + 1] && c[a * 4 + 2] === c[b * 4 + 2]); let np = 0, r = 0, g = 0, b = 0;
+    for (let i = 0; i < f.t; i++) {
+      const d = e.b('xa') | (e.b('xb') << 8) | (e.b('xc') << 16), p = d ? np - d : np++; let v = -1;
+      if (d) { let k = e.b('k'); if (!k) v = P.toca(p, i % 3 ? x[i - 1] : -1); else for (v = P.ult[p]; --k; ) v = P.sig[v]; }
+      if (v < 0) {
+        v = hay++; pto[v] = p; P.pon(p, v);
+        if (e.b('cf')) { const h = e.s('cg'); g = (g + h) & 255; r = (r + h + e.s('cr')) & 255; b = (b + h + e.s('cb')) & 255; }
+        c[v * 4] = r; c[v * 4 + 1] = g; c[v * 4 + 2] = b; c[v * 4 + 3] = 255;
+      }
+      x[i] = v;
+    }
+  } else { const d = e.d, o = e.o; let a = o.xa, b = o.xb, g = o.xc; for (let i = 0; i < f.t; i++) { const v = d[a++] | (d[b++] << 8) | (d[g++] << 16); x[i] = v ? hay - v : hay++; } o.xa = a; o.xb = b; o.xc = g; }
+  let nl = 0, ax = f.o[0], ay = f.o[1], az = f.o[2];
   for (let i = 0; i < nv; i++) {
-    const r = e.b('ra') | (e.b('rb') << 8), i3 = i * 3;
+    const r = pto ? nl - pto[i] : e.b('ra') | (e.b('rb') << 8), i3 = i * 3;
     if (r) { const h = lista[nl - r], h3 = h * 3; sitio[i] = h; q[i3] = q[h3]; q[i3 + 1] = q[h3 + 1]; q[i3 + 2] = q[h3 + 2]; }
     else { ax += e.z('pxa', 'pxb', 'pxc'); ay += e.z('pya', 'pyb', 'pyc'); az += e.z('pza', 'pzb', 'pzc'); q[i3] = ax; q[i3 + 1] = ay; q[i3 + 2] = az; lista[nl++] = i; sitio[i] = i; }
   }
@@ -98,8 +129,8 @@ export function descifra(e: Lee, f: Traza): Listas {
     p[i4] = q[i3] - f.o[0]; p[i4 + 1] = q[i3 + 1] - f.o[1]; p[i4 + 2] = q[i3 + 2] - f.o[2];
     if (nf === 0) { n[i4] = Math.round(N[i3] * 127); n[i4 + 1] = Math.round(N[i3 + 1] * 127); n[i4 + 2] = Math.round(N[i3 + 2] * 127); }
     else { if (nf === 2) { n0 += e.s('nx'); n1 += e.s('ny'); n2 += e.s('nz'); n0 = (n0 << 24) >> 24; n1 = (n1 << 24) >> 24; n2 = (n2 << 24) >> 24; } n[i4] = n0; n[i4 + 1] = n1; n[i4 + 2] = n2; }
-    if (e.b('cf')) { const g = e.s('cg'); cg = (cg + g) & 255; cr = (cr + g + e.s('cr')) & 255; cb = (cb + g + e.s('cb')) & 255; }
-    c[i4] = cr; c[i4 + 1] = cg; c[i4 + 2] = cb; c[i4 + 3] = 255;
+    if (pto) { /* el color ya está puesto */ } else { if (e.b('cf')) { const g = e.s('cg'); cg = (cg + g) & 255; cr = (cr + g + e.s('cr')) & 255; cb = (cb + g + e.s('cb')) & 255; }
+    c[i4] = cr; c[i4 + 1] = cg; c[i4 + 2] = cb; c[i4 + 3] = 255; }
     const t = (e.b('t') << 24) >> 24; p[i4 + 3] = t;
     gi = ((gi + e.s('g')) << 24) >> 24; n[i4 + 3] = gi;
     if (t > 0 && m) {

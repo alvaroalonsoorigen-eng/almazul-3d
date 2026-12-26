@@ -1,6 +1,7 @@
 /** Parcelas sin edificar: suelo leído en la foto aérea del IGN (scripts/parcelas.json, que escribe scripts/suelos.py en pueblo.json). */
-import { caja, dentro, type Datos } from '../datos';
+import { alturaFirme as alturaSuelo, caja, dentro, type Datos } from '../datos';
 import { manto } from './calles';
+import { alturaFina, fina } from './remates';
 import { Malla, MAT, matiz } from './malla';
 
 /** prado: hierba verde; seco: hierba agostada; rastrojo: paja clara; solar: tierra y grava; labrado: tierra roja recién arada; sembrado: cereal verde; cuneta: hierba alta y oscura; claro: patio de hormigón. */
@@ -23,7 +24,8 @@ export function mallaParcelas(d: Datos) {
   const m = new Malla();
   (d.parcelas ?? []).forEach((s, n) => {
     const [c, mat, cubre] = MANTO[s.t], giro = m.giro; m.giro = cubre;
-    m.con(mat, () => manto(m, d, s.p, [], s.t === 'claro' ? 0.06 : 0.045, matiz(c, ((n * 7) % 10) / 10, 0.05))); m.giro = giro;
+    const b = caja(s.p), junto = s.t === 'prado' && b.x0 > -20 && b.x1 < 90 && b.z0 > 150 && b.z1 < 365; // la hierba de la Soledad y de la SO-350 es una sola: mismo tono, sin costura entre piezas
+    m.con(mat, () => manto(m, d, s.p, [], s.t === 'claro' ? 0.06 : 0.045, matiz(c, junto ? 0.5 : ((n * 7) % 10) / 10, 0.05), d.casco.paso, b.x1 > 30 && b.x0 < 40 && b.z1 > 299 && b.z0 < 310 ? (x, z) => (fina(x, z) ? alturaFina(d, x, z) : alturaSuelo(d, x, z)) : undefined)); m.giro = giro;
   });
   return m;
 }

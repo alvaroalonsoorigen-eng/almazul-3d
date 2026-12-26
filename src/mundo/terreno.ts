@@ -1,6 +1,7 @@
 import { Color, SRGBColorSpace } from 'three';
 import { ANCHO_BORDE, SALTO_ENTORNO, alturaTerreno, azar, caja, cota, dentro, type Datos, type Rejilla, type Zona } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
+import { alturaFina, fina } from './remates';
 
 const SUELO: Record<string, string> = {
   tierra: '#b59a72',
@@ -86,6 +87,12 @@ export function mallaCasco(d: Datos): Malla {
     for (let i = 0; i < r.nx - 1; i++) {
       const a = v(i, j), b = v(i + 1, j), c = v(i, j + 1), e = v(i + 1, j + 1);
       const k = (ii: number, jj: number) => jj * r.nx + ii;
+      if (fina(a[0] + 0.1, a[2] + 0.1)) { // cuadro con la zanja del cabezal: malla de 25 cm
+        const w = r.paso / 20, f = (p: number, q: number): V3 => { const x = a[0] + p * w, z = a[2] + q * w; return [x, alturaFina(d, x, z), z]; };
+        const c1 = color(a, b, c, [k(i, j), k(i + 1, j), k(i, j + 1)]).clone(), c2 = color(b, e, c, [k(i + 1, j), k(i + 1, j + 1), k(i, j + 1)]).clone();
+        for (let p = 0; p < 20; p++) for (let q = 0; q < 20; q++) { m.tri(f(p, q), f(p + 1, q), f(p, q + 1), p + q < 20 ? c1 : c2, ARRIBA); m.tri(f(p + 1, q), f(p + 1, q + 1), f(p, q + 1), p + q < 19 ? c1 : c2, ARRIBA); }
+        continue;
+      }
       m.tri(a, b, c, color(a, b, c, [k(i, j), k(i + 1, j), k(i, j + 1)]), ARRIBA);
       m.tri(b, e, c, color(b, e, c, [k(i + 1, j), k(i + 1, j + 1), k(i, j + 1)]), ARRIBA);
     }

@@ -42,9 +42,9 @@ const SUELTOS: number[][] = [
   // huerto de la pista
   [-138, -130, 1.1, FRUTAL, 2], [-134.5, -129, 1, FRUTAL, 1.9], [-129.5, -129, 1, FRUTAL, 1.8], [-138.5, -110, 1.2, FRUTAL, 2], [-122.5, -124.8, 1.1, FRUTAL, 1.9],
   // hilera entre la carretera y el camino de la ermita
-  [15.4, 242.5, 3.1, PINO, 7.6], [18, 249.5, 3, PINO, 7.5], [20.5, 256, 3.8, GRANDE, 9], [24.5, 263, 3.2, CONIFERA, 8], [28, 270.5, 4, PINO, 8.5], [31.5, 277, 3.1, PINO, 7.5], [38.5, 294.5, 3.3, PINO, 9], [41, 299, 3.6, PINO, 8], [45.3, 304.5, 3.2, PINO, 7.5], [50.3, 309.5, 3.1, PINO, 8], [55, 313.6, 3.1, CONIFERA, 7.5],
-  // conífera de la explanada de la ermita
-  [38, 267.5, 2.6, CONIFERA, 8.5],
+  [15.4, 242.5, 3.1, PINO, 7.6], [18, 249.5, 3, PINO, 7.5], [20.5, 256, 3.8, GRANDE, 9], [24.5, 263, 3.2, PINO, 8], [28, 270.5, 3.2, CIPRES, 8.5], [31.5, 277, 2.7, CIPRES, 7.5], [38.5, 294.5, 2.9, CIPRES, 9], [41, 299, 2.9, CIPRES, 8], [45.3, 304.5, 2.7, CIPRES, 7.5], [50.3, 309.5, 2.7, CIPRES, 8], [55, 313.6, 2.7, CIPRES, 7],
+  // isleta de la explanada de la ermita: arizónica y pino
+  [37.4, 264, 2, CIPRES, 7.5], [39.2, 268, 1.8, PINO, 6.5],
   // jardín del cruce del cementerio
   [57, 332, 1, CIPRES, 7], [58.5, 337, 2.8, CONIFERA, 5.5], [54.5, 341, 2, CONIFERA, 4.5], [62, 342, 3, CONIFERA, 6], [60.5, 348, 2.8, CONIFERA, 5.5],
   // cementerio: cipreses y coníferas, por dentro y por fuera de la tapia

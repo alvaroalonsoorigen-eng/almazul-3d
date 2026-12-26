@@ -18,7 +18,7 @@ const AGUAS: Record<string, [P2, P2, number, number] | undefined> = {
   '42033A00105404_part1': [[-0.226, -0.974], [-147.4, -181.5], 3.2, 0.5],
   '42033A00305036_part1': [[0.861, 0.509], [135.7, -66.5], 4.6, 1.7],
   '42033A00305022_part1': [[0.6, -0.8], [158.2, 3.6], 4, 1.45],
-  '42033B00300374_part1': [[-0.994, -0.11], [73.7, 349.3], 2.55, 0.5],
+  '42033B00300374_part1': [[-0.994, -0.11], [73.7, 349.3], 2.35, 0.52],
   '42033B00100045_part2': [[-0.105, -0.994], [-238.2, -137.3], 2.3, 0.65],
   // Cobertizos adosados que salen en la aérea y no en el Catastro.
   '42033A00305061_n4': [[-1, 0.02], [319.8, -158], 2.5, 0.9],
@@ -192,6 +192,12 @@ const MUROS: [string, P2, P2, (x: Cx) => void][] = [
     const y = x.g(2.1) + 0.06, h = corte(x, 2.1, 1.15, y, y + 2.15); caja_(x.m, x.P, h, 0.1, x.c, '#7e8b92', MAT.metal, '#a39c90'); chapa(x, h.a + 0.05, h.b - 0.05, y + 0.02, y + 2.1, -0.094, '#84919a', 0, 5);
     x.d.con(MAT.metal, () => { for (const s of [h.a, h.b - 0.05]) x.P.caja(x.d, s, s + 0.05, y, y + 2.15, -0.094, -0.05, '#5f6a70'); x.P.caja(x.d, h.a + 0.1, h.a + 0.15, y + 1, y + 1.14, -0.07, -0.03, '#2e3032'); });
   }],
+  // Costado de poniente: ventana de cerco pardo con reja en cuadrícula.
+  ['42033B00300374_part1', [70.7, 344.9], [70.1, 348.9], (x) => {
+    const y = x.g(2.35) + 0.85, h = corte(x, 2.35, 1.4, y, y + 1.2), { P, d: f } = x, c = '#5d483a'; caja_(x.m, P, h, 0.14, x.c, '#1d2122', MAT.vidrio);
+    f.con(MAT.madera, () => { for (const [a, b, p, q] of [[0, 0.09, 0, 1.2], [1.31, 1.4, 0, 1.2], [0.09, 1.31, 0, 0.09], [0.09, 1.31, 1.11, 1.2]]) P.caja(f, h.a + a, h.a + b, y + p, y + q, -0.13, 0.01, c); });
+    f.con(MAT.metal, () => { for (let k = 1; k < 6; k++) P.caja(f, h.a + 0.09 + k * 0.203 - 0.009, h.a + 0.09 + k * 0.203 + 0.009, y + 0.09, y + 1.11, -0.06, -0.04, '#33302d'); for (let k = 1; k < 4; k++) P.caja(f, h.a + 0.09, h.b - 0.09, y + 0.09 + k * 0.255 - 0.009, y + 0.09 + k * 0.255 + 0.009, -0.045, -0.025, '#33302d'); });
+  }],
   ['42033B00100045_part2', [-238.6, -141.1], [-238.2, -137.3], (x) => { const y = x.g(2.15) + 0.06, h = vano(x, 2.15, 0.85, y, y + 2.1, { prof: 0.2, reja: 6 }); x.d.con(MAT.metal, () => { for (const q of [0.03, 0.75, 1.35, 2.04]) x.P.caja(x.d, h.a, h.b, y + q, y + q + 0.04, -0.105, -0.08, HIERRO); }); }],
 ];
 function puerta(x: Cx, u: number, w: number, y: number, alto: number) { const h = corte(x, u, w, y, y + alto); puertaR(x.m, x.d, x.P, h, 1, MADERA as never, x.c as never, u); }
@@ -204,13 +210,13 @@ export function pared5(id: string, m: Malla, d: Malla, P: Pared, suelo: Suelo, a
 }
 
 /** Báscula: plataforma de chapa con su cerco de hierro sobre foso de hormigón, y rampas en los dos extremos. `e` son las cuatro esquinas del Catastro, los lados cortos 0-1 y 2-3. */
-function bascula(m: Malla, suelo: Suelo, e: P2[], sube: number, rampa: [number, number], c: string) {
+function bascula(m: Malla, suelo: Suelo, e: P2[], sube: number, rampa: [number, number], c: string, gasto = '#7f7e79') {
   const y = Math.max(...e.map(([a, b]) => suelo(a, b)), suelo((e[0][0] + e[2][0]) / 2, (e[0][1] + e[2][1]) / 2)) + sube, v = (p: P2, h: number): V3 => [p[0], h, p[1]], mix = (a: P2, b: P2, t: number): P2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   const cx = e.reduce((t, p) => t + p[0] / 4, 0), cz = e.reduce((t, p) => t + p[1] / 4, 0), l = Math.hypot(e[2][0] - e[1][0], e[2][1] - e[1][1]);
   m.con(MAT.hormigon, () => e.forEach((p, k) => { const q = e[(k + 1) % 4]; m.quad(v(p, y - 0.42), v(q, y - 0.42), v(q, y - 0.004), v(p, y - 0.004), '#a39b8d', [(p[0] + q[0]) / 2 - cx, 0, (p[1] + q[1]) / 2 - cz]); }));
   // Chapa en cinco paños con su junta, y rodadas gastadas a lo largo.
   const en = (t: number, s: number): P2 => mix(mix(e[0], e[3], t), mix(e[1], e[2], t), s);
-  m.con(MAT.metal, () => { for (let i = 0; i < 5; i++) { const t0 = 0.008 + (i * 0.984) / 5, t1 = 0.008 + ((i + 1) * 0.984) / 5 - 0.0025; [[0.04, 0.2, 0], [0.2, 0.36, 1], [0.36, 0.64, 0], [0.64, 0.8, 1], [0.8, 0.96, 0]].forEach(([a, b, g]) => m.quad(v(en(t0, a), y), v(en(t1, a), y), v(en(t1, b), y), v(en(t0, b), y), matiz(g ? '#7f7e79' : c, azar(i * 3 + a * 10), 0.06), [0, 1, 0])); } });
+  m.con(MAT.metal, () => { for (let i = 0; i < 5; i++) { const t0 = 0.008 + (i * 0.984) / 5, t1 = 0.008 + ((i + 1) * 0.984) / 5 - 0.0025; [[0.04, 0.2, 0], [0.2, 0.36, 1], [0.36, 0.64, 0], [0.64, 0.8, 1], [0.8, 0.96, 0]].forEach(([a, b, g]) => m.quad(v(en(t0, a), y), v(en(t1, a), y), v(en(t1, b), y), v(en(t0, b), y), matiz(g ? gasto : c, azar(i * 3 + a * 10), 0.06), [0, 1, 0])); } });
   m.con(MAT.metal, () => { const b = '#4d463f'; for (const [s0, s1] of [[0, 0.035], [0.965, 1]]) m.quad(v(en(0, s0), y + 0.012), v(en(1, s0), y + 0.012), v(en(1, s1), y + 0.012), v(en(0, s1), y + 0.012), b, [0, 1, 0]); });
   m.con(MAT.hormigon, () => m.quad(v(e[0], y - 0.006), v(e[1], y - 0.006), v(e[2], y - 0.006), v(e[3], y - 0.006), '#6b645b', [0, 1, 0]));
   // Rampas de hormigón: bajan hasta el suelo.
@@ -284,7 +290,7 @@ function sinTejado(m: Malla, suelo: Suelo, segs: Segmento[], r: P2[], alto: numb
 }
 
 export function sueltos5(suelo: Suelo, m: Malla, segs: Segmento[]) {
-  bascula(m, suelo, [[65.9, 354.6], [69.3, 355.1], [71.5, 339.4], [68.3, 339]], 0.06, [2.4, 2.4], '#5c6266');
+  bascula(m, suelo, [[65.9, 354.6], [69.3, 355.1], [71.5, 339.4], [68.3, 339]], 0.06, [2.4, 2.4], '#655950', '#6e6157');
   bascula(m, suelo, [[-245.8, -143.7], [-245.5, -140.5], [-229.2, -141.9], [-229.5, -145.6]], 0.14, [5, 4], '#5d615a');
   nave372(m, suelo, 5.4);
   // Silos de pienso de las granjas, a la medida de la aérea; el alto es estimado.

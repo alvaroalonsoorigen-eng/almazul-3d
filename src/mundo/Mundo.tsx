@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { PUEBLO } from '../pueblo';
 import { useFrame, useThree } from '@react-three/fiber';
 import { BackSide, BufferGeometry, Color, Float32BufferAttribute, type DirectionalLight, Group, type Material, Mesh as MeshCls, type Mesh, MeshStandardMaterial, PMREMGenerator, Scene, ShaderMaterial, SphereGeometry, type Texture, Vector3 } from 'three';
@@ -163,9 +163,10 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
     const cables = new BufferGeometry(); cables.setAttribute('position', new Float32BufferAttribute(pueblo.cables, 3));
     return { fijas, M, cables, fino: M.urbano, paredes, libre, suelo, montaje: performance.now() - t0 };
   }, [datos, mats, pueblo]);
+  const [masMatas, setMasMatas] = useState<Float32Array | null>(null);
   // El resto del pueblo, por cercanía: primero lo que rodea a quien pasea, después los sitios del menú y al final lo demás. Mientras llega un cuadro se ve su silueta.
   useEffect(() => {
-    let fin = false, nitidas = false, turno: Promise<unknown> = Promise.resolve(); const cola = [...pueblo.zonas], bajo = new Map<Lejania, Mesh[]>();
+    let fin = false, nitidas = false, sinMatas = true, turno: Promise<unknown> = Promise.resolve(); const cola = [...pueblo.zonas], bajo = new Map<Lejania, Mesh[]>();
     const pinta = (p: Pieza) => malla(p, M[p.capa] ?? M.base, p.capa === 'muros' || p.capa === 'urbano');
     for (const z of cola) { const s = z.silueta.map(pinta); s.forEach((m) => fijas.add(m)); bajo.set(z, s); }
     const espera = (ms: number) => new Promise((ok) => setTimeout(ok, ms)), cuadro = () => Promise.race([new Promise(requestAnimationFrame), espera(250)]);
@@ -180,13 +181,14 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
     const faltan = new Set(cola), aviso = document.createElement('div'); aviso.className = 'llegando'; aviso.setAttribute('role', 'status'); let ax = camera.position.x, az = camera.position.z, desde = 0;
     const vigila = setInterval(() => {
       const { x, z: y } = camera.position, salto = Math.hypot(x - ax, y - az) > 25; ax = x; az = y;
-      const falta = getUi().dentro && !entrada.aereo && [...faltan].some((z) => lejos(z, x, y) < 30);
+      const falta = getUi().dentro && !entrada.aereo && ([...faltan].some((z) => lejos(z, x, y) < 30) || (sinMatas && LUGARES.every((l, i) => Math.hypot(x - l.x, y - l.z) > (i ? 20 : 60))));
       if (salto && falta) { llegando = true; desde = performance.now(); aviso.textContent = 'Llegando…'; if (!aviso.isConnected) document.body.append(aviso); aviso.style.opacity = '1'; }
       else if (desde && (!falta || performance.now() - desde > 8000)) { llegando = false; desde = 0; aviso.style.opacity = '0'; setTimeout(() => { if (!desde) aviso.remove(); }, 300); }
     }, 60);
     const tira = async () => {
       while (!fin && cola.length) {
         let k = 0, mejor = 1e12; cola.forEach((z, i) => { const v = prisa(z); if (v < mejor) { mejor = v; k = i; } });
+        if (mejor > 60) void matas();
         if (mejor > 100 && !nitidas && !llegando) { nitidas = true; await cargarNitidas(gl, quieto, invalidate); continue; }
         const [z] = cola.splice(k, 1);
         try {
@@ -195,8 +197,11 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
           piezas.forEach((p) => fijas.add(pinta(p))); faltan.delete(z); bajo.get(z)!.forEach((m) => { fijas.remove(m); m.geometry.dispose(); }); gl.shadowMap.needsUpdate = true; invalidate();
         } catch { cola.push(z); await espera(8000); }
       }
+      if (!fin) void matas();
       if (!fin && !nitidas) { nitidas = true; await cargarNitidas(gl, quieto, invalidate); }
     };
+    // Las matas lejanas, en cuanto están las casas de alrededor: las del punto de partida y las de los sitios del menú ya han venido.
+    let pedidas = false; const matas = async () => { if (pedidas) return; pedidas = true; while (!fin && sinMatas) try { const m = await pueblo.masMatas(); if (fin) return; sinMatas = false; setMasMatas(m); invalidate(); } catch { await espera(8000); } };
     tira(); tira(); return () => { fin = true; clearInterval(vigila); llegando = false; aviso.remove(); };
   }, [fijas, M, pueblo, invalidate, camera, gl]);
 
@@ -216,6 +221,7 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
       <lineSegments geometry={cables}><lineBasicMaterial color="#2a2623" /></lineSegments>
       <Arboles lista={arboles} suelo={suelo} />
       <Matas lista={pueblo.matas} suelo={suelo} />
+      {masMatas && <Matas lista={masMatas} suelo={suelo} />}
       <AltaDefinicion datos={datos} />
       <Calidad />
       <Recupera />

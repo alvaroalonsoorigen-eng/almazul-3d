@@ -593,7 +593,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         trozo(cortar(cortar(medio, (v) => -f0(v)), (v) => lm - largo(v))); trozo(cortar(cortar(medio, (v) => -f1(v)), (v) => largo(v) - lm)); trozo(cortar(cortar(medio, f0), f1));
       }
     }
-    cCanto.copy(cTeja).multiplyScalar(0.72); const CANTO = f.ct ?? CANTO_;
+    if (f.kt) cCanto.set(f.kt); else cCanto.copy(cTeja).multiplyScalar(0.72); const CANTO = f.ct ?? CANTO_;
     for (let a = 0; a < ancho.length; a++) {
       const p = ancho[a], q = ancho[(a + 1) % ancho.length];
       const dp = dist(p[0], p[1]), dq = dist(q[0], q[1]);
@@ -615,7 +615,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
       }
       if (liso) continue;
       const lon = Math.hypot(q[0] - p[0], q[1] - p[1]);
-      if (lon < 0.6 || clase[a] !== 1 || (medida && ladoDe[a] === principal)) continue;
+      if (lon < 0.6 || clase[a] !== 1 || (medida && ladoDe[a] === principal) || (agua && f.kt && alto((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) > ale + 0.1)) continue; // con `kt`, los cantos altos de un tejado a un agua van recibidos con mortero
       const vx = (q[0] - p[0]) / lon, vz = (q[1] - p[1]) / lon, nx = vz, nz = -vx, cae = cu || Math.abs(vx * k.tx + vz * k.tz) < 0.45;
       const tj = new Color();
       dm.con(MAT.barro, () => {
