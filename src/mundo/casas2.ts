@@ -4,8 +4,7 @@ import { baranda, barra, losa, metida, pano, type Obra } from './casas';
 import type { Hueco } from './carpinteria';
 import { type Malla, MAT, type V3 } from './malla';
 import type { Pared } from './pared';
-import { hojas } from './piezas';
-import { macetonSocial } from './macetas';
+import { macetonSocial, tuyaSocial } from './macetas';
 
 type P2 = [number, number];
 type Pieza = (m: Malla, d: Malla, P: Pared, o: Obra) => void;
@@ -104,10 +103,10 @@ export function pilares(m: Malla, d: Malla, P: Pared, cortes: Hueco[], ale: numb
   d.con(MAT.metal, () => { for (const u of izq ? [2.6, 5.35] : []) { const r = '#2f62b8'; barra(d, P, [u, -D - 0.02, yp], [u, -D - 0.02, yp + 0.9], 0.024, r); barra(d, P, [u, -D - 0.02, yp + 0.9], [u, -0.15, g + 0.95], 0.024, r); barra(d, P, [u, -0.15, g], [u, -0.15, g + 0.95], 0.024, r); } });
   if (izq) macetonSocial(m, d, P, gs);
   if (!izq) {
-    // Jardinera de ladrillo con un ciprés, junto a la casa de la derecha.
+    // Jardinera de ladrillo con albardilla de piedra y una tuya redonda de dos pies, junto a la casa de la derecha (Street View, 2024).
     const j0 = L - 2.1, j1 = a1, yj = yp + 0.45; pano(m, P, [j0, -0.03], [j1, -0.03], g - 0.4, yj, 8, LADRILLO, [0, 1]); pano(m, P, [j0, -D], [j0, -0.03], g - 0.4, yj, 8, LADRILLO, [-1, 0]);
     m.con(MAT.tierra, () => m.quad(P.en(S(j0), yj, -D), P.en(S(j1), yj, -D), P.en(S(j1), yj, -0.03), P.en(S(j0), yj, -0.03), '#5b4a38', [0, 1, 0]));
-    const [cx, , cz] = P.en(S((j0 + j1) / 2), 0, -0.85); d.con(MAT.hoja, () => hojas(d, 620, 41, 0.13, ['#2f4a28', '#3d5c31', '#27401f'], (a, b) => { const t = a * 6.283, r = 0.52 * Math.sqrt(1 - b) * Math.min(1, 0.55 + b * 3); return { p: [cx + Math.cos(t) * r, yj + 0.1 + b * 1.95, cz + Math.sin(t) * r], n: [Math.cos(t), 0.5, Math.sin(t)] }; }));
+    tuyaSocial(m, d, P, S(j1), S(j0), -D, yj);
   }
 }
 

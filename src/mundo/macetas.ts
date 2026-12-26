@@ -38,7 +38,7 @@ function sanPedro(suelo: Suelo, m: Malla, segs: Segmento[]) {
 
 /** Carralgarbe 12: tiestos al pie del arbusto y de la puerta, y otro pasada la cochera. */
 function carralgarbe(suelo: Suelo, m: Malla, segs: Segmento[]) {
-  for (const [x, z, r, h, planta, porte, sem] of [[39.74, 11.38, 0.15, 0.26, 'cipres', 0.42, 31], [39.1, 13.7, 0.13, 0.22, 'arbusto', 0.24, 32], [38.75, 13.95, 0.14, 0.24, 'arbusto', 0.2, 33], [34.72, 14.98, 0.13, 0.23, 'arbusto', 0.3, 34]] as const) { maceta(m, m, [x, suelo(x, z) + 0.01, z], { r, h, plato: true }, { planta, porte, sem }); tope(segs, x, z, r); }
+  for (const [x, z, r, h, planta, porte, sem] of [[39.74, 11.38, 0.15, 0.26, 'cipres', 0.42, 31], [39.1, 13.7, 0.13, 0.22, 'arbusto', 0.24, 32], [38.75, 13.95, 0.14, 0.24, 'arbusto', 0.2, 33], [34.72, 14.98, 0.13, 0.23, 'arbusto', 0.3, 34], [34.3, 14.62, 0.12, 0.21, 'arbusto', 0.24, 35]] as const) { maceta(m, m, [x, suelo(x, z) + 0.01, z], { r, h, plato: true }, { planta, porte, sem }); tope(segs, x, z, r); }
 }
 export function macetas(suelo: Suelo, m: Malla, segs: Segmento[]) { sanPedro(suelo, m, segs); carralgarbe(suelo, m, segs); }
 
@@ -60,6 +60,11 @@ export function muretePiedra(m: Malla, P: Pared, u0: number, u1: number, g: (u: 
     m.quad(c[0], c[1], c[2], c[3], col, n); const N: V3[] = [[P.nx, -0.7, P.nz], [P.nx - P.ux, 0, P.nz - P.uz], [P.nx, 0.9, P.nz], [P.nx + P.ux, 0, P.nz + P.uz]]; for (let k = 0; k < 4; k++) m.quad(e[k], e[(k + 1) % 4], c[(k + 1) % 4], c[k], col, N[k]);
     if (f === 3) { const t = [q(a, h, sale - 0.24, 9), q(b, h, sale - 0.24, 10)]; m.quad(e[3], e[2], t[1], t[0], col, [0, 1, 0]); m.quad(t[0], t[1], P.en(P.L - b, y, sale - 0.24) as V3, P.en(P.L - a, y, sale - 0.24) as V3, col, [-P.nx, 0, -P.nz]); }
   } });
+}
+/** Centro Social, jardinera de la derecha: albardilla de piedra por los bordes vistos y tuya de copa redonda con dos pies. s0 a s1: tramo de pared; `fondo`: borde de dentro; `y`: cota de la tierra. */
+export function tuyaSocial(m: Malla, d: Malla, P: Pared, s0: number, s1: number, fondo: number, y: number) {
+  m.con(MAT.piedra, () => { P.caja(m, s0, s1 + 0.05, y - 0.01, y + 0.07, -0.24, 0.04, '#cfc6b3'); P.caja(m, s1 - 0.21, s1 + 0.05, y - 0.01, y + 0.07, fondo, -0.24, '#c9c0ad'); });
+  const v = Math.max(fondo / 2, -0.85); for (const [k, a, h] of [[0.31, 0.5, 1.75], [0.69, 0.47, 1.6]]) mata(m, d, P.en(s0 + (s1 - 0.2 - s0) * k, y - 0.03, v) as V3, [P.ux, P.uz], a / 1.15, a / 1.15, { planta: 'tuya', porte: h, densidad: 1.15, sem: 60 + k * 10 });
 }
 /** Centro Social: macetón de ladrillo con un arbusto suelto, al pie de la esquina izquierda. */
 export function macetonSocial(m: Malla, d: Malla, P: Pared, gs: (s: number) => number) {

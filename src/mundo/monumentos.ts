@@ -181,7 +181,7 @@ export function mallaMonumentos(m: Malla, d: Malla, suelo: (x: number, z: number
     d.con(MAT.metal, () => { for (const s of [5.1 + 1.9 / 3, 5.1 + 3.8 / 3]) P.caja(d, s - 0.03, s + 0.03, y + 1.3, y + 2.7, -0.155, -0.09, '#3f4046'); });
     BAJAS.forEach((v, k) => vent(P, v, 1.25, 2.75, k === 1 ? 0.09 : 0.96, 5 + k * 4)); ALTAS.forEach((v, k) => vent(P, v, 4.98, 6.2, k > 1 ? 0.3 : 0.97, 41 + k * 4)); PUERTAS.forEach((v, k) => vent(P, v, 4.14, 6.25, 0.97, 71 + k * 4, false)); vent(costado, [1.5, 2.5], 4.98, 6.2, 0.8, 90);
     // instalaciones vistas en 2024: antenas, mazo de cables con sus cajas y, en ayuntamiento.ts, farolas, bajantes, papelera y cajón del costado
-    detalleAyto(m, d, P, costado, y, al); { const p = G(9.6, -2.3), q_ = G(12.4, -2.3); antena(m, p[0], y + 9.4, p[1], 0.75); antena(m, q_[0], y + 8.3, q_[1], 0.2); }
+    detalleAyto(m, d, P, costado, y, al); { const p = G(9.6, -2.3), q_ = G(12.4, -2.3); antena(m, p[0], y + 9.4, p[1], 0.75, 1); antena(m, q_[0], y + 8.3, q_[1], 0.2); }
     { const tramo = pared(G(14.95, 0), B); cables(d, tramo, y + 4.5, 7); cables(d, costado, y + 3.45, 12); d.con(MAT.plastico, () => { P.caja(d, L - 0.3, L - 0.23, y + 2.9, y + 6.9, 0.01, 0.05, '#1c1c1e'); P.caja(d, L - 0.62, L - 0.36, y + 4.3, y + 4.72, 0, 0.12, '#b4b6b2'); for (const s of [0.9, 2.9]) costado.caja(d, s, s + 0.24, y + 3.3, y + 3.62, 0, 0.11, '#b4b6b2'); }); }
     // balcón corrido con tres puertas, barandilla negra y banderas
     m.con(MAT.enfoscado, () => { P.caja(m, 7.2, 14.8, y + 3.95, y + 4.12, 0, 0.95, '#b7968a'); }); q.caja(7.17, 14.83, 4.06, 4.12, 0.985, '#957a7a'); q.caja(7.35, 14.65, 3.88, 3.95, 0.8, '#ad8d82');

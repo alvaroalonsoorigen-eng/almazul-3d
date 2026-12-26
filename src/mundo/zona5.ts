@@ -241,8 +241,8 @@ function nave372(m: Malla, suelo: Suelo, ale: number) {
   m.con(MAT.tierra, () => { const N = 5; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const p = (s: number, t: number): V3 => { const a = mix(mix(q[0], q[1], s / N), mix(q[3], q[2], s / N), t / N); return [a[0], y(a) + 0.05, a[1]]; }; m.quad(p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1), matiz('#cbb393', azar(i * 5 + j), 0.05), [0, 1, 0]); } });
   // Chapas de la cubierta caídas: posición, giro y largo leídos en la aérea.
   m.con(MAT.metal, () => { for (const [i, [x, z, g, l]] of ([[269.2, 235.4, 1.5, 5.5], [272.6, 236.6, 1.75, 6], [271.3, 240.4, 1.1, 5], [273.6, 243.2, 1.7, 5.5], [270.8, 244.6, 0.5, 5], [272.2, 247.4, 0.75, 6], [274.3, 249.6, 0.55, 5.5], [271, 249.2, 0.85, 5], [275, 252.4, 0.8, 4.5], [268.6, 239.6, 1.35, 4]] as [number, number, number, number][]).entries()) {
-    const c = Math.cos(g), s = Math.sin(g), an = 0.52, n = 6, sube = 0.05 + 0.05 * (i % 3), v = (a: number, b: number, h: number): V3 => { const X = x + c * a - s * b, Z = z + s * a + c * b; return [X, suelo(X, Z) + h, Z]; };
-    for (let k = 0; k < n; k++) { const b0 = -an + (2 * an * k) / n, b1 = -an + (2 * an * (k + 1)) / n, h0 = sube + (k % 2 ? 0.05 : 0), h1 = sube + (k % 2 ? 0 : 0.05), t = 0.12 * azar(i * 3.3); m.quad(v(-l / 2, b0, h0), v(l / 2, b0, h0 + t), v(l / 2, b1, h1 + t), v(-l / 2, b1, h1), matiz('#939ca3', azar(i * 7 + k), 0.1), [0, 1, 0]); }
+    const c = Math.cos(g), s = Math.sin(g), an = 0.52, n = 6, sube = 0.02 + 0.025 * (i % 3), v = (a: number, b: number, h: number): V3 => { const X = x + c * a - s * b, Z = z + s * a + c * b; return [X, suelo(X, Z) + h, Z]; };
+    for (let k = 0; k < n; k++) { const b0 = -an + (2 * an * k) / n, b1 = -an + (2 * an * (k + 1)) / n, h0 = sube + (k % 2 ? 0.05 : 0), h1 = sube + (k % 2 ? 0 : 0.05), t = 0.06 * azar(i * 3.3); m.quad(v(-l / 2, b0, h0), v(l / 2, b0, h0 + t), v(l / 2, b1, h1 + t), v(-l / 2, b1, h1), matiz('#939ca3', azar(i * 7 + k), 0.1), [0, 1, 0]); }
   } });
 }
 

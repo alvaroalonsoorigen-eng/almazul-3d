@@ -512,7 +512,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
     canal(91.5, -168.7, -0.9, 6, 0.3); }
 
   // chimenea de ladrillo del Centro Social
-  { const x = -108.6, z = -67.6, b = suelo(-105, -66), cu = CUMBRE_SOCIAL; chimeneaSocial(m, x, z, b + 4.6, cu, 0.5); { const Q = hacia(x + 1.36, z + 0.62, [x + 8, z + 30]); m.con(MAT.metal, () => { disco(Q, 0, cu + 0.55, 0.33, 0.1, '#b9bab7'); const o = { ...Q, nx: -Q.nx, nz: -Q.nz, en: (a: number, b_: number, e: number) => Q.en(a, b_, e) } as Pared; disco(o, 0, cu + 0.55, 0.33, 0.085, '#94969a'); }); } m.con(MAT.metal, () => { poste(m, x + 1.3, z + 0.5, b + 6.2, cu + 1.9, 0.035, GRIS); for (let k = 0; k < 6; k++) caja3(x + 1.3, z + 0.5, 0.7 - k * 0.08, 0.012, cu + 1.3 + k * 0.1, cu + 1.312 + k * 0.1, GRIS, MAT.metal, 0.9); }); }
+  { const x = -108.6, z = -67.6, b = suelo(-105, -66), cu = CUMBRE_SOCIAL; chimeneaSocial(m, x, z, b + 4.6, cu, 0.5); { const Q = hacia(x + 1.36, z + 0.62, [x + 8, z + 30]); m.con(MAT.metal, () => { disco(Q, 0, cu + 0.55, 0.33, 0.1, '#b9bab7'); const o = { ...Q, nx: -Q.nx, nz: -Q.nz, en: (a: number, b_: number, e: number) => Q.en(a, b_, e) } as Pared; disco(o, 0, cu + 0.55, 0.33, 0.085, '#94969a'); Q.caja(m, -0.015, 0.015, cu + 0.53, cu + 0.56, -0.16, 0.085, '#94969a'); }); } m.con(MAT.metal, () => { poste(m, x + 1.3, z + 0.5, b + 6.2, cu + 1.9, 0.035, GRIS); for (let k = 0; k < 6; k++) caja3(x + 1.3, z + 0.5, 0.7 - k * 0.08, 0.012, cu + 1.3 + k * 0.1, cu + 1.312 + k * 0.1, GRIS, MAT.metal, 0.9); }); }
 
 
   // pilar de obra ante Castillo 24: basamento, fuste con la cruz de hierro en su cara de poniente, franja verde y amarilla, hornacina y lazo de forja

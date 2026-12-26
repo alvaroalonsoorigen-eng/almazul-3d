@@ -58,7 +58,7 @@ export function zona9b(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[]) {
     segs.push([...A, ...B]);
     // Pared alta de detrás (Mayor 8): junta de cemento, remate de ladrillo, mancha roja y antena en la esquina.
     const V = vista([-87.8, -78.7], [-82.6, -82.4]), h = alto('1231724WM7013S_part1'), t = lo + 0.15 + k * 5.95; if (h !== null && h - t > 1) { m.con(MAT.enfoscado, () => { V.P.caja(m, 0.02, V.L - 0.02, t + 0.95, t + 0.975, 0, 0.012, '#a79f8c'); V.P.caja(m, V.S(1.15), V.S(1.0), t - 0.1, t + 0.93, 0, 0.012, '#a8462f'); });
-      m.con(MAT.barro, () => { const N = Math.round(V.L / 0.26); for (let i = 0; i < N; i++) V.P.caja(m, ((i + 0.12) * V.L) / N, ((i + 0.88) * V.L) / N, h - 0.34, h - 0.24, 0, 0.03, i % 2 ? '#b8745a' : '#a9654c'); }); const p = V.P.en(V.S(0.5), 0, -0.4); antena(m, p[0], h + 0.05, p[2], 0.6); } }
+      m.con(MAT.barro, () => { const N = Math.round(V.L / 0.26); for (let i = 0; i < N; i++) V.P.caja(m, ((i + 0.12) * V.L) / N, ((i + 0.88) * V.L) / N, h - 0.34, h - 0.24, 0, 0.03, i % 2 ? '#b8745a' : '#a9654c'); }); const p = V.P.en(V.S(0.5), 0, -0.4); antena(m, p[0], h + 0.05, p[2], 0.6, 1.3); } }
 
   // Porche del edificio público: segundo ventanuco, cuadrado y con marco blanco, en la cara de dentro del muro izquierdo.
   { const { P: F, S, L } = vista([-102, -98], [-98.5, -90.7]), y1 = alto('1231726WM7013S_part1'); if (y1 !== null && L > 6) { const o = F.en(S(0.35), 0, 0), i = F.en(S(0.35), 0, -3.5), { P, S: Q } = vista([o[0], o[2]], [i[0], i[2]]), y = y1 - 3.1 + 1.95, a = 0.3, b = 0.82, w = 0.075;

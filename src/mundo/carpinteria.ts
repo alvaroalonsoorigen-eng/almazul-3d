@@ -229,12 +229,12 @@ export function contador(m: Malla, P: Pared, s: number, y: number, t: number) {
   m.con(MAT.plastico, () => { P.caja(m, s - 0.15, s + 0.15, y, y + 0.42, 0, t < 0.5 ? 0.12 : 0.025, t < 0.75 ? '#b9b8b2' : '#8b8d8c'); P.caja(m, s - 0.09, s + 0.09, y + 0.2, y + 0.36, t < 0.5 ? 0.12 : 0.025, t < 0.5 ? 0.126 : 0.031, '#5d6163'); });
 }
 
-export function antena(m: Malla, x: number, y: number, z: number, t: number) {
+export function antena(m: Malla, x: number, y: number, z: number, t: number, pie = 0.4) {
   const a = t * 6.28, ux = Math.cos(a), uz = Math.sin(a), c = '#8f9395';
   const tubo = (p: V3, q: V3, r: number) => { const d: V3 = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = Math.abs(d[1]) > 0.5; const e1: V3 = v ? [r, 0, 0] : [0, r, 0], e2: V3 = v ? [0, 0, r] : [-uz * r, 0, ux * r];
     for (const [f, g] of [[e1, e2], [e2, e1]] as const) for (const s of [1, -1]) { const o = (w: V3, k: number): V3 => [w[0] + f[0] * s + g[0] * k, w[1] + f[1] * s + g[1] * k, w[2] + f[2] * s + g[2] * k]; m.quad(o(p, -1), o(q, -1), o(q, 1), o(p, 1), c, [f[0] * s, f[1] * s, f[2] * s]); } };
   m.con(MAT.metal, () => {
-    const h = y + 1.7 + t; tubo([x, y - 0.4, z], [x, h, z], 0.016);
+    const h = y + 1.7 + t; tubo([x, y - pie, z], [x, h, z], 0.016);
     tubo([x - ux * 0.5, h - 0.12, z - uz * 0.5], [x + ux * 0.6, h - 0.12, z + uz * 0.6], 0.01);
     for (let k = -4; k <= 5; k++) { const px = x + ux * k * 0.11, pz = z + uz * k * 0.11, l = 0.2 - k * 0.012; m.quad([px - uz * l, h - 0.13, pz + ux * l], [px + uz * l, h - 0.13, pz - ux * l], [px + uz * l, h - 0.118, pz - ux * l], [px - uz * l, h - 0.118, pz + ux * l], c, [ux, 0, uz]); }
   });
