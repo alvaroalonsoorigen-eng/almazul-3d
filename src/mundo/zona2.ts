@@ -88,8 +88,6 @@ const casa36: Pieza = (m, d, P, o) => {
   if (esPared(P, 65.5, -169.6, 57.3, -163.5)) {
     capa(m, P, o, pie(o), roto(o, 1.02, 0.05), 2, '#b3a797');
     const s = P.L - 2.88, g = o.g(s); d.con(MAT.piedra, () => { P.caja(d, s - 0.62, s + 0.62, g - 0.4, g + 0.46, 0, 0.5, '#a39c90', false); P.caja(d, s - 1.35, s - 0.63, g - 0.4, g + 0.2, 0, 0.42, '#998f82', false); });
-    // Hueco alto y estrecho, sin ventana, con su cerco liso.
-    { const u = 7.95, q = P.L - u, b = o.g(q); d.con(MAT.enfoscado, () => P.caja(d, q - 0.33, q + 0.33, b + 1.3, b + 3.02, 0, 0.022, '#b99a80')); boquete(d, P, o, u, 0.42, 1.42, 2.95, '#3d2e26', '#a5714f'); }
   } else if (esPared(P, 65.5, -169.6, 68.6, -165.7) || esPared(P, 68.6, -165.7, 73.7, -159.4)) {
     capa(m, P, o, pie(o), tejas(P, o, 0.02), 47, '#c79c86'); capa(m, P, o, pie(o), roto(o, 1.35, 0.14, 1), 2, '#c0a08c', 0, P.L, 0.022);
   }
@@ -105,8 +103,8 @@ const caseta27: Pieza = (m, d, P, o) => {
 const soledad10: Pieza = (_m, d, P, o) => {
   if (!esPared(P, -36.5, 35, -39.2, 24.6)) return;
   const u = 4.63, g = o.g(P.L - u), c = '#a49a8b';
-  d.con(MAT.hormigon, () => { for (let k = 0; k < 3; k++) { const w = 0.72 + k * 0.3; P.caja(d, P.L - u - w, P.L - u + w, g - 0.4, g + 0.46 - k * 0.155, 0, 0.75 + k * 0.3, matiz(c, k / 3, 0.06), false); } });
-  d.con(MAT.metal, () => { barra(d, P, [u - 0.75, 0.07, g + 1.35], [u - 1.75, 0.07, g + 0.92], 0.02, '#6a4a3a'); for (const [a, y] of [[0.8, 1.33], [1.7, 0.94]]) barra(d, P, [u - a, 0.0, g + y], [u - a, 0.07, g + y], 0.014, '#6a4a3a'); });
+  d.con(MAT.hormigon, () => { for (let k = 0; k < 4; k++) { const w = 0.6 + k * 0.32; P.caja(d, P.L - u - w, P.L - u + w, g - 0.4, g + 0.46 - k * 0.12, 0, 0.5 + k * 0.28, matiz(c, k / 4, 0.06), false); } });
+  d.con(MAT.metal, () => { barra(d, P, [u - 0.75, 0.07, g + 1.35], [u - 1.75, 0.07, g + 0.92], 0.02, '#8b9094'); for (const [a, y] of [[0.8, 1.33], [1.7, 0.94]]) barra(d, P, [u - a, 0.0, g + y], [u - a, 0.07, g + y], 0.014, '#8b9094'); });
   d.con(MAT.metal, () => { P.caja(d, P.L - 5.75, P.L - 5.4, g + 0.95, g + 1.4, 0, 0.05, '#8d8a80'); P.caja(d, P.L - 1.1, P.L - 0.72, g + 2.35, g + 2.85, 0, 0.14, '#d8d6cf'); });
   const p = (v: number, q: number): [number, number] => { const w = P.en(P.L - v, 0, q); return [w[0], w[2]]; };
   o.segs.push([...p(u - 0.72, 0), ...p(u - 0.72, 0.75)], [...p(u - 0.72, 0.75), ...p(u + 0.72, 0.75)], [...p(u + 0.72, 0.75), ...p(u + 0.72, 0)]);

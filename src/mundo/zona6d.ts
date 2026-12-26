@@ -1,7 +1,7 @@
 /** Segunda parte de la zona 6: detalles de San Pedro 51 y 55 leídos en Street View (abril de 2024). Medidas estimadas. */
 import { reja } from './carpinteria';
 import { barra, type Obra } from './casas';
-import { type Malla, MAT } from './malla';
+import { MAT, matiz, type Malla, type V3 } from './malla';
 import { Pared } from './pared';
 
 /** San Pedro 51 (1330504), costado a naciente: tablero de madera arriba, reja abajo y cable de la farola junto a la esquina. */
@@ -15,16 +15,25 @@ function costado51(d: Malla, P: Pared, o: Obra) {
 }
 
 const az = (n: number) => { const v = Math.sin(n * 127.1 + 5.3) * 43758.5453; return v - Math.floor(v); };
+/** Cascote: un canto de adobe o piedra con las aristas rotas, distinto cada vez. */
+const PHI = 1.618, VI: V3[] = [[-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0], [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI], [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1]];
+const CI = [0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8, 3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1];
+function cascote(d: Malla, x: number, y: number, z: number, r: V3, giro: number, s: number, c: string) {
+  const co = Math.cos(giro), si = Math.sin(giro), v = VI.map(([a, b, e], i): V3 => { const k = (0.62 + 0.5 * az(i * 3.7 + s)) / 1.75, X = a * r[0] * k, Y = b * r[1] * k + X * 0.35 * (az(s) - 0.5), Z = e * r[2] * k; return [x + X * co - Z * si, y + Y, z + X * si + Z * co]; });
+  for (let i = 0; i < CI.length; i += 3) { const [p, q, t] = [v[CI[i]], v[CI[i + 1]], v[CI[i + 2]]]; if (p[1] + q[1] + t[1] < 3 * y - r[1] * 0.9) continue; d.tri(p, q, t, c, [(p[0] + q[0] + t[0]) / 3 - x, (p[1] + q[1] + t[1]) / 3 - y, (p[2] + q[2] + t[2]) / 3 - z]); }
+}
 /** Montón de adobe y piedra del cobertizo caído de San Pedro 53, junto a la esquina de San Pedro 51: [u, distancia al muro, radio, alto]. */
 function escombro(d: Malla, P: Pared, o: Obra) {
-  const C = ['#b5744f', '#a8684a', '#c08a66', '#b39a84', '#9d8573'];
+  const T = '#a98062', C = ['#a47a5c', '#9c7053', '#b18b6b', '#a69078', '#94816d'];
   for (const [u, q, r, h] of [[12.35, 0.15, 1.2, 0.45], [11.5, -1.55, 1.25, 0.85]]) {
-    const y = o.g(P.L - u) - 0.06, n = 12, k = 3, p = (i: number, j: number) => { const a = ((i % n) / n) * 6.2832, t = j / k, b = r * t * (0.85 + 0.3 * az((i % n) + u)); return P.en(P.L - u + Math.cos(a) * b, y + (j === k ? -0.04 : h * Math.cos((t * Math.PI) / 2) * (0.8 + 0.4 * az((j ? i % n : 0) * 3 + j + u))), q + Math.sin(a) * b); };
-    d.con(MAT.enfoscado, () => { for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) { const a = ((i + 0.5) / n) * 6.2832, c = Math.cos(a) * 0.5, s = Math.sin(a) * 0.5; d.quad(p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1), C[(i + j) % 3], [P.ux * c + P.nx * s, 1, P.uz * c + P.nz * s]); } });
-    d.con(MAT.piedra, () => { for (let i = 0; i < 26; i++) {
-      const a = az(i + u) * 6.2832, t = 0.1 + 0.95 * az(i * 3 + u), b = r * t, g = az(i * 7) * 3.1, w = 0.13 + 0.2 * az(i * 5 + u), l = 0.09 + 0.13 * az(i * 11), z = 0.07 + 0.1 * az(i * 13), [x, , v] = P.en(P.L - u + Math.cos(a) * b, 0, q + Math.sin(a) * b), W = new Pared(x, v, Math.cos(g), Math.sin(g), w), f = y + h * Math.max(0, Math.cos((Math.min(1, t) * Math.PI) / 2)) * 0.9;
-      W.caja(d, -w / 2, w / 2, f - 0.05, f + z, -l, l, C[i % 5]);
-    } });
+    const y = o.g(P.L - u) - 0.06, n = 18, k = 5;
+    const alt = (a: number, t: number) => h * Math.pow(Math.max(0, 1 - t * t), 0.8) * (0.72 + 0.2 * Math.sin(a * 2 + u) + 0.13 * Math.sin(a * 5 + u * 3 + t * 6));
+    const p = (i: number, j: number) => { const w = i % n, a = (w / n) * 6.2832, t = j / k, b = r * t * (0.88 + 0.16 * Math.sin(a * 3 + u) + 0.14 * az(w + u)); return P.en(P.L - u + Math.cos(a) * b, y + (j === k ? -0.05 : alt(a, t) + (j ? 0.09 * (az(w * 3 + j * 7 + u) - 0.5) : 0)), q + Math.sin(a) * b); };
+    d.con(MAT.enfoscado, () => { for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) { const c = matiz(T, az(i * 5 + j + u), 0.12); d.tri(p(i, j), p(i + 1, j + 1), p(i, j + 1), c, [0, 1, 0]); if (j) d.tri(p(i, j), p(i + 1, j), p(i + 1, j + 1), c, [0, 1, 0]); } });
+    for (let i = 0; i < 46; i++) {
+      const a = az(i + u) * 6.2832, t = 0.08 + 1.02 * Math.sqrt(az(i * 3 + u)), b = r * t, g = i % 5 === 0 ? 0.17 : 0.05 + 0.09 * az(i * 5 + u), [x, , v] = P.en(P.L - u + Math.cos(a) * b, 0, q + Math.sin(a) * b);
+      d.con(i % 5 > 2 ? MAT.piedra : MAT.enfoscado, () => cascote(d, x, y + alt(a, t) + 0.05 + g * 0.15, v, [g * (1 + 0.5 * az(i * 7)), g * 0.62, g * (0.75 + 0.4 * az(i * 11))], az(i * 7) * 6.28, i * 1.7 + u, C[i % 5]));
+    }
   }
 }
 

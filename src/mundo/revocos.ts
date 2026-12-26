@@ -70,6 +70,15 @@ export function rotura(k: Lienzo, caja: [number, number, number, number], F: Cam
   } };
   if (tipo) marco(k, tipo, pinta); else k.d.con(MAT.enfoscado, pinta);
 }
+/** Grano menudo: escamas irregulares de unos centímetros, más juntas donde `P` se acerca a 1. */
+export function motas(k: Lienzo, [u0, y0, u1, y1]: [number, number, number, number], n: number, P: Campo, colores: string[], tam: number, d: number) {
+  const L = k.P.L, f: V3 = [k.P.nx, 0, k.P.nz], s = k.P.x * 3.1 + k.P.z * 1.7 + u0; const z = (i: number) => azar(s + i * 1.618);
+  marco(k, actual.tipo, () => { for (let i = 0; i < n; i++) {
+    const u = u0 + (u1 - u0) * z(i), y = y0 + (y1 - y0) * z(i + 0.37), r = tam * (0.3 + 0.7 * z(i + 0.71) ** 2), h = y + k.g(u); if (z(i + 0.13) > P(u, y) || u - r < 0.02 || u + r > L - 0.02 || h + r > k.ale - 0.03 || enHueco(k, u, h) || enHueco(k, u - r, h) || enHueco(k, u + r, h)) continue;
+    const q = [0, 1, 2, 3].map((j) => { const a = j * 1.571 + z(i + j * 0.21) * 0.9, w = r * (0.55 + 0.45 * z(i + j * 0.33)); return k.P.en(L - u - Math.cos(a) * w * 1.5, h + Math.sin(a) * w * 0.8, d) as V3; }), c = colores[Math.floor(z(i + 0.59) * 0.999 * colores.length)];
+    k.d.tri(q[0], q[1], q[2], c, f); k.d.tri(q[0], q[2], q[3], c, f);
+  } });
+}
 /** Borde de rotura a la altura `h`: ondas largas y dientes pequeños, distinto en cada pared. */
 export const rasgado = (k: Lienzo, u: number, y: number, h: number, largo = 0.35, corto = 0.14) => h - y + largo * (nube(u * 0.9 + k.P.x, 3) - 0.5) + corto * (nube(u * 5 + k.P.z, y * 5) - 0.5) * 2;
 /** Zonas [u, y, radio u, radio y, cantidad de 0 a 1] como campo para `velo`. */
@@ -81,18 +90,26 @@ export function zonas(k: Lienzo, Z: [number, number, number, number, number][]):
 
 /** Paredes en las que cada mancha se ve en la foto del Catastro: pared por su largo y lo que lleva. */
 const RETOQUES: Record<string, [number, (k: Lienzo) => void][]> = {
-  // Casa del 10: naranja arriba, franja oscura en medio, parche pálido abajo a la izquierda y revoco liso alrededor de la puerta y de la ventana.
+  // Casa del 10: revoco naranja comido por el hollín en medio, y remiendos claros de borde roto abajo a la izquierda y alrededor de los huecos.
   '1329405WM7012N_part1': [[6.99, (k) => {
-    const N = (u: number, y: number) => nube(u * 1.4 + 3, y * 1.6), M = (u: number, y: number) => 0.4 * (nube(u * 4 + 8, y * 4) - 0.5);
-    const caja = (u: number, y: number, a: number, b: number, c: number, e: number) => Math.min(u - a, b - u, y - c, e - y) + M(u, y);
+    const fino = (u: number, y: number) => nube(u * 7 + 3, y * 9), R = (u: number, y: number) => 0.34 * (nube(u * 2.1 + 8, y * 2.1) - 0.5) + 0.22 * (nube(u * 7 + 2, y * 7) - 0.5);
+    const caja = (u: number, y: number, a: number, b: number, c: number, e: number) => Math.min(u - a, b - u, y - c, e - y) + R(u, y);
+    // Cuánto hollín hay a cada altura: mucho entre 1,5 y 3 m, poco arriba.
+    const H = (u: number, y: number) => 0.62 * suave(1.5, 0.3, Math.abs(y - 2.25)) + 0.16 * suave(0.7, 0.1, y) + 0.5 * (nube(u * 0.9 + 5, y * 1.1) - 0.5);
     velos(k, [0, -0.2, 6.98, 4.9], [
-      [(u, y) => 0.8 * suave(0.35, 0.62, N(u, y) + 0.25 * suave(1.2, 0.2, Math.abs(y - 2.3)) - 0.12 * suave(2.8, 3.6, y)), '#6e5848'],
-      [(u, y) => 0.6 * suave(0.25, 0, Math.abs(y - 1.6 - M(u, 1))) * suave(0.4, 0.6, nube(u * 2, y)), '#b06f4a'],
-      [(u, y) => 0.9 * suave(-0.05, 0.2, caja(u, y, 0.2, 2.3, 0.1, 1.55 - 0.25 * Math.abs(u - 1.2))), '#a89c80'],
-      [(u, y) => 0.92 * suave(-0.05, 0.16, caja(u, y, 2.0, 4.1, -0.3, 2.5)), '#a08c74'],
-      [(u, y) => 0.9 * suave(-0.05, 0.14, caja(u, y, 1.8, 3.1, 3.0, 4.7)), '#b39a7c'],
-      [(u, y) => 0.75 * suave(-0.05, 0.25, caja(u, y, 4.2, 6.9, 3.2, 4.8)), '#9c8e7c'],
-    ], { E: 0.1 });
+      [(u, y) => 0.8 + 0.2 * fino(u * 0.6, y * 0.6), '#ad8466'],
+      [(u, y) => 0.8 * suave(0.12, 0.62, H(u, y)) * (0.3 + 1.1 * fino(u, y)), '#7f6c5a'],
+    ], { E: 0.07 });
+    const T = actual.tipo;
+    // Grano del revoco comido: escamas menudas, algo más oscuras o más claras que lo que las rodea.
+    motas(k, [0.05, 0.05, 6.93, 4.8], 2600, (u, y) => 0.1 + 0.9 * suave(0.15, 0.6, H(u, y)) * fino(u, y) * 1.6, ['#75624f', '#6f5d4d', '#84705c', '#b98f70', '#a98468'], 0.05, 0.0125);
+    // Remiendos: primero el labio en sombra y encima el revoco.
+    const P: [number, number, number, number, string][] = [[0.15, 2.35, 0.12, 1.5, '#b3aa8c'], [2.05, 4.1, -0.3, 2.45, '#b49e80'], [1.85, 3.1, 3.0, 4.75, '#c2a988'], [4.25, 6.95, 3.35, 4.8, '#aaa08e'], [0.9, 1.5, 4.15, 4.6, '#b0a48e']];
+    for (const [a, b, c, e, t] of P) {
+      const F = (u: number, y: number) => caja(u, y, a, b, c, e), z: [number, number, number, number] = [a - 0.3, c - 0.3, b + 0.3, e + 0.3];
+      rotura(k, z, (u, y) => F(u, y) + 0.016, '#86705a', T, 0.0165, 0.07); rotura(k, z, F, t, T, 0.0205, 0.07);
+      motas(k, z, Math.round(90 * (b - a) * (e - c)), (u, y) => (F(u, y) > 0.05 ? 0.8 : 0), ['#9d9078', '#a79a80', '#948469'], 0.045, 0.0245);
+    }
   }]],
 };
 export function retoca(id: string, k: Lienzo) { for (const [l, f] of RETOQUES[id] ?? []) if (Math.abs(k.P.L - l) < 0.06) f(k); }

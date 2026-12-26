@@ -1,10 +1,11 @@
 import { azar, type Datos } from '../datos';
 import { MAT, Malla, matiz } from './malla';
 import { Pared } from './pared';
-import { bola, arbusto, poste, prisma, type Suelo } from './piezas';
+import { bola, poste, prisma, type Suelo } from './piezas';
 import type { Segmento } from './edificios';
+import { jardinera, maceta } from './maceteros';
 
-const FORJA = '#1f1d1b', MADERA = '#7a5a3c', TIERRA = '#b0603c', GRIS = '#8f969a';
+const FORJA = '#1f1d1b', MADERA = '#7a5a3c', GRIS = '#8f969a';
 
 export const FAROLAS = new Set(['farola_pared', 'farola_pie', 'farola_pie_muro', 'farola_hormigon']);
 
@@ -29,10 +30,6 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
   const choca = (P: Pared, s0: number, s1: number, d0: number, d1: number) => {
     const c = [P.en(s0, 0, d0), P.en(s1, 0, d0), P.en(s1, 0, d1), P.en(s0, 0, d1)];
     for (let k = 0; k < 4; k++) segmentos.push([c[k][0], c[k][2], c[(k + 1) % 4][0], c[(k + 1) % 4][2]]);
-  };
-  const planta = (x: number, y: number, z: number, r: number, k: number) => {
-    const T = [matiz('#3f5a2c', azar(k), 0.08).getStyle(), '#5f7d3c', '#6a8c42', '#4f6b35'];
-    m.con(MAT.hoja, () => { arbusto(m, x, y + r * 0.8, z, r, T); arbusto(m, x + r * 0.35, y + r * 1.2, z - r * 0.2, r * 0.6, T); });
   };
 
   (d.mobiliario ?? []).forEach((p, i) => {
@@ -130,10 +127,8 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
       case 'maceta_arbusto':
       case 'maceton_arbusto': {
         const t = { maceta: [0.16, 0.28, 0.2], maceta_grande: [0.28, 0.5, 0.32], maceta_arbusto: [0.26, 0.42, 0.42], maceton_arbusto: [0.38, 0.6, 0.6] }[p.t]!;
-        const [a, h, hoja] = t, col = matiz(TIERRA, azar(i), 0.06).getStyle();
-        prisma(m, p.x, p.z, 0.8, 0.6, a * 2, a * 2, g, g + h, col);
-        prisma(m, p.x, p.z, 0.8, 0.6, a * 2 + 0.06, a * 2 + 0.06, g + h - 0.06, g + h, col);
-        planta(p.x, g + h, p.z, hoja, i);
+        const [a, h, hoja] = t;
+        maceta(m, m, [p.x, g, p.z], { r: a, h, panza: a > 0.3, giro: i }, { planta: p.t.endsWith('arbusto') ? 'arbusto' : 'geranio', porte: hoja * 1.3, sem: i });
         if (a > 0.2) segmentos.push([p.x - a, p.z, p.x + a, p.z], [p.x, p.z - a, p.x, p.z + a]);
         break;
       }
@@ -148,12 +143,7 @@ export function mallaMobiliario(d: Datos, suelo: Suelo) {
       case 'jardinera_madera': {
         const [w, f, h, col] = ({ jardinera_piedra: [1.3, 0.55, 0.45, '#c9b48c'], jardinera_baja: [1.5, 0.7, 0.32, '#b98a66'], jardinera_madera: [1.2, 0.7, 0.6, '#8a6646'] } as const)[p.t];
         const P = marco(p.x, p.z, r, f / 2);
-        P.caja(m, -w / 2, w / 2, g - 0.1, g + h, 0, f, col);
-        P.caja(m, -w / 2 + 0.06, w / 2 - 0.06, g + h, g + h + 0.02, 0.06, f - 0.06, '#5b4a3a');
-        for (let k = 0; k < 3; k++) {
-          const [x, , z] = P.en(-w / 3 + (k * w) / 3, 0, f / 2);
-          planta(x, g + h, z, 0.16 + azar(i * 3 + k) * 0.08, i * 7 + k);
-        }
+        jardinera(m, m, P.en(0, g - 0.02, f / 2), [P.nx, P.nz], { w, f, h, c: col, mat: p.t === 'jardinera_madera' ? 'barro' : 'piedra' }, { planta: 'arbusto', porte: 0.36, sem: i });
         choca(P, -w / 2, w / 2, 0, f);
         break;
       }

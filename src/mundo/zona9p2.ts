@@ -20,7 +20,9 @@ export function zona9p2(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[]) {
     placa(m, Q, [{ a, b, y0: g, y1: g + 2.22 }], 5, g); }
 
   // Zócalo de losas azuladas con junta rosa: caras al norte de Colmenas 32.
-  const losas = (izq: P2, der: P2, h: number, ancho: number) => { const { P, S, L } = vista(izq, der), n = Math.max(1, Math.round(L / ancho)); for (let k = 0; k < n; k++) { const a = S((L * (k + 1)) / n), b = S((L * k) / n), y = Math.min(pie(P, a), pie(P, b)), t = pie(P, (a + b) / 2) + h; m.con(MAT.enfoscado, () => P.caja(m, a + 0.018, b - 0.018, y - 0.2, t, 0, 0.022, matiz('#a3aec1', (k * 0.37) % 1, 0.07), false)); } };
+  const losas = (izq: P2, der: P2, h: number, ancho: number) => { const { P, S, L } = vista(izq, der), n = Math.max(1, Math.round(L / ancho)); for (let k = 0; k < n; k++) { const a = S((L * (k + 1)) / n), b = S((L * k) / n), y = Math.min(pie(P, a), pie(P, b)), t = pie(P, (a + b) / 2) + h; m.con(MAT.enfoscado, () => P.caja(m, a + 0.018, b - 0.018, y - 0.2, t, 0, 0.022, matiz('#a3aec1', (k * 0.37) % 1, 0.07), false)); }
+    // Llaga de mortero gris entre losa y losa, por detrás de ellas.
+    for (let k = 0; k < n; k++) { const a = S((L * (k + 1)) / n), b = S((L * k) / n); m.con(MAT.enfoscado, () => P.caja(m, a, b, Math.min(pie(P, a), pie(P, b)) - 0.2, pie(P, (a + b) / 2) + h - 0.006, 0, 0.011, '#8f918f', false)); } };
   losas([-58.2, -174.6], [-62.8, -173.4], 0.85, 0.72); losas([-63.3, -174.9], [-68.6, -172.6], 0.95, 0.85); losas([-62.8, -173.4], [-63.3, -174.9], 0.85, 0.75);
   // Esquinas y faja blancas de la casa alta.
   { const { P, S, L } = vista([-58.2, -174.6], [-62.8, -173.4]), y = alto('1231737WM7013S_part2'); if (y !== null) m.con(MAT.enfoscado, () => { for (const [a, b] of [[0.02, 0.3], [L - 0.24, L - 0.02]]) P.caja(m, S(b), S(a), pie(P, S(a)) + 0.86, y - 0.25, 0, 0.02, '#eceef0', false); const q = pie(P, L / 2) + 3.72; P.caja(m, S(L - 0.24), S(0.3), q, q + 0.09, 0, 0.018, '#eceef0', false); }); }
@@ -37,9 +39,11 @@ export function zona9p2(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[]) {
   { const { P, S } = vista([-102.3, -101.3], [-102, -98]), y = pie(P, S(1.8)) + 1.2; m.con(MAT.plastico, () => { P.caja(m, S(2.1), S(1.5), y, y + 0.46, 0, 0.05, '#e9e9e4'); for (let k = 0; k < 4; k++) P.caja(m, S(1.62 + k * 0.12), S(1.56 + k * 0.12), y + 0.26, y + 0.36, 0.05, 0.056, '#3b3d3f'); }); }
 
   // Castillo 11, trasera: colgadizo bajo de teja pegado a la casa (foto aérea del IGN; el láser da de 2 a 3 m).
-  { const { P, S } = vista([-55.3, -108.8], [-62.6, -101.2]), a = S(7.4), b = S(1.2), F = 2.1, y0 = Math.min(pie(P, a, F), pie(P, b, F)), g = Math.max(pie(P, a, F), pie(P, b, F)), hi = g + 3.0, lo = g + 2.15, c = '#a5795c';
+  { const { P, S, L } = vista([-55.3, -108.8], [-62.6, -101.2]), a = S(7.4), b = S(1.2), F = 2.1, y0 = Math.min(pie(P, a, F), pie(P, b, F)), g = Math.max(pie(P, a, F), pie(P, b, F)), hi = g + 3.0, lo = g + 2.15, c = '#a5795c';
     const v = (s: number, y: number, f: number): V3 => P.en(s, y, f), n: V3 = [P.nx, 0, P.nz], u: V3 = [P.ux, 0, P.uz], q = (hi - lo) / F, k = Math.hypot(1, q), t: V3 = [(P.nx * q) / k, 1 / k, (P.nz * q) / k], V = 0.18;
-    m.con(MAT.enfoscado, () => { m.quad(v(a, y0 - 0.4, F), v(b, y0 - 0.4, F), v(b, lo, F), v(a, lo, F), c, n); m.quad(v(a, y0 - 0.4, 0), v(a, y0 - 0.4, F), v(a, lo, F), v(a, hi, 0), c, [-u[0], 0, -u[2]]); m.quad(v(b, y0 - 0.4, 0), v(b, y0 - 0.4, F), v(b, lo, F), v(b, hi, 0), c, u); });
+    // Frente de adobe visto, con sus hiladas, como las paredes viejas de al lado.
+    m.marco = { ox: v(0, 0, F)[0], oz: v(0, 0, F)[2], ux: P.ux, uz: P.uz, tipo: 47, L, g: pie(P, 0, F) + 0.05, g1: pie(P, L, F) + 0.05 }; m.quad(v(a, y0 - 0.4, F), v(b, y0 - 0.4, F), v(b, lo, F), v(a, lo, F), c, n); m.marco = null;
+    m.con(MAT.enfoscado, () => { m.quad(v(a, y0 - 0.4, 0), v(a, y0 - 0.4, F), v(a, lo, F), v(a, hi, 0), c, [-u[0], 0, -u[2]]); m.quad(v(b, y0 - 0.4, 0), v(b, y0 - 0.4, F), v(b, lo, F), v(b, hi, 0), c, u); });
     const e = (s: number, f: number, o: number): V3 => v(s, hi - q * f + o, f), A = a - 0.12, B = b + 0.12, G = F + V;
     m.con(MAT.teja, () => m.quad(e(A, 0.01, 0.1), e(B, 0.01, 0.1), e(B, G, 0.1), e(A, G, 0.1), '#a58474', t));
     m.con(MAT.barro, () => { m.quad(e(A, G, 0.01), e(B, G, 0.01), e(B, G, 0.1), e(A, G, 0.1), '#8d6552', n); m.quad(e(A, 0.01, 0.01), e(B, 0.01, 0.01), e(B, G, 0.01), e(A, G, 0.01), '#7a5a48', [-t[0], -t[1], -t[2]]); for (const [s, w] of [[A, -1], [B, 1]]) m.quad(e(s, 0.01, 0.01), e(s, G, 0.01), e(s, G, 0.1), e(s, 0.01, 0.1), '#8d6552', [u[0] * w, 0, u[2] * w]); });

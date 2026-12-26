@@ -16,7 +16,7 @@ export type Fachada = {
   /** c2, m2: color y aparejo de la planta alta. pt: tipo de puerta (0 a 3). pv: 1 si la carpintería es metálica. */
   c2?: string; m2?: string; pt?: number; pv?: number; zh?: number; kp?: string; /** Persianas: parte bajada (0 a 1). */ ph?: number; /** Persiana de otro color: [s, planta (0 o 1), color]. */ kq?: [number, number, string][]; /** Franja lisa en la esquina izquierda del frente: [ancho, color]. */ fe?: [number, string];
   /** at: altura del alero sobre la rasante; vu: vuelo; pd: pendiente del tejado. */
-  cb?: number; no?: number; gi?: number; cu?: number; bu?: number[]; at?: number; vu?: number; pd?: number;
+  cb?: number; no?: number; gi?: number; cu?: number; cf?: number[]; bu?: number[]; at?: number; vu?: number; pd?: number;
   /** pl: 1 si la cubierta es de placa ondulada; ej: 1 si la nave respeta el caballete de «eje». */
   /** az: terraza transitable en vez de tejado, con el color de su barandilla. kg: color del portón si no es el de las ventanas. */
   /** Nave o pajar con tejado de teja. */ tn?: number; kg?: string; az?: string; pl?: number; ej?: number; ac?: number; ub?: number; fj?: string; sol?: number[][]; kc?: string; otras?: { frente: number[]; h: string; c?: string; m?: string }[];

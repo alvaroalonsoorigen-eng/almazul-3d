@@ -4,6 +4,7 @@ import { bajante, puertaR, recercado, ventanaR, type Hueco } from './carpinteria
 import { baranda, barra, entrante, fondo, metida, pano, type Obra } from './casas';
 import { type Malla, MAT } from './malla';
 import { hojas } from './piezas';
+import { muretePiedra, porcheReal30 } from './macetas';
 import { Pared } from './pared';
 
 type P2 = [number, number];
@@ -36,8 +37,9 @@ export function real30(m: Malla, d: Malla, P: Pared, _g: number, ale: number, co
   const vb = H(5.4, 7.0, gs(S(6.2)) + 1.45, gs(S(6.2)) + 2.75); cortes.push(vb);
   recercado(d, P, vb, 0.13, '#dcc9a0', false, 0.02, MAT.piedra); ventanaR(m, d, P, vb, { persiana: 0.95, colorPersiana: PER, carp: '#6a4028', pared: c, prof: 0.2, sem: 3, alfeizar: '#d8c69e' });
   // Jardinera baja de piedra al pie, del arco derecho a la esquina.
-  m.con(MAT.piedra, () => { for (let u = 3.65; u < L - 0.1; u += 0.8) { const v = Math.min(L - 0.05, u + 0.8), b = Math.min(gs(S(u)), gs(S(v))); P.caja(m, S(v), S(u), b - 0.3, gs(S((u + v) / 2)) + 0.55, 0, 0.42, '#b3a283', false); } });
-  m.con(MAT.tierra, () => { for (let u = 3.75; u < L - 0.2; u += 0.8) { const v = Math.min(L - 0.15, u + 0.8), y = gs(S((u + v) / 2)) + 0.557; m.quad(P.en(S(u), y, 0.05), P.en(S(v), y, 0.05), P.en(S(v), y, 0.32), P.en(S(u), y, 0.32), '#6b5a47', [0, 1, 0]); } });
+  m.con(MAT.piedra, () => { for (let u = 3.65; u < L - 0.1; u += 0.8) { const v = Math.min(L - 0.05, u + 0.8), b = Math.min(gs(S(u)), gs(S(v))); P.caja(m, S(v), S(u), b - 0.3, gs(S((u + v) / 2)) + 0.5, 0, 0.365, '#b3a283', false); } });
+  muretePiedra(m, P, 3.65, L - 0.05, (u) => gs(S(u)), 0.56, 0.42); porcheReal30(m, d, P, yp, F);
+  m.con(MAT.tierra, () => { for (let u = 3.75; u < L - 0.2; u += 0.8) { const v = Math.min(L - 0.15, u + 0.8), y = gs(S((u + v) / 2)) + 0.557; m.quad(P.en(S(u), y, 0.05), P.en(S(v), y, 0.05), P.en(S(v), y, 0.32), P.en(S(u), y, 0.3), '#3f3327', [0, 1, 0]); } });
   // Terraza sobre la ventana: losa con antepecho de sillar, barandilla, tres postes y tejadillo con vigas de madera.
   const yt = Y(4.75), V = 1.1, T0 = 3.5, T1 = L - 0.05;
   m.con(MAT.piedra, () => { P.caja(m, S(T1), S(T0), yt - 0.35, yt, 0, V, '#cdb98c'); P.caja(m, S(T1), S(T0), yt, yt + 0.38, V - 0.16, V, '#d3c096'); for (const u of [T0, T1 - 0.16]) P.caja(m, S(u + 0.16), S(u), yt, yt + 0.38, 0, V - 0.16, '#d3c096'); P.caja(m, S(T1) - 0.03, S(T0) + 0.03, yt + 0.38, yt + 0.43, V - 0.2, V + 0.04, '#b99a72'); });

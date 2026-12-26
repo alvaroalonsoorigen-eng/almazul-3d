@@ -12,7 +12,10 @@ import { agua5, pared5, sinTecho5 } from './zona5';
 import { zona3 } from './zona3';
 import { zona3b } from './zona3b';
 import { AGUAS2, zona2 } from './zona2';
+import { PISON, aguaN } from './critnorte';
+import { criticaN2 } from './critnorte2';
 import { AGUAS6C, zona6c } from './zona6c';
+import { AGUASCS, critsur } from './critsur';
 import { zona7 } from './zona7';
 import { zona7b } from './zona7b';
 import { zona8 } from './zona8';
@@ -26,6 +29,7 @@ import { antena, pintarForja, elegirCochera, balconR, cables, contador, placa, p
 
 /** Casas hechas a mano: levantan ellas mismas su fachada principal. */
 type Casa = { id: string; fachada: (m: Malla, P: Pared, o: { g: (s: number) => number; ale: number }) => void; alero: (m: Malla, P: Pared, o: { ale: number; vuelo: number; pendiente: number }) => void };
+import { frenteAbierto } from './escalinata';
 import { PLAZA, conTeja, mayor5, rematePlaza } from './plaza';
 import { actual, retoca } from './revocos';
 const DECORADA: Record<string, ((m: Malla, d: Malla, P: Pared, g: number, ale: number, cortes: Hueco[], pared: string, gs: (s: number) => number) => void) | undefined> = { '1130505WM7013S': mayor5, '1330407WM7013S': real19, '1330519WM7013S': real30, '1331204WM7013S': casa54, '1231601WM7013S': (m, d, P, g, _a, cortes) => { if (P.L < 2.5) cobertizo48(m, d, P, g, cortes, _a, 0.27); }, '1331103WM7013S': (m, d, P, g, _a, cortes) => { if (P.L > 8 && P.L < 8.6) hospital(m, d, P, g, cortes, 0); }, '1331102WM7013S': (m, d, P, g, _a, cortes) => { if (P.L > 4.8 && P.L < 5.4) hospital(m, d, P, g, cortes, 8.3); } };
@@ -191,7 +195,7 @@ function fichas(eds: Edificio[]): Fachada[] {
     const f: Fachada = { ...eds[mejor].fachada! };
     delete f.frente; delete f.h; delete f.b; delete f.arco; delete f.mi; delete f.bc; delete f.te; delete f.e;
     // Lo que se vio en una casa concreta no se copia a la de al lado: ni la planta alta de otro color ni la cubierta de placa.
-    delete f.c2; delete f.m2; delete f.cu; delete f.sol; delete f.otras; delete f.bu; delete f.jb; delete f.no; delete f.cb; delete f.ac; delete f.at;
+    delete f.c2; delete f.m2; delete f.cu; delete f.cf; delete f.sol; delete f.otras; delete f.bu; delete f.jb; delete f.no; delete f.cb; delete f.ac; delete f.at;
     return f;
   });
 }
@@ -306,7 +310,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const base = e.h0 - 1.5;
     // Garaje de Colmenas 48: alero a 3,05 m de la calle (la parcela sube hacia atrás) y un solo faldón.
     const garaje = e.id === '1231601WM7013S_part2';
-    const cobert = e.id === '1231601WM7013S_part1', nave46_ = e.id === '1231603WM7013S_part1', agua = (UN_AGUA[e.id] ?? agua5(e)) ?? AGUAS2[e.id] ?? AGUAS6C[e.id];
+    const cobert = e.id === '1231601WM7013S_part1', nave46_ = e.id === '1231603WM7013S_part1', agua = (UN_AGUA[e.id] ?? agua5(e)) ?? aguaN(e) ?? AGUAS2[e.id] ?? AGUAS6C[e.id] ?? AGUASCS[e.id];
     const ale = garaje ? suelo(-26.9, -174.9) + 3.05 : cobert ? suelo(-29.9, -174.1) + 1.95 : nave46_ ? suelo(-34.6, -173) + 4.65 : agua ? suelo(...agua.en) + agua.bajo : e.h1 + alero(e);
     const al = plaza?.al === 'no' || f.al === 'no' || f.az ? '' : f.al ?? (f.m === 'b' || nave ? '' : rnd('al') < (f.m === 'r' ? 0.45 : 0.25) ? 'ladrillo' : rnd('al') > 0.65 ? 'madera' : '');
     const vuelo = f.az ? 0.06 : plaza?.vuelo ?? f.vu ?? VUELOS[e.id] ?? (nave ? 0.25 : al === 'madera' ? 0.62 : al === 'ladrillo' ? 0.32 : VUELO);
@@ -335,8 +339,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const sube = agua ? agua.sube : f.az ? 0.02 : Math.min(k.semi * pendienteTejado, nave ? 2.5 : 3.2);
     const dist = (x: number, z: number) => x * k.tx + z * k.tz - k.centro;
     // Ficha `cu`: tejado a cuatro aguas, con un faldón en cada testero.
-    const largos = ext.map(([x, z]) => -x * k.tz + z * k.tx), l0 = Math.min(...largos), l1 = Math.max(...largos), cu = !!f.cu, lm = (l0 + l1) / 2;
-    const testero = (x: number, z: number) => { const l = -x * k.tz + z * k.tx; return Math.min(l - l0, l1 - l) / k.semi; };
+    const largos = ext.map(([x, z]) => -x * k.tz + z * k.tx), l0 = Math.min(...largos), l1 = Math.max(...largos), cu = !!f.cu, lm = (l0 + l1) / 2, hf0 = f.cf?.[0] ?? k.semi, hf1 = f.cf?.[1] ?? k.semi;
+    const testero = (x: number, z: number) => { const l = -x * k.tz + z * k.tx; return Math.min((l - l0) / hf0, (l1 - l) / hf1); };
     const alto = (x: number, z: number) => ale + sube * (cu ? Math.min(1 - Math.abs(dist(x, z)) / k.semi, testero(x, z)) : 1 - Math.abs(dist(x, z)) / k.semi);
 
     // Cubierta de placa ondulada: ni tejas en el borde ni caballete.
@@ -352,7 +356,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const viejo = ruina || f.e === 'mal'; // el desconchado solo sale si la foto lo enseña
     const VIEJO = ruina ? 7 : { adobe: 47, cal: 57, cemento: 67, piedra: 37 }[f.rv ?? 'cal'];
     const tipo = viejo && (TIPO[f.m] ?? 3) === 3 ? VIEJO : TIPO[f.m] ?? 3, tipo2 = f.m2 ? (viejo && f.m2 === 'r' ? VIEJO : TIPO[f.m2] ?? 3) : tipo;
-    const yPiso = e.h1 + BAJA - 0.1;
+    const yPiso = e.h1 + (PISON[e.id] ?? BAJA - 0.1);
     const tipoPiedra = f.pb === 2 ? 2 : 1;
     // Sillar en las esquinas, solo si la ficha lo pide (q: 1). Repasadas las fotos: las demás casas de piedra son de mampostería hasta el canto.
     const esquinas = !ruina && f.q === 1;
@@ -415,6 +419,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
           if (ini || fin) dm.con(MAT.enfoscado, () => P.caja(dm, s0, s0 + w, suelo(p[0] + ux * (s0 + w / 2) + uz * 0.5, p[1] + uz * (s0 + w / 2) - ux * 0.5) - 0.2, ale - 0.02, -0.01, 0.02, cf));
         }
         actual.c.copy(cF); actual.alta.copy(cA); actual.zoc.copy(cZoc); actual.tipo = tipo; actual.tipoAlta = tipo2; actual.yAlta = f.c2 || f.m2 ? yPiso : 1e9;
+        if (anillo === ext) criticaN2(e.id, dm, P, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6));
         if (anillo === ext) zona8(e.id, dm, m, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale }, ctx.cortes, suelo);
         if (anillo === ext) retoca(e.id, { d: dm, P, g: (u) => { const w = P.en(L - u, 0, 0.6); return suelo(w[0], w[2]); }, ale, cortes: ctx.cortes });
         if (anillo === ext) zona7b(e.id, dm, P, (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6));
@@ -430,6 +435,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         if (anillo === ext) piezas6(e.id, m, dm, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale, vuelo, segs: segmentos });
         if (anillo === ext) zona2(e.id, m, dm, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale, vuelo, segs: segmentos, cortes: ctx.cortes, alto });
         if (anillo === ext) zona6c(e.id, m, dm, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale, vuelo, segs: segmentos, cortes: ctx.cortes, alto });
+        if (anillo === ext) critsur(e.id, m, dm, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale, vuelo, segs: segmentos, cortes: ctx.cortes, alto, suelo });
         if (conFachada && !aMedida && !(decorada && a === principal && e.id !== '1231601WM7013S_part2') && L > 2.2 && !esNave(e)) {
           // Placas solares vistas en la foto aérea, apoyadas en el faldón.
     for (const [x0, z0, x1, z1] of f.sol ?? []) dm.con(MAT.placa, () => {
@@ -458,7 +464,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         if (hq) {
           if (ctx.hueco) abierta = { a, ...hq };
           segmentos.push([p[0], p[1], p[0] + ux * hq.s0, p[1] + uz * hq.s0], [p[0] + ux * hq.s1, p[1] + uz * hq.s1, q[0], q[1]]);
-        } else segmentos.push([p[0], p[1], q[0], q[1]]);
+        } else if (!frenteAbierto(e.id, p, q)) segmentos.push([p[0], p[1], q[0], q[1]]);
         const dp = dist(p[0], p[1]), dq = dist(q[0], q[1]);
         let trozos: P2[][] = [[p, q]];
         if (dp * dq < 0) {
@@ -580,7 +586,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         } };
         if (!cu) { trozo(medio); continue; }
         const largo = (v: Vector2) => -v.x * k.tz + v.y * k.tx, agua = (v: Vector2) => 1 - (lado * dist(v.x, v.y)) / k.semi;
-        const f0 = (v: Vector2) => (largo(v) - l0) / k.semi - agua(v), f1 = (v: Vector2) => (l1 - largo(v)) / k.semi - agua(v);
+        const f0 = (v: Vector2) => (largo(v) - l0) / hf0 - agua(v), f1 = (v: Vector2) => (l1 - largo(v)) / hf1 - agua(v);
         trozo(cortar(cortar(medio, (v) => -f0(v)), (v) => lm - largo(v))); trozo(cortar(cortar(medio, (v) => -f1(v)), (v) => largo(v) - lm)); trozo(cortar(cortar(medio, f0), f1));
       }
     }
@@ -648,8 +654,8 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         teja(dm, [x0, ale + sube + 0.0, z0], [x1, ale + sube - 0.01, z1], 0.13, tj.copy(cTeja).multiplyScalar(0.85 + azar(e.id + sv) * 0.35), 5);
       } });
       // Limas: tejas de caballete en las cuatro esquinas del tejado a cuatro aguas.
-      if (cu && plaza?.limas) dm.con(MAT.barro, () => { for (const ini of [1, -1]) for (const ld of [1, -1]) {
-        const en = (q: number): V3 => { const l = (ini > 0 ? l0 : l1) + ini * q * k.semi, h = k.centro + ld * (1 - q) * k.semi; return [k.tx * h - k.tz * l, ale + sube * q + 0.015, k.tz * h + k.tx * l]; }, n = Math.ceil((k.semi * 1.45) / 0.36);
+      if (cu && (plaza?.limas || f.cf)) dm.con(MAT.barro, () => { for (const ini of [1, -1]) for (const ld of [1, -1]) {
+        const en = (q: number): V3 => { const l = (ini > 0 ? l0 : l1) + ini * q * (ini > 0 ? hf0 : hf1), h = k.centro + ld * (1 - q) * k.semi; return [k.tx * h - k.tz * l, ale + sube * q + 0.015, k.tz * h + k.tx * l]; }, n = Math.ceil((k.semi * 1.45) / 0.36);
         for (let i = -2; i < n; i++) { const a = en(i / n), b = en((i + 1.18) / n); if (dentro(a[0], a[2], anc)) teja(dm, a, b, 0.12, tj.copy(cTeja).multiplyScalar(0.85 + azar(i * 7 + ini + ld * 3) * 0.3), 5); }
       } });
       if (!ruina && !f.tn && rnd('ant') < 0.4) antena(dm, px + k.tx * 0.5, ale + sube, pz + k.tz * 0.5, rnd('an'));

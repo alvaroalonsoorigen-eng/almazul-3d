@@ -11,7 +11,7 @@ import { ARRIBA, SILLERIA, MAMPOSTERIA, ENLUCIDO, HUECO, FORJA, kit, type P2 } f
 
 /** Parcelas del Catastro que se sustituyen por el modelo hecho a mano. */
 const SUSTITUIDAS = new Set<string>(['1229501WM7012N', '1231721WM7018S', '1229502WM7012N', '002200900WM70C']);
-export const esMonumento = (id: string) => SUSTITUIDAS.has(id.split('_')[0]) || SUSTITUIDAS.has(id);
+export const esMonumento = (id: string) => id !== '1231721WM7018S_part1' && (SUSTITUIDAS.has(id.split('_')[0]) || SUSTITUIDAS.has(id));
 
 const ROJA = '#b08a72', ROJA_CLARA = '#b59a80', ROJA_OSC = '#80634f', TEJA_A = '#9a7257', ROSADO = '#d2b8ab', MALVA = '#7d6063';
 // Tejas de la iglesia: beige tostado en la nave y algo más rosado en la torre y su tejadillo (foto de la cabecera del blog, 2015; la aérea del IGN dice lo mismo).
@@ -166,7 +166,7 @@ export function mallaMonumentos(m: Malla, d: Malla, suelo: (x: number, z: number
     q.rect(0, 2.05, 0.55, al - 0.12, 0.009, '#86696b');
     const atras: P2[] = [G(0, -4.5), G(s0, -4.5), G(s0, f0), G(s1, f0), G(s1, -4.6), G(L, -4.6)];
     // cierres laterales, trasera y paredes del pasadizo
-    const tapa = (a: P2, b: P2, y0: number, y1: number, n_: V3, choca = true) => { const k_ = choca ? 0 : 0.02, a_: P2 = [a[0] + n_[0] * k_, a[1] + n_[2] * k_], b_: P2 = [b[0] + n_[0] * k_, b[1] + n_[2] * k_]; m.con(MAT.enfoscado, () => muro(a_, b_, y0, y0, y1, y1, OCRE, ENLUCIDO, n_)); if (choca) seg.push([...a, ...b]); };
+    const tapa = (a: P2, b: P2, y0: number, y1: number, n_: V3, choca = true) => { const k_ = choca ? 0 : 0.02, a_: P2 = [a[0] + n_[0] * k_, a[1] + n_[2] * k_], b_: P2 = [b[0] + n_[0] * k_, b[1] + n_[2] * k_]; m.con(MAT.enfoscado, () => muro(a_, b_, y0, y0, y1, y1, '#e2b094', ENLUCIDO, n_)); if (choca) seg.push([...a, ...b]); };
     tapa(A, atras[0], hondo, y + al, [-u[0], 0, -u[1]]); const costado = muroVanos(m, B, atras[5], y, -4, al, [{ s: 2, w: 1.0, h0: 4.98, h1: 6.2, d: 0.17 }], ROSADO, ENLUCIDO, y); seg.push([...B, ...atras[5]]); tapa(atras[0], atras[1], hondo, y + al, at); tapa(atras[4], atras[5], hondo, y + al, at);
     tapa(atras[1], atras[2], y + 3.9, y + al, [-u[0], 0, -u[1]], false); tapa(atras[3], atras[4], y + 3.9, y + al, [u[0], 0, u[1]], false); tapa(atras[2], atras[3], y + 3.7, y + al, at, false);
     for (const [s, g] of [[s0, 1], [s1, -1]]) { const a = G(s, -0.4), b = G(s, f0); m.con(MAT.enfoscado, () => muro(a, b, hondo, hondo, y + 4, y + 4, '#c3a08c', ENLUCIDO, [u[0] * g, 0, u[1] * g])); { const e: P2 = [-u[0] * g * 0.06, -u[1] * g * 0.06]; tapa([a[0] + e[0], a[1] + e[1]], [b[0] + e[0], b[1] + e[1]], hondo, y + 3.95, [-u[0] * g, 0, -u[1] * g]); } seg.push([...G(s, 0), ...b]);

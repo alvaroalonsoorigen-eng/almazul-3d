@@ -5,7 +5,7 @@ import { barra } from './casas';
 import { bajante, type Hueco } from './carpinteria';
 import { MAT, matiz, type Malla, type V3 } from './malla';
 import { Pared } from './pared';
-import { actual, nube, suave, velo, velos, zonas as campo } from './revocos';
+import { actual, nube, suave, velo, velos, zonas as campo, motas } from './revocos';
 
 type P2 = [number, number];
 type Suelo = (x: number, z: number) => number;
@@ -89,13 +89,13 @@ function bajo10(k: K, alto = 1.75) {
 }
 /** Castillo 12, esquina de Hospital: cerco de humedad con verdín sobre el resalto del revoco (foto del Catastro). Nace en punta, engorda hacia la esquina y se afina al final. */
 function ocre12(k: K, raya: (u: number) => number, izq: boolean) {
-  // Resalto del revoco con su cerco de humedad: una sola franja seguida, más ancha hacia la esquina, que se pierde en la punta.
-  const G = (u: number) => { const q = u / k.L; return izq ? suave(0.12, 0.45, q) * (0.55 + 0.45 * q) : (0.4 + 0.6 * suave(0, 0.55, 1 - q)) * suave(0, 0.1, 1 - q); }, S = k.P.x + k.P.z;
-  const linea = (u: number) => raya(u) + 0.09 * (nube(u * 0.9 + 4, 1) - 0.5) + 0.05 * (nube(u * 4 + 7, 2) - 0.5), y0 = 1.1, y1 = 2.3;
-  velos(k, [0, y0, k.L, y1], [
-    [(u, y) => { const w = G(u), t = y - linea(u); return 0.5 * suave(0.05, 0.3, w) * suave(t > 0 ? 0.2 : 0.42, 0, Math.abs(t)) * (0.5 + 0.9 * nube(u * 2 + S, y * 1.2)); }, '#a88a58'],
-    [(u, y) => { const w = G(u), t = y - linea(u), a = 0.05 + 0.1 * w + 0.06 * (nube(u * 5 + S, y * 5) - 0.5); return Math.min(0.95, 1.3 * w) * suave(a + 0.03, a - 0.03, Math.abs(t)) * (0.62 + 0.6 * nube(u * 6, y * 9 + S)); }, '#6f6249'],
-  ], { E: 0.05, d: 0.012 });
+  // Verdín agarrado al resalto: una costra delgada hecha de motas, comida a trozos, con un escurrido muy tenue debajo.
+  const G = (u: number) => { const q = u / k.L; return izq ? suave(0.12, 0.6, q) * (0.5 + 0.5 * q) : (0.45 + 0.55 * suave(0, 0.6, 1 - q)) * suave(0, 0.16, 1 - q); }, S = k.P.x + k.P.z;
+  const linea = (u: number) => raya(u) + 0.12 * (nube(u * 0.9 + 4, 1) - 0.5) + 0.07 * (nube(u * 4 + 7, 2) - 0.5), z: [number, number, number, number] = [0, 1.1, k.L, 2.3];
+  const banda = (u: number, y: number) => { const w = G(u), t = Math.abs(y - linea(u)) / (0.03 + 0.17 * w * nube(u * 2.3 + S, 11)); return w * Math.max(0, 1 - t * t) * 1.5 * suave(0.3, 0.62, nube(u * 2.1 + S, y * 2.5)); };
+  velos(k, z, [[(u, y) => { const t = y - linea(u); return 0.42 * suave(0.05, 0.35, G(u)) * suave(t > 0 ? 0.07 : 0.34, 0, Math.abs(t)) * (0.25 + 1.1 * nube(u * 3 + S, y * 1.4)); }, '#a18a5c'],
+    [(u, y) => 0.6 * suave(0.05, 0.7, banda(u, y)) * (0.35 + 0.9 * nube(u * 11 + S, y * 14)), '#927f54']], { E: 0.05, d: 0.012 });
+  motas(k, z, Math.round(k.L * 900), banda, ['#9a8757', '#8f7f52', '#a5905d', '#887a50'], 0.026, 0.0165);
   mancha(k, [[k.L * 0.25, 1.0, 1.5, 0.8, 0.6], [k.L * 0.7, 2.7, 1.7, 0.8, 0.6]], '#c6a468'); mancha(k, [[k.L * 0.5, 0.05, k.L * 0.6, 0.45, 0.9]], '#a98a58');
 }
 /** Hierro de la acometida: perfil sujeto a la pared que sube por encima del tejado, con sus aisladores. */
@@ -152,7 +152,7 @@ function hospital7(k: K) {
   mancha(k, [[4.5, 2.5, 1.6, 0.5, 0.5], [1.4, 3.4, 1.4, 0.7, 0.35]], '#cfc09c', 0, 0.009);
 }
 /** Colmenas 50, cochera alta: a la derecha, sobre la piedra, revoco de cemento sin pintar. */
-const colmenas50 = (k: K) => { const y = (u: number) => (k.ale - k.g(u)); pano8(k, k.L * 0.47, k.L - 0.02, () => 2.92, (u) => Math.min(y(u), 9), 3, '#b3a685', 0, 0.009); };
+const colmenas50 = (k: K) => { const y = (u: number) => (k.ale - k.g(u)); pano8(k, k.L * 0.47, k.L - 0.02, (u) => 9.9 - k.g(u), (u) => Math.min(y(u), 9), 3, '#b5ada0', 0, 0.009); };
 /** Cochera de la carretera (Gómara D 2): zócalo de piedra rojiza y revoco lavado. */
 const gomara2 = (k: K) => { pano8(k, 0, k.L, () => -0.6, () => 0.95, 2, '#a37d60', 0.2); mancha(k, [[k.L * 0.3, 1.8, k.L * 0.4, 1.1, 0.45]], '#ccb985'); };
 /** San Pedro 56 (Street View de abril de 2024): blanca y limpia, con el riel, las guías y el postigo del portón en naranja. */
