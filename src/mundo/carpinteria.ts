@@ -2,6 +2,7 @@ import { Color } from 'three';
 import { azar } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
 import type { Pared } from './pared';
+import { LADO, enPared, type Sitio } from './numeros';
 
 /** Piezas con relieve de las fachadas. `mm` es la malla general (se ve siempre); `m`, la de detalles (solo de cerca). */
 export type Hueco = { a: number; b: number; y0: number; y1: number };
@@ -155,7 +156,7 @@ export function portonR(mm: Malla, m: Malla, P: Pared, h: Hueco, c: C, metal: bo
     });
     return;
   }
-  if (COCHERA === 'persiana' || (metal && COCHERA !== 'hojas' && azar(sem) < 0.6)) {
+  if (COCHERA === 'persiana') {
     lamas(m, P, a + 0.03, b - 0.03, y0, y1, -D + 0.01, c, 0.09);
     m.con(MAT.metal, () => { for (const s of [a + 0.003, b - 0.053]) P.caja(m, s, s + 0.05, y0, y1, -D, -D + 0.06, osc); });
     return;
@@ -163,9 +164,9 @@ export function portonR(mm: Malla, m: Malla, P: Pared, h: Hueco, c: C, metal: bo
   const hojas = (w > 3.2 || (COCHERA === 'hojas' && w > 2.8)) && metal ? 3 : 2, hw = w / hojas;
   m.con(metal ? MAT.metal : MAT.madera, () => {
     for (let k = 0; k < hojas; k++) {
-      const q = a + k * hw + 0.008, r = a + (k + 1) * hw - 0.008, n = Math.max(3, Math.round(hw / (metal ? 0.2 : 0.15)));
+      const q = a + k * hw + 0.008, r = a + (k + 1) * hw - 0.008, n = Math.max(3, Math.round(hw / (metal ? 0.13 : 0.15)));
       for (let i = 0; i < n; i++) P.caja(m, q + ((r - q) * i) / n + 0.004, q + ((r - q) * (i + 1)) / n - 0.004, y0 + 0.03, y1 - 0.02, -D + 0.004, -D + 0.028, metal ? c : matiz('#' + (typeof c === 'string' ? new Color(c) : c).getHexString(), azar(sem + i * 3 + k), 0.12));
-      for (const f of metal ? [0.5] : [0.1, 0.5, 0.88]) P.caja(m, q + 0.02, r - 0.02, y0 + (y1 - y0) * f, y0 + (y1 - y0) * f + 0.09, -D + 0.028, -D + 0.055, osc);
+      for (const f of metal ? [] : [0.1, 0.5, 0.88]) P.caja(m, q + 0.02, r - 0.02, y0 + (y1 - y0) * f, y0 + (y1 - y0) * f + 0.09, -D + 0.028, -D + 0.055, osc);
     }
     P.caja(m, a + 0.003, b - 0.003, y1 - 0.07, y1 - 0.002, -D + 0.004, -D + 0.07, osc);
   });
@@ -242,22 +243,15 @@ export function antena(m: Malla, x: number, y: number, z: number, t: number, pie
 
 // Siete segmentos por cifra: arriba, medio, abajo, izq. alta, der. alta, izq. baja, der. baja (vistos desde la calle).
 export const CIFRAS = ['1011111', '0000101', '1110110', '1110101', '0101101', '1111001', '1111011', '1000101', '1111111', '1111101'];
-/** Placa esmaltada con el número de portal, junto a la puerta. */
-export function placa(m: Malla, P: Pared, cortes: Hueco[], n: number, g: number, yCable?: number) {
-  const pu = cortes.filter((h) => h.y0 < g + 0.5).sort((x, y) => (y.y1 - y.y0) - (x.y1 - x.y0))[0];
+/** Azulejo con el número de portal. Con `sitio`, donde lo enseña la foto; sin él, encima de la puerta o, si no cabe, a su lado. */
+export function placa(m: Malla, P: Pared, cortes: Hueco[], n: number, g: number, yCable?: number, sitio?: Sitio) {
+  const l = LADO / 2, puertas = cortes.filter((h) => h.y0 < g + 0.7), alta = [...puertas].sort((x, y) => (y.y1 - y.y0) - (x.y1 - x.y0))[0];
+  const pu = (sitio?.[4] ?? -1) < 0 ? alta : puertas.sort((x, y) => y.b - x.b)[sitio![4]!];
+  if (sitio?.[1] === 'pared') return enPared(m, P, P.L - sitio[2], g + sitio[3]!, n);
   if (!pu) return;
-  const s = (pu.a + pu.b) / 2, y0 = Math.min(pu.y1 + 0.26, g + 2.72), t = String(n), w = 0.065 * t.length + 0.05;
-  // Si el mazo de cables pasa por delante, la placa sube justo por encima.
-  const y = yCable !== undefined && Math.abs(y0 - yCable) < 0.19 ? yCable + 0.19 : y0;
-  if (cortes.some((h) => h.a < s + w && h.b > s - w && h.y0 < y + 0.09 && h.y1 > y - 0.09)) return;
-  m.con(MAT.plastico, () => {
-    P.caja(m, s - w / 2, s + w / 2, y - 0.075, y + 0.075, 0, 0.012, '#23324f');
-    [...t].forEach((c, i) => {
-      const x = s + ((t.length - 1) / 2 - i) * 0.065, q = CIFRAS[+c], a = 0.02, h = 0.045, r = 0.005, bl = '#f2f0ea';
-      const f = (s0: number, s1: number, y0: number, y1: number) => P.plano(m, s0, s1, y0, y1, 0.016, bl);
-      [y + h, y, y - h].forEach((yy, k) => { if (q[k] === '1') f(x - a - r, x + a + r, yy - r, yy + r); });
-      if (q[3] === '1') f(x + a - r, x + a + r, y, y + h); if (q[4] === '1') f(x - a - r, x - a + r, y, y + h);
-      if (q[5] === '1') f(x + a - r, x + a + r, y - h, y); if (q[6] === '1') f(x - a - r, x - a + r, y - h, y);
-    });
-  });
+  if (sitio) { const [, d, a, b = 0] = sitio; return enPared(m, P, d === 'sobre' ? (pu.a + pu.b) / 2 - b : d === 'izq' ? pu.b + a : pu.a - a, pu.y1 + (d === 'sobre' ? a : b), n, sitio[5]); }
+  const libre = (s: number, y: number) => s > l + 0.02 && s < P.L - l - 0.02 && !cortes.some((h) => h.a < s + l + 0.03 && h.b > s - l - 0.03 && h.y0 < y + l + 0.03 && h.y1 > y - l - 0.03) && !(yCable !== undefined && Math.abs(y - yCable) < l + 0.08);
+  const c = (pu.a + pu.b) / 2, y0 = Math.min(pu.y1 + 0.26, g + 2.72), v = pu.y1 - 0.2;
+  const q = ([[c, y0], [c, (yCable ?? 0) + 0.19], [c, pu.y1 + 0.17], [pu.b + 0.24, v], [pu.a - 0.24, v], [pu.b + 0.24, v - 0.5], [pu.a - 0.24, v - 0.5]] as const).find(([s, y]) => y > g + 1 && libre(s, y));
+  if (q) enPared(m, P, q[0], q[1], n);
 }

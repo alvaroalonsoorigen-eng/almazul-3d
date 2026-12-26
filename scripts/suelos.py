@@ -6,7 +6,9 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = R + '/publi
 lee = lambda n: json.load(open(R + '/scripts/' + n)) if os.path.exists(R + '/scripts/' + n) else {}
 d, F, C = json.load(open(J)), lee('firmes.json'), lee('firmes_calles.json')
 g = d['terreno']['casco']; v = struct.unpack_from('<%dh' % (g['nx'] * g['nz']), open(R + '/public/data/terreno.bin', 'rb').read(), g['offset'])
-cota = lambda x, z: v[round((z - g['z0']) / g['paso']) * g['nx'] + round((x - g['x0']) / g['paso'])] / 10
+# Los ejes largos salen de la rejilla del casco: fuera se toma la cota del borde.
+fila = lambda q, o, n: min(n - 1, max(0, round((q - o) / g['paso'])))
+cota = lambda x, z: v[fila(z, g['z0'], g['nz']) * g['nx'] + fila(x, g['x0'], g['nx'])] / 10
 fuera = set(C['sustituye']) | {c['id'] for c in C['calles'] + C['otras']}
 nuevas = []
 for c in C['calles'] + C['otras']:

@@ -22,6 +22,13 @@ const AMARILLO = '#dcab45', CEMENTO = '#9b968b', OCRE = '#ad937a';
 export const ATRIO: P2[] = [[-49.6, -10.2], [-49.6, -3.3], [-48.5, -3.3], [-48.5, -1.2], [-45.6, 4.2], [-28.9, 0], [-29.1, -6], [-26.6, -11.5], [-28.8, -13.2], [-48.6, -10.4]];
 export const cotaAtrio = (x: number) => -3.1 + (Math.max(-50, Math.min(-27, x)) + 50) * 0.033;
 
+/** Escalinata del atrio: cinco peldaños que rodean la esquina en ochavo (Street View de abril de 2024; huella y alto estimados). `peldanoAtrio` da el que se pisa, o -1. */
+export const HUELLA_ATRIO = 0.42, TABICA_ATRIO = 0.16;
+export function peldanoAtrio(x: number, z: number) {
+  const a = -49.6 - x, b = z + 3.3; if (x > -48.5 || z < -9.9 || (a <= 0 && b <= 0)) return -1;
+  const k = Math.floor(Math.max(a, b, (a + b) * Math.SQRT1_2) / HUELLA_ATRIO); return k < 5 ? k : -1;
+}
+
 /** Placa de la puerta de la iglesia: la rotula `detalles.ts`, que tiene el abecedario. */
 export const PLACA_PARROQUIA: { izq: P2; der: P2; y: number } = { izq: [0, 0], der: [0, 0], y: 0 };
 

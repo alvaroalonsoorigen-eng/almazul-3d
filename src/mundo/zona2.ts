@@ -136,7 +136,7 @@ const soledad6: Pieza = (_m, d, P) => {
 /** Colmenas 3 (1130503): el costado norte no esta encalado, es un revoco pardo a pegotes. */
 const colmenas3: Pieza = (m, _d, P, o) => { if (esPared(P, -115, -112.2, -123, -109.4)) capa(m, P, o, pie(o), tejas(P, o, 0.02), 67, '#a0958a'); };
 /** Consultorio (1229414): canalon y bajante marrones a la carretera. */
-const consultorio: Pieza = (_m, d, P, o) => { if (esPared(P, -111.3, -32.9, -109.9, -20.2)) canal(d, P, o, '#4a3a33', [P.L - 0.14]); };
+const consultorio: Pieza = (_m, d, P, o) => { if (esPared(P, -111.3, -32.9, -109.9, -20.2)) canal(d, P, o, '#4a3a33', [5.4, P.L - 0.35]); };
 
 const OBRAS: Record<string, Pieza | undefined> = {
   '1331707WM7013S_part1': hospital32, '1331708WM7013S_part1': pajar34, '1331708WM7013S_part2': pajar34, '1331708WM7013S_part3': huerta, '1331708WM7013S_part4': huerta, '1331708WM7013S_part5': huerta, '1331704WM7013S_part1': huerta,

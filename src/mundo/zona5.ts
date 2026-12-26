@@ -126,7 +126,7 @@ const MUROS: [string, P2, P2, (x: Cx) => void][] = [
   // Cocheras del camino de Quiñonería: bloque con portón corredero, y piñón ocre con dos hojas blancas.
   ['42033A00105404_part1', [-156, -179.5], [-147.4, -181.5], (x) => corredera(x, 5.2, 3.2, 2.95, '#d4d7d6', 0.7, 8.6, { hojas: 1, guia: '#6e4a3f' })],
   ['42033A00105404_n1', [-147.4, -181.5], [-138.8, -183.5], (x) => { hojas(x, 5.97, 3.4, 2.95, '#dcdfde'); tubo(x, 0.35, x.ale - 0.25, x.ale - 0.13, 0.05, '#5a5048'); }],
-  ['42033A00105404_n3', [-129.6, -185.6], [-125, -187], (x) => { const y = x.g(2.1); puerta(x, 2.1, 1.05, y, 1.85); }],
+  ['42033A00105404_n3', [-129.6, -185.6], [-125, -187], (x) => { const y = x.g(2.1) + 0.15; puerta(x, 2.1, 1.05, y, 1.85); }],
   // Pajar de un agua: portón verde oxidado, dos contraventanas granates y el pie de piedra encalada.
   ['42033A00305036_part1', [135.7, -66.5], [140.1, -63.9], (x) => {
     const h = hojas(x, 2.62, 3.7, 4, '#5a7a4b', { oxido: 0.45, prof: 0.08 });

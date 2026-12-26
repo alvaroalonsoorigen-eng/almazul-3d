@@ -5,6 +5,7 @@ import { MAT, Malla, matiz, type V3 } from './malla';
 import { Pared } from './pared';
 import { placa, puertaR, teja } from './carpinteria';
 import { azulejo } from './casa54';
+import { SITIOS_TAPIA } from './numeros';
 
 const PIEDRAS = ['#b49a72', '#a89070', '#b8a07a', '#a8957a', '#b09670'];
 const ENCALADO = '#ebe6dc', TEJA = '#86685c', MADERA = '#6a4a32';
@@ -158,7 +159,7 @@ function muroRuina(m: Malla, suelo: (x: number, z: number) => number, pts: [numb
       const e = w > 0.5 ? 0.06 : 0.05; for (let s = i0 + e; s < med - 0.03; s += e) tr(s - 0.006, s + 0.006, y0 + g, y1 - g, 0.01); for (let y = y0 + g + e; y < y1 - g; y += e) tr(i0, med - 0.03, y - 0.006, y + 0.006, 0.014);
     });
   }
-  if (tt.no) placa(m, C, H.map((k) => { const { a, b, y0, y1 } = cota(k); return { a: L - b, b: L - a, y0, y1 }; }), tt.no, ras(L / 2));
+  if (tt.no && SITIOS_TAPIA[tt.no] !== null) placa(m, C, H.map((k) => { const { a, b, y0, y1 } = cota(k); return { a: L - b, b: L - a, y0, y1 }; }), tt.no, ras(L / 2), undefined, SITIOS_TAPIA[tt.no] ?? undefined);
   for (const s of [h, -h]) segs.push([A[0] + nx * s, A[1] + nz * s, B[0] + nx * s, B[1] + nz * s]);
 }
 const SILLAR = '#c2aa7c', HIERRO = '#2b2b2b', VERDE_TUBO = '#3f6b45', GRIS = '#8a8d8f';

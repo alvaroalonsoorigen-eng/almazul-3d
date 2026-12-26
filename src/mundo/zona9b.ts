@@ -22,7 +22,7 @@ export function zona9b(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[]) {
     if (postigo) { const [q, r] = postigo, h = Math.min(y1 - 0.25, y0 + 1.95), t = 0.022; for (const [e, f, g, i] of [[q, q + t, y0 + 0.12, h], [r - t, r, y0 + 0.12, h], [q, r, h, h + t], [q, r, y0 + 0.12 - t, y0 + 0.12]]) P.caja(m, S(f), S(e), g, i, 0.03, 0.036, surco); P.caja(m, S(q + 0.12), S(q + 0.06), y0 + 0.95, y0 + 1.1, 0.036, 0.06, '#3a3b3c'); } });
 
   // Castillo 1: portón de chapa verde acanalada, con su puertecilla, y el 1 en el machón izquierdo.
-  { const { P, S } = vista([-77.1, -78.9], [-73.5, -81.5]), a = 0.5, b = 3.98, y = Math.min(pie(P, S(a)), pie(P, S(b))) + 0.14, g = Math.max(pie(P, S(a)), pie(P, S(b))) + 0.14; chapa(P, S, a, b, y, g + 3.0, '#7cc64e', '#4f9434', 0.13, [2.0, 2.85]);
+  { const { P, S } = vista([-77.1, -78.9], [-73.5, -81.5]), a = 0.5, b = 3.98, y = Math.min(pie(P, S(a)), pie(P, S(b))) + 0.14, g = Math.max(pie(P, S(a)), pie(P, S(b))) + 0.14; chapa(P, S, a, b, y, g + 3.0, '#6bb34b', '#559a3c', 0.1, [2.0, 2.85]); m.con(MAT.metal, () => { P.caja(m, S(b + 0.05), S(b - 0.03), y, g + 3.05, 0, 0.05, '#1c2a1a'); P.caja(m, S(b), S(a), g + 2.96, g + 3.05, 0, 0.05, '#1c2a1a'); });
     placa(m, P, [{ a: S(0.38), b: S(0.06), y0: g, y1: g + 1.9 }], 1, g); }
   // Castillo 3: portón de chapa marfil con puertecilla, y el 3 encima.
   { const { P, S } = vista([-70.7, -83.3], [-68.9, -85.6]), a = 0.2, b = 2.6, y = Math.min(pie(P, S(a)), pie(P, S(b))) + 0.14, g = Math.max(pie(P, S(a)), pie(P, S(b))) + 0.14; chapa(P, S, a, b, y, g + 2.2, '#e2dcbc', '#b5ae90', 0.12, [0.95, 1.65]); placa(m, P, [{ a: S(b), b: S(a), y0: g, y1: g + 2.08 }], 3, g); }

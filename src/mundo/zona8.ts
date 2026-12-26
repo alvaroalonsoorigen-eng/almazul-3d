@@ -181,7 +181,8 @@ const real11 = (k: K) => velo(k, [0, 0.1, k.L, 1.0], (u, y) => 0.6 * suave(0.98,
 function real3(k: K, sillares: boolean) {
   // Por tramos: ni la banda ni el rodapié pisan el marco de la puerta.
   const M = sillares ? 0.175 : 0.3, H = k.cortes.filter((h) => h.y0 < k.g(k.L - (h.a + h.b) / 2) + 0.6).map((h) => [k.L - h.b - M, k.L - h.a + M]).sort((a, b) => a[0] - b[0]);
-  let u = 0.02; for (const [a, b] of [...H, [k.L - 0.02, k.L]]) { if (a - u > 0.03) { if (sillares) pano8(k, u, a, () => 0.1, () => 1.12, 5, '#dccfae', 0, 0.045); pano8(k, u, a, () => -0.4, () => 0.27, 0, '#b8733c', 0, 0.055); } u = Math.max(u, b); }
+  if (!sillares) H.push([5.85, 7.75]); // la puerta en arco no figura entre los huecos
+  let u = 0.02; for (const [a, b] of [...H, [k.L - 0.02, k.L]]) { if (a - u > 0.03) { if (sillares) pano8(k, u, a, () => 0.1, () => 1.12, 5, '#dccfae', 0, 0.045); pano8(k, u, a, () => -0.4, () => 0.32, 0, '#b8733c', 0, 0.055); const t = (v: number, e: number) => en(k, v, k.g(v) + 0.32, e); k.d.con(MAT.enfoscado, () => { for (let i = 0, n = Math.ceil((a - u) / 0.5); i < n; i++) { const p = u + ((a - u) * i) / n, q = u + ((a - u) * (i + 1)) / n; k.d.quad(t(p, 0), t(q, 0), t(q, 0.055), t(p, 0.055), '#b8733c', [0, 1, 0]); } }); } u = Math.max(u, b); }
 }
 
 const cerca = (P: Pared, x: number, z: number) => Math.hypot(P.x + (P.ux * P.L) / 2 - x, P.z + (P.uz * P.L) / 2 - z) < 0.7;

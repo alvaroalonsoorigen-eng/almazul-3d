@@ -30,13 +30,14 @@ import { antena, pintarForja, elegirCochera, balconR, cables, contador, placa, p
 /** Casas hechas a mano: levantan ellas mismas su fachada principal. */
 type Casa = { id: string; fachada: (m: Malla, P: Pared, o: { g: (s: number) => number; ale: number }) => void; alero: (m: Malla, P: Pared, o: { ale: number; vuelo: number; pendiente: number }) => void };
 import { frenteAbierto } from './escalinata';
+import { SITIOS } from './numeros';
 import { PLAZA, conTeja, mayor5, rematePlaza } from './plaza';
 import { actual, retoca } from './revocos';
 const DECORADA: Record<string, ((m: Malla, d: Malla, P: Pared, g: number, ale: number, cortes: Hueco[], pared: string, gs: (s: number) => number) => void) | undefined> = { '1130505WM7013S': mayor5, '1330407WM7013S': real19, '1330519WM7013S': real30, '1331204WM7013S': casa54, '1231601WM7013S': (m, d, P, g, _a, cortes) => { if (P.L < 2.5) cobertizo48(m, d, P, g, cortes, _a, 0.27); }, '1331103WM7013S': (m, d, P, g, _a, cortes) => { if (P.L > 8 && P.L < 8.6) hospital(m, d, P, g, cortes, 0); }, '1331102WM7013S': (m, d, P, g, _a, cortes) => { if (P.L > 4.8 && P.L < 5.4) hospital(m, d, P, g, cortes, 8.3); } };
 const A_MEDIDA: Record<string, Omit<Casa, 'id'>> = {};
 
 const PLANTA = 2.65, BAJA = 3.0;
-const VUELO = 0.45, CANTO = 0.18;
+const VUELO = 0.45, CANTO_ = 0.18;
 const TEJA = '#a8664c';
 
 const hsl = { h: 0, s: 0, l: 0 };
@@ -47,9 +48,9 @@ function tejado(foto: string | null, t: number, nave: boolean, out: Color) {
   // La foto aérea del IGN sale lavada: dice qué tejado es más claro o más rojo. Los tonos de teja, tostados y rosados, son los de las fotos del pueblo de 2015. Nave leída en sombra: pardo medio del pueblo.
   out.getHSL(hsl, SRGBColorSpace);
   const frio = hsl.h > 70 / 360 && hsl.h < 330 / 360, en = (x: number, a: number, b: number) => Math.min(1, Math.max(0, (x - a) / (b - a)));
-  if (nave && foto) return hsl.l < 0.42 ? out.setHSL(21 / 360, 0.16, 0.54 + t * 0.06, SRGBColorSpace) : frio ? matiz(foto, t, 0.05, out) : out.setHSL(hsl.h > 0.9 && hsl.s < 0.15 ? 12 / 360 : hsl.h, Math.min(0.4, hsl.s * 1.05), Math.max(0.46, hsl.l * (0.76 + t * 0.06)), SRGBColorSpace);
+  if (nave && foto) return hsl.l < 0.42 ? out.setHSL(21 / 360, 0.16, 0.54 + t * 0.06, SRGBColorSpace) : frio ? matiz(foto, t, 0.05, out) : out.setHSL(hsl.h > 0.9 && hsl.s < 0.15 ? 22 / 360 : hsl.h, Math.min(0.4, hsl.s * 1.05), Math.max(0.46, hsl.l * (0.76 + t * 0.06)), SRGBColorSpace);
   const lejos = !foto || frio, rojo = lejos ? 0.2 : en(hsl.s, 0.15, 0.42), claro = lejos || hsl.l < 0.42 ? 0.5 : en(hsl.l, 0.48, 0.76);
-  out.setHSL(((((9 - 4 * rojo + (t - 0.5) * 8) / 360) + 1) % 1), 0.09 + 0.2 * rojo * rojo + (t - 0.5) * 0.05, 0.36 + 0.16 * claro + (t - 0.5) * 0.05, SRGBColorSpace);
+  out.setHSL(((((24 - 8 * rojo + (t - 0.5) * 8) / 360) + 1) % 1), 0.17 + 0.17 * rojo * rojo + (t - 0.5) * 0.05, 0.36 + 0.16 * claro + (t - 0.5) * 0.05, SRGBColorSpace);
   return out;
 }
 
@@ -458,8 +459,10 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
             contador(dm, P, sv, y, rnd('ct')); break;
           }
           if (a === principal && f.ac) aire(dm, P, gm + (f.ac === 2 ? ale - gm - 1.95 : (f.cb ?? 3.05) + 0.45));
-          if (a === principal && f.no) placa(dm, P, ctx.cortes, f.no, gm, f.cb ? gm + f.cb : undefined);
+          if (a === principal && f.no && SITIOS[e.id] === undefined) placa(dm, P, ctx.cortes, f.no, gm, f.cb ? gm + f.cb : undefined);
         }
+        // Número de portal leído en la foto de fachada.
+        if (anillo === ext && a === principal && SITIOS[e.id]) placa(dm, P, ctx.cortes, SITIOS[e.id]![0], suelo(p[0] + ux * L / 2 + uz * 0.6, p[1] + uz * L / 2 - ux * 0.6), undefined, SITIOS[e.id]!);
         const hq = (ctx.hueco ?? (anillo === ext ? paso(p, q) : null)) as { s0: number; s1: number; y: number; y0?: number } | null;
         if (hq) {
           if (ctx.hueco) abierta = { a, ...hq };
@@ -590,7 +593,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         trozo(cortar(cortar(medio, (v) => -f0(v)), (v) => lm - largo(v))); trozo(cortar(cortar(medio, (v) => -f1(v)), (v) => largo(v) - lm)); trozo(cortar(cortar(medio, f0), f1));
       }
     }
-    cCanto.copy(cTeja).multiplyScalar(0.72);
+    cCanto.copy(cTeja).multiplyScalar(0.72); const CANTO = f.ct ?? CANTO_;
     for (let a = 0; a < ancho.length; a++) {
       const p = ancho[a], q = ancho[(a + 1) % ancho.length];
       const dp = dist(p[0], p[1]), dq = dist(q[0], q[1]);

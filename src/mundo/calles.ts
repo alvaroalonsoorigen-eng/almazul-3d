@@ -11,11 +11,11 @@ import { Malla, MAT, matiz, type V3 } from './malla';
 
 function firme(c: Calle): { color: string; sobre: number; mat: number } {
   const n = c.nombre ?? '', f = PUEBLO.firmes.find(([r]) => r.test(n));
-  if (c.id < 0 && c.firme === 'concrete') return { color: '#a39a8c', sobre: 0.13, mat: MAT.hormigon };
+  if (c.id < 0 && c.firme === 'concrete') return { color: '#95846f', sobre: 0.13, mat: MAT.hormigon };
   if (f) return { ...f[1], mat: MAT[f[1].mat] };
-  if (c.firme === 'asphalt' || c.tipo === 'primary' || c.tipo === 'tertiary') return { color: '#6f6d6a', sobre: 0.15, mat: MAT.asfalto };
-  if (c.tipo === 'residential' || c.tipo === 'living_street' || c.tipo === 'pedestrian' || c.tipo === 'unclassified') return { color: '#b3aea3', sobre: 0.13, mat: MAT.hormigon };
-  if (c.tipo === 'service') return { color: '#a39985', sobre: 0.11, mat: MAT.hormigon };
+  if (c.firme === 'asphalt' || c.tipo === 'primary' || c.tipo === 'tertiary') return { color: '#6f6760', sobre: 0.15, mat: MAT.asfalto };
+  if (c.tipo === 'residential' || c.tipo === 'living_street' || c.tipo === 'pedestrian' || c.tipo === 'unclassified') return { color: '#a4917a', sobre: 0.13, mat: MAT.hormigon };
+  if (c.tipo === 'service') return { color: '#95846f', sobre: 0.11, mat: MAT.hormigon };
   return { color: '#bfa780', sobre: 0.09, mat: MAT.tierra };
 }
 
@@ -53,12 +53,14 @@ const MURETE: P2[] = [[-115.4, -58.2], [-100.25, -58.2], [-100.25, -56.1], [-115
 function mallaFirmes(d: Datos, m: Malla, rayas: ((l: Lamina) => void)[]) {
   const casas = d.edificios.map((e) => ({ p: e.p, b: caja(e.p) })), enCasa = (x: number, z: number) => casas.some(({ p, b }) => x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 && dentro(x, z, p));
   // La calle nunca sube al atrio: con su cota, el asfalto trepaba por el muro en el linde.
-  const atrio = ATRIO.flat(), y = (x: number, z: number) => (dentro(x, z, atrio) || (x > PATIO.x0 - 0.01 && x < PATIO.x1 + 0.01 && z > PATIO.z0 - 0.01 && z < PATIO.z1 + 0.01) ? alturaTerreno(d, x, z) : alturaSuelo(d, x, z)); // en el borde del patio de la fuente, la cota del patio torcía el pavimento en una tira clara
+  const atrio = ATRIO.flat(), y = (x: number, z: number) => (dentro(x, z, atrio) || (x > -52 && x < -48.4 && z > -10.2 && z < -0.9) || (x > PATIO.x0 - 0.01 && x < PATIO.x1 + 0.01 && z > PATIO.z0 - 0.01 && z < PATIO.z1 + 0.01) ? alturaTerreno(d, x, z) : alturaSuelo(d, x, z)); // en el borde del patio de la fuente, la cota del patio torcía el pavimento en una tira clara; junto a la escalinata del atrio, el asfalto trepaba por los peldaños
   const apunta = (r: P2[], hs: P2[][], mat: number, color: string) => { const V = (q: P2[]) => q.map((v) => new Vector2(...v)), todos = [...r, ...hs.flat()]; for (const t of ShapeUtils.triangulateShape(V(r), hs.map(V))) plano('calles', todos[t[0]], todos[t[1]], todos[t[2]], COTA_FIRME, mat, color); };
   for (const f of d.firmes ?? []) apunta(pares(f.p), f.h.map(pares), MAT[f.mat], f.color);
-  apunta(MURETE, [], MAT.hormigon, '#b3a796');
+  apunta(MURETE, [], MAT.hormigon, '#a4917a');
   // Entrada de hormigón de la calle Real (parcela clara): va en la lámina, para que no acabe en punta sobre el asfalto.
-  for (const s of d.parcelas ?? []) if (s.t === 'claro' && dentro(-57.5, -65.5, s.p)) apunta(pares(s.p), [], MAT.hormigon, '#aca395');
+  for (const s of d.parcelas ?? []) if (s.t === 'claro' && dentro(-57.5, -65.5, s.p)) apunta(pares(s.p), [], MAT.hormigon, '#9e8b75');
+  // Junta central de la carretera que rodea el casco (Street View, abril de 2024).
+  for (const c of d.calles) if (c.plano && /Quiñoner/.test(c.nombre ?? '')) rayas.push((L) => { const dura = (q: P2) => { const k = L.clase(q[0], q[1]); return k >= 0 && L.clases[k].mat === MAT.hormigon; }; for (let k = 0; k + 3 < c.p.length; k += 3) { const a: P2 = [c.p[k], c.p[k + 2]], b: P2 = [c.p[k + 3], c.p[k + 5]], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2)), en = (t: number): P2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; for (let i = 0; i < n; i++) if (dura(en(i / n)) && dura(en((i + 1) / n))) m.con(MAT.liso, () => L.tira(m, en(i / n), en((i + 1) / n), 0.024, '#6d675d', 0.006)); } });
   // Juntas de retracción del hormigón, a escuadra con el eje de la calle.
   for (const c of d.calles) if (c.plano && !/Plaza/.test(c.nombre ?? '')) rayas.push((L0) => m.con(MAT.liso, () => {
     let t = 0;
