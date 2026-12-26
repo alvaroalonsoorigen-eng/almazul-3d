@@ -1,6 +1,7 @@
 /** Calle las Colmenas 54 (Street View de abril de 2024, foto de cerca): revoco rosa liso con juntas finas, un paño rehundido,
  *  zócalo de tres hiladas de baldosa, recercados tostados con filo blanco, contrafuerte de esquina, pedestal con la placa del
  *  sol y la luna, puerta remetida, contador, tubo y canalones. Anchos del Catastro; el resto, proporcional a la foto. */
+import { enPared } from './numeros';
 import { CIFRAS, ventanaR, type Hueco } from './carpinteria';
 import { MAT, type Malla, type V3 } from './malla';
 import { Pared } from './pared';
@@ -372,9 +373,9 @@ export function nave46(m: Malla, d: Malla, P: Pared, g: number, cortes: Hueco[],
   m.con(MAT.enfoscado, () => { const K = 22, o = (i: number, z: number, e: number): V3 => { const s = (P.L * i) / K, v = Math.sin(i * 57.3) * 43758.5; return P.en(s, y(s) + e + (e > 0 ? 0.035 * (v - Math.floor(v)) : 0), z); };
     for (let i = 0; i < K; i++) { d.quad(o(i, 0.035, -0.2), o(i + 1, 0.035, -0.2), o(i + 1, 0.02, 0.07), o(i, 0.02, 0.07), '#978b7c', [P.nx, 0.2, P.nz]); d.quad(o(i, 0.02, 0.07), o(i + 1, 0.02, 0.07), o(i + 1, -0.2, 0.06), o(i, -0.2, 0.06), '#8d8274', [0, 1, 0]); } });
   // Placa del 46 sobre el portón, cable grapado que sube por la esquina y herraje viejo a la izquierda (foto del Catastro).
-  azulejo(d, P, a + 0.49 * (b - a), y1 + 0.23, 46);
+  enPared(d, P, a + 0.49 * (b - a), y1 + 0.2, 46);
   d.con(MAT.metal, () => P.caja(d, a - 0.04, b + 0.04, y1 - 0.01, y1 + 0.09, 0, 0.11, '#256f42'));
-  d.con(MAT.plastico, () => tubo(d, [P.en(P.L - 0.05, g + 3.72, 0.02), P.en(b, g + 3.8, 0.02), P.en(a + 0.2, g + 3.98, 0.02), P.en(0.3, g + 4.05, 0.02), P.en(0.24, g + 4.12, 0.02), P.en(0.22, g + 4.62, 0.02)], 0.011, '#4a3f35'));
+  d.con(MAT.plastico, () => tubo(d, [P.en(P.L - 0.05, g + 3.72, 0.02), P.en(b, g + 3.9, 0.02), P.en(a + 0.2, g + 4.12, 0.02), P.en(0.3, g + 4.2, 0.02), P.en(0.24, g + 4.27, 0.02), P.en(0.22, g + 4.62, 0.02)], 0.011, '#4a3f35'));
   d.con(MAT.metal, () => { const s = P.L - 0.55, y = g + 1.75, c = '#4a332a'; tubo(d, [P.en(s, y, 0.0), P.en(s, y + 0.02, 0.05), P.en(s, y + 0.3, 0.05), P.en(s, y + 0.32, 0)], 0.011, c); tubo(d, Array.from({ length: 13 }, (_, k): V3 => P.en(s + Math.sin((k * Math.PI) / 6) * 0.045, y - 0.03 + Math.cos((k * Math.PI) / 6) * 0.045, 0.055)), 0.008, c); });
   // Solera de hormigón gastado (Street View de 2024): sale algo más de un metro, más por la izquierda, y acaba en punta pasada la jamba derecha. Va por encima del asfalto.
   const N = 18, F = 6, rz = (k: number) => { const v = Math.sin(k * 31.7) * 43758.5; return v - Math.floor(v); };
@@ -392,7 +393,7 @@ export function garaje48(m: Malla, d: Malla, P: Pared, g: number, ale: number, c
   const L = P.L, a = L - 0.33 - 3, b = L - 0.33, y0 = g + 0.02, y1 = ale - 0.13, n: V3 = [P.nx, 0, P.nz];
   cortes.push({ a, b, y0: y0 - 0.02, y1 });
   portonChapa(m, d, P, a, b, y0, y1, { ch: '#66717c', ch2: '#55606b', marco: '#30353b', muro: '#a48d6c', paso: 0.88, alto: 0.64 });
-  azulejo(d, P, 0.42, y1 - 0.13, 48, 0.085, { fondo: '#27365f', orla: ['#27365f', '#3c4f80'], tinta: '#eef0f2' });
+  enPared(d, P, 0.42, y1 - 0.13, 48);
   // Pie del revoco gastado y ennegrecido, de borde irregular, a los dos lados del portón.
   pieGastado(d, P, g, [[0, a, 0.34, 3], [b, L, 0.2, 40]], ['#a48f72', '#a48f72']);
   pieGastado(d, P, g, [[0, a, 0.18, 9], [b, L, 0.11, 47]], ['#6f6555', '#6f6555'], 0.007);

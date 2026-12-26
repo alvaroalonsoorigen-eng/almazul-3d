@@ -4,8 +4,7 @@ import { prisma } from './piezas';
 import { MAT, Malla, matiz, type V3 } from './malla';
 import { Pared } from './pared';
 import { placa, puertaR, teja } from './carpinteria';
-import { azulejo } from './casa54';
-import { SITIOS_TAPIA } from './numeros';
+import { SITIOS_TAPIA, enPared } from './numeros';
 
 const PIEDRAS = ['#b49a72', '#a89070', '#b8a07a', '#a8957a', '#b09670'];
 const ENCALADO = '#ebe6dc', TEJA = '#86685c', MADERA = '#6a4a32';
@@ -89,7 +88,7 @@ function corral54(m: Malla, suelo: (x: number, z: number) => number, pts: [numbe
   m.con(MAT.metal, () => P.caja(m, 0.1, 0.135, y0 + 0.92, y0 + 1.06, h - 0.24, h - 0.222, '#2a2623'));
   // Jambas de ladrillo rojo y piedra, a dientes.
   m.con(MAT.piedra, () => { for (let k = 0, y = y0; y < y1 - 0.03; k++) { const e = azar(id + 'j' + k), a = Math.min(y1, y + (e > 0.6 ? 0.17 : 0.07)); for (const g of [0, 1]) { const l = 0.13 + 0.15 * azar(id + 'k' + k + g), c = matiz(e > 0.6 ? '#ab9478' : '#a4614a', azar(id + 'n' + k + g), 0.08); P.caja(m, g ? w : -l, g ? w + l : 0, y + 0.006, a - 0.006, h - 0.1, h + 0.014, c); } y = a; } });
-  azulejo(m, C, L - (q0 + q1) / 2 + 0.05, (y1 + 0.14 + cab(q0 + 0.5)) / 2, 52, 0.085, { orla: ['#a4553f', '#c98f7c'], tinta: '#4a3b3a', z: h + 0.012 });
+  enPared(m, C, L - (q0 + q1) / 2 + 0.05, (y1 + 0.14 + cab(q0 + 0.5)) / 2, 52, h + 0.013);
   m.con(MAT.piedra, () => {
     P.caja(m, -0.06, w + 0.06, y0 - 0.12, y0, -h, h + 0.05, '#a89680');
     // Tres escalones de piedra y hormigón gastado, el de abajo más ancho.

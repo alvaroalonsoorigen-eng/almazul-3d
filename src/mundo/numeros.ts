@@ -50,7 +50,7 @@ export const SITIOS: Record<string, Sitio | null> = {
   '1231736WM7013S_part1': [30, 'sobre', 0.16, 0, -1, 0.06],
   '1231737WM7013S_part2': [32, 'sobre', 0.17, 0, -1, 0.03],
   '1231903WM7013S_part2': [22, 'sobre', 0.3],
-  '1231904WM7013S_part1': [24, 'der', 0.7, 0.35],
+  '1231904WM7013S_part1': [24, 'der', 0.62, 0.35, -1, 0.014],
   '1328201WM7012N_part1': [21, 'sobre', 0.17, 0, -1, 0.03],
   '1329304WM7012N_part1': [3, 'izq', 0.35, 0],
   '1329305WM7012N_part1': [1, 'sobre', 0.19, -0.2],
@@ -70,7 +70,8 @@ export const SITIOS: Record<string, Sitio | null> = {
   '1330110WM7013S_part1': [19, 'der', 0.24, -0.4],
   '1330112WM7013S_part2': [15, 'sobre', 0.3],
   '1330113WM7013S_part2': [13, 'sobre', 0.25, -0.1, -1, 0.03],
-  '1330114WM7013S_part2': [11, 'sobre', 0.11],
+  '1230602WM7013S_part2': null, // reformada: sobre la puerta y a sus lados no hay azulejo (Street View de abril de 2024)
+  '1330114WM7013S_part2': [11, 'sobre', 0.1],
   '1330117WM7013S_part1': [5, 'sobre', 0.45, -0.2],
   '1330119WM7012N_part1': [1, 'sobre', 0.25, 0, 1],
   '1330121WM7013S_part1': [7, 'izq', 0.25, -0.1],
@@ -177,7 +178,7 @@ export const SITIOS: Record<string, Sitio | null> = {
 };
 /** Pared vista desde la calle (izquierda y derecha), metros desde la izquierda y alto del centro sobre el suelo. */
 export const SUELTOS: { no: number; izq: P2; der: P2; s: number; h: number; d?: number }[] = [
-  { no: 14, izq: [42, -22.1], der: [37.6, -21.7], s: 2.35, h: 3.43, d: 0.03 },
+  { no: 14, izq: [42, -22.1], der: [37.6, -21.7], s: 2.35, h: 3.425, d: 0.03 },
   { no: 16, izq: [-2.5, -55.9], der: [-4, -55.5], s: 0.8, h: 2.65 },
   { no: 22, izq: [12.2, -64.1], der: [9.6, -62.6], s: 2.38, h: 2.68 },
   { no: 28, izq: [32.2, -58.9], der: [27.1, -61.5], s: 0.96, h: 3.1 },
@@ -190,7 +191,7 @@ export const SUELTOS: { no: number; izq: P2; der: P2; s: number; h: number; d?: 
   { no: 6, izq: [-81.5, -121.8], der: [-90.9, -116.1], s: 1.3, h: 2.05, d: 0.13 },
   { no: 4, izq: [12, 31.8], der: [7.65, 32.44], s: 0.47, h: 1.95, d: 0.25 },
   { no: 41, izq: [-20.4, -203.7], der: [-20.5, -200.1], s: 0.25, h: 2.05 },
-  { no: 6, izq: [-98.5, -90.7], der: [-97, -86.2], s: 3.3, h: 5.17, d: -2 },
+  { no: 6, izq: [-98.5, -90.7], der: [-97, -86.2], s: 1.5, h: 5.14, d: -2 },
   { no: 19, izq: [21.7, -76.4], der: [28.8, -83.6], s: 2.32, h: 2.75, d: -1.05 },
   { no: 3, izq: [-62, -27.1], der: [-53.4, -29.4], s: 0.15, h: 3.5 },
 ];

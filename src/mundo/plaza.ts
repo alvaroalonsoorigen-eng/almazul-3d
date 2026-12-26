@@ -157,7 +157,7 @@ function mayor4(m: Malla, d: Malla, P: Pared, g: number, ale: number, cortes: Hu
   ventanaR(m, d, P, abre(2.66, 3.9, 2.6, 4.42), { carp: '#ece6d8', pared: AM, prof: 0.24, sem: 11, persiana: 0.985, colorPersiana: '#ece7da' }); dintel(2.5, 4.04, 4.42); m.con(MAT.enfoscado, () => C.caja(m, 2.16, 4.2, 2.49, 2.58, 0, 0.3, '#ecd595')); barandal4(d, C, 2.19, 4.17, 2.58, 0.27);
   // ventanuco alto
   ventanaR(m, d, P, abre(2.68, 3.8, y0 - 0.88, y0 - 0.42), { carp: '#5a4636', pared: AM, prof: 0.24, sem: 3 }); dintel(2.56, 3.9, y0 - 0.42);
-  numero(d, C, 3.22, 2.32, '4');
+  numero(d, C, 3.22, 2.295, '4');
   // contador de fundición, caja blanca y sus cables; bajada negra por la derecha
   d.con(MAT.plastico, () => { C.caja(d, 4.13, 4.45, 1.5, 1.93, 0, 0.11, '#b5ab86'); C.caja(d, 4.16, 4.42, 1.54, 1.89, 0.11, 0.118, '#c3b992'); C.caja(d, 4.22, 4.36, 1.7, 1.82, 0.118, 0.122, '#5c5d53'); C.caja(d, 4.72, 5.02, 2.47, 2.8, 0, 0.11, '#e6e3da'); C.caja(d, 4.74, 5.0, 2.49, 2.78, 0.11, 0.117, '#eeebe3'); });
   cable(d, C, [[0.05, 3.05], [0.08, 2.75], [0.22, 2.5], [0.6, 2.41], [2.1, 2.42], [4.2, 2.38], [4.7, 2.45], [5.0, 2.4], [P.L, 2.5]], 9, 0.016, 0.04); cable(d, C, [[0.12, 3.0], [0.2, 2.62], [0.5, 2.48], [2.1, 2.46], [4.3, 2.43], [4.75, 2.47]], 21, 0.011, 0.06);

@@ -87,7 +87,7 @@ const OBRA: Record<string, [number, (k: K) => void][] | undefined> = {
   // Nave de San Pedro 14: verdín al pie, canalón blanco sobre el portón y caja de acometida.
   '1329401WM7012N_part1': [
     [4.18, (k) => { verdin(k, 1); }],
-    [4.42, (k) => { verdin(k, 2); const y = Math.min(k.ale - 0.2, k.g(2.4) + 3.55); k.d.con(MAT.metal, () => { k.P.caja(k.d, k.L - 4.3, k.L - 0.35, y, y + 0.09, 0.02, 0.13, '#dfe0dc'); }); caja(k, 4.22, 0.22, k.g(4.2) + 2.75, 0.34, 0.13, '#d8d8d2'); hilo(k, [[0.4, y - 0.12], [2.4, y - 0.14], [4.2, y - 0.1], [4.22, k.g(4.2) + 3.05]], 8); }],
+    [4.42, (k) => { verdin(k, 2); const y = Math.min(k.ale - 0.2, k.g(2.4) + 3.55); k.d.con(MAT.metal, () => { k.P.caja(k.d, k.L - 4.3, k.L - 0.35, y, y + 0.09, 0.02, 0.13, '#dfe0dc'); }); caja(k, 4.22, 0.22, k.g(4.2) + 2.75, 0.34, 0.13, '#d8d8d2'); hilo(k, [[0.4, y - 0.12], [1.5, y - 0.02], [3.4, y - 0.02], [4.2, y - 0.08], [4.22, k.g(4.2) + 3.05]], 8); }],
     [1.03, (k) => verdin(k, 3)],
     [7.97, (k) => verdin(k, 4)],
   ],

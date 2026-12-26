@@ -111,11 +111,24 @@ export class Lamina {
     const tono = (p: P2, k: number) => { const c = this.color(p[0], p[1], k); return new Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, SRGBColorSpace); };
     const tri = (a: P2, b: P2, c: P2, k: number) => { if (Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) < 1e-4) return; const g0 = m.giro; if (this.clases[k].mat === MAT.adoquin && this.a.giro) m.giro = this.a.giro((a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3); m.con(this.clases[k].mat, () => m.triSC(alza(a, k), alza(b, k), alza(c, k), [luz(a), luz(b), luz(c)], [tono(a, k), tono(b, k), tono(c, k)])); m.giro = g0; };
     const normal = (p: P2, g: number): P2 => { const e = 0.4, gx = this.S(p[0] + e, p[1])[g] - this.S(p[0] - e, p[1])[g], gz = this.S(p[0], p[1] + e)[g] - this.S(p[0], p[1] - e)[g], l = Math.hypot(gx, gz) || 1; return [gx / l, gz / l]; };
-    const arcen = (a: P2, b: P2, g: number) => { if (this.a.sinArcen?.(...a) && this.a.sinArcen(...b)) return; if (enCasa(...a) && enCasa(...b)) return; const ns = [a, b].map((p) => normal(p, g)), malo = [a, b].map((p, k) => enCasa(p[0] + ns[k][0] * 0.35, p[1] + ns[k][1] * 0.35)); if (malo[0] !== malo[1]) ns[malo[0] ? 0 : 1] = ns[malo[0] ? 1 : 0]; const q = [a, b].map((p, k) => { const nn = ns[k], cae = Math.min(0.8, Math.max(0, (y(p[0] - nn[0] * 0.6, p[1] - nn[1] * 0.6) - y(p[0] + nn[0] * 1.2, p[1] + nn[1] * 1.2)) / 1.8)), w = 0.42 + cae * 0.6, x = p[0] + nn[0] * w, z = p[1] + nn[1] * w; return { p: alza(p, g), pie: [x, Math.min(y(x, z) - 0.03, y(...p) + 0.05), z] as V3 }; });
-      if (Math.abs(q[0].p[1] - q[0].pie[1]) > 1.2) return; const o = this.a.orilla?.((q[0].pie[0] + q[1].pie[0]) / 2, (q[0].pie[2] + q[1].pie[2]) / 2), g0 = m.giro, propio = this.clases[g].mat === MAT.tierra;
+    /** Suelo que toca el pie del arcén. Si la hierba empieza justo donde acaba, vale también: salía a cuadros. */
+    const toca = (x: number, z: number, nn: P2) => this.a.orilla?.(x, z) ?? this.a.orilla?.(x + nn[0] * 0.07, z + nn[1] * 0.07) ?? null;
+    // Donde el suelo de al lado cambia (hierba, tierra), el arcén se parte justo ahí: con un solo color por tramo, la hierba seguía en una cola fina.
+    const arcen = (a: P2, b: P2, g: number, hondo = 0) => {
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (this.a.orilla && hondo < 4 && L > 0.12) {
+        const lado = normal([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], g), en = (t: number): P2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], de = (t: number) => { const p = en(t); return toca(p[0] + lado[0] * 0.42, p[1] + lado[1] * 0.42, lado)?.[0] ?? ''; }, c0 = de(0.02), c1 = de(0.98);
+        if (c0 !== c1) { let t0 = 0.02, t1 = 0.98; for (let k = 0; k < 7; k++) { const t = (t0 + t1) / 2; if (de(t) === c0) t0 = t; else t1 = t; } const t = (t0 + t1) / 2; if (t * L > 0.03 && (1 - t) * L > 0.03) { arcen(a, en(t), g, 4); arcen(en(t), b, g, hondo + 1); return; } }
+      }
+      arcenDe(a, b, g);
+    };
+    const arcenDe = (a: P2, b: P2, g: number) => { if (this.a.sinArcen?.(...a) && this.a.sinArcen(...b)) return; if (enCasa(...a) && enCasa(...b)) return; const ns = [a, b].map((p) => normal(p, g)), malo = [a, b].map((p, k) => enCasa(p[0] + ns[k][0] * 0.35, p[1] + ns[k][1] * 0.35)); if (malo[0] !== malo[1]) ns[malo[0] ? 0 : 1] = ns[malo[0] ? 1 : 0]; const q = [a, b].map((p, k) => { const nn = ns[k], cae = Math.min(0.8, Math.max(0, (y(p[0] - nn[0] * 0.6, p[1] - nn[1] * 0.6) - y(p[0] + nn[0] * 1.2, p[1] + nn[1] * 1.2)) / 1.8)), w = libra(p, nn, 0.42 + cae * 0.6), x = p[0] + nn[0] * w, z = p[1] + nn[1] * w; return { p: alza(p, g), pie: [x, Math.min(y(x, z) - 0.03, y(...p) + 0.05), z] as V3 }; });
+      if (Math.abs(q[0].p[1] - q[0].pie[1]) > 1.2) return; const o = toca((q[0].pie[0] + q[1].pie[0]) / 2, (q[0].pie[2] + q[1].pie[2]) / 2, ns[0]), g0 = m.giro, propio = this.clases[g].mat === MAT.tierra;
       // El arcén de un camino de tierra lleva la luz del terreno: con la suya se veía una raya recta a cada lado.
       if (propio && !o) { const V = (e: V3): V3 => luz([e[0], e[2]]), [A, B, C, D] = [q[0].p, q[1].p, q[1].pie, q[0].pie], ta = tono(a, g), tb = tono(b, g); m.con(MAT.tierra, () => { m.triSC(A, B, C, [V(A), V(B), V(C)], [ta, tb, tb]); m.triSC(A, C, D, [V(A), V(C), V(D)], [ta, tb, ta]); }); return; }
       if (o) m.giro = o[2]; m.con(o ? o[1] : MAT.tierra, () => m.quad(q[0].p, q[1].p, q[1].pie, q[0].pie, o ? o[0] : propio ? tono(a, g) : '#80766a', [0, 1, 0])); m.giro = g0; };
+    /** En un rincón, el pie del arcén caía encima del firme de enfrente y asomaba en pico: se acorta hasta que cae fuera. */
+    const libra = (p: P2, nn: P2, w: number) => { for (let k = 0; k < 4 && w > 0.08 && this.S(p[0] + nn[0] * w, p[1] + nn[1] * w).some((v) => v < -0.02); k++) w *= 0.55; return w; };
     const enCasa = (x: number, z: number) => { for (const e of this.casas.get(Math.floor(x / LADO) + ',' + Math.floor(z / LADO)) ?? []) { let s = false; for (let i = 0, j = e.length - 2; i < e.length; j = i, i += 2) if (e[i + 1] > z !== e[j + 1] > z && x < ((e[j] - e[i]) * (z - e[i + 1])) / (e[j + 1] - e[i + 1]) + e[i]) s = !s; if (s) return true; } return false; };
     type Pt = { p: P2; s: number[] };
     /** Punto del borde entre a y b, buscado en el campo de verdad: el canto recto sale recto. */
@@ -124,7 +137,7 @@ export class Lamina {
     const parte = (a: P2, b: P2, c: P2, L: number) => {
       // Todos los nodos del triángulo, para no dejarse una isla ni una lengua dentro.
       const x0 = Math.min(a[0], b[0]), z0 = Math.min(a[1], c[1]), nod: P2[] = [], dentro = (x: number, z: number) => { const u = (x - a[0]) / (b[0] - a[0]), v = (z - a[1]) / (c[1] - a[1]); return u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6; };
-      const st = L > 2 ? 0.5 : Q; for (let i = 0; i * st <= L + 1e-6; i++) for (let j = 0; j * st <= L + 1e-6; j++) if (dentro(x0 + i * st, z0 + j * st)) nod.push([x0 + i * st, z0 + j * st]);
+      const st = L / Math.ceil(L / Q - 1e-6); /* cabe justo en el lado: así entran siempre las tres esquinas y no quedan agujeros en el borde */ for (let i = 0; i * st <= L + 1e-6; i++) for (let j = 0; j * st <= L + 1e-6; j++) if (dentro(x0 + i * st, z0 + j * st)) nod.push([x0 + i * st, z0 + j * st]);
       const v = nod.map(s), cl = (q: number[]) => { const k = q.findIndex((w) => w < 0); return k < 0 ? n : k; }, k0 = cl(v[0]), igual = v.every((q) => cl(q) === k0);
       if (igual && k0 === n) return;
       const ab: P2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ac: P2 = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], ce: P2 = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2], cuatro = () => { parte(a, ab, ac, L / 2); parte(ab, b, ce, L / 2); parte(ac, ce, c, L / 2); parte(ce, ac, ab, L / 2); };
@@ -133,7 +146,7 @@ export class Lamina {
       if (igual) { if (L > 2.6) { const t = [a, b, c].map((p) => this.color(...p, k0)), t2 = [ab, ac, ce].map((p) => this.color(...p, k0)), des = Math.max(...[[0, 1, 0], [0, 2, 1], [1, 2, 2]].map(([i, j, h]) => Math.abs((t[i][0] + t[j][0]) / 2 - t2[h][0]))); if (des > 5) { cuatro(); return; } } tri(a, b, c, k0); return; }
       const V: Pt[] = [a, b, c].map((p) => ({ p, s: s(p) }));
       if (L > 0.7) for (let g = 0; g < n; g++) {
-        const neg = v.some((q) => q[g] < 0), pos = v.some((q) => q[g] >= 0); if (!neg || !pos) continue;
+        const neg = v.some((q) => q[g] < 0), pos = v.some((q) => q[g] >= 0); if (!neg || !pos) { if (v.some((q) => (q[g] < 0) !== neg && Math.abs(q[g]) > 0.03)) { cuatro(); return; } continue; } // punta o entrante que no toca ninguna esquina
         const cr: P2[] = []; V.forEach((q, k) => { const w = V[(k + 1) % 3]; if (q.s[g] < 0 !== w.s[g] < 0) cr.push(cruce(q.p, w.p, g)); });
         if (cr.length !== 2) { cuatro(); return; }
         const ex = cr[1][0] - cr[0][0], ez = cr[1][1] - cr[0][1], l = Math.hypot(ex, ez); if (l < 0.05) { cuatro(); return; }
