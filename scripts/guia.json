@@ -31,6 +31,18 @@
    "corto": "Ayuntamiento"
   },
   {
+   "id": "fuente-de-la-plaza",
+   "h": "Fuente de la plaza Mayor",
+   "pos": "-99.7,-54.6,0&yaw=-130&pitch=-14",
+   "alt": "Fuente de piedra de la plaza Mayor de Almazul, con sus caños y el pilón, en 3D",
+   "tipo": "TouristAttraction",
+   "t": [
+    "Está frente al Ayuntamiento, en un pequeño patio más bajo que la plaza, al que se baja por unos escalones. Es de piedra, con una hilera de caños que caen a un pilón alargado y un farol en lo alto.",
+    "Un cartel avisa de que el agua no es potable."
+   ],
+   "corto": "Fuente"
+  },
+  {
    "id": "ermita-de-la-soledad",
    "h": "Ermita de la Soledad",
    "pos": "24.6,256.5,0&yaw=-27&pitch=7",
@@ -93,7 +105,7 @@
    "alt": "Centro Social de la plaza Mayor de Almazul en 3D",
    "tipo": "Place",
    "t": [
-    "Está en la plaza Mayor, igual que el Ayuntamiento. Muy cerca queda la fuente de la plaza, con farol y pilón de piedra."
+    "Está en la plaza Mayor, igual que el Ayuntamiento, a unos pasos de la fuente y del parque infantil."
    ],
    "corto": "Centro Social"
   },

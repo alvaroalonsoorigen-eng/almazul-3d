@@ -19,7 +19,7 @@ export const PLAZA: Record<string, { teja?: string; mixta?: 1; al?: string; vuel
   // Cobertizo del costado: revocado y con portón verde, no de ladrillo.
   '1130506WM7013S_part3': { teja: '#8f7f6c', vuelo: 0.2, al: 'no', f: { m: 'r', c: '#e3d8c4', rc: undefined, zc: '#a79a88', zh: 0.35, k: '#3b8f70', pt: 1, no: undefined, frente: [-121.4, -61.9, -116.6, -62.5], h: 'P@2.2:1.25' } },
   '1130508WM7013S_part1': { teja: '#a07c65', mixta: 1, al: 'no', vuelo: 0.6, limas: 1, f: { h: '_', m: 'r', c: CREMA_CS, c2: undefined, m2: undefined, zc: undefined, zh: undefined, z: undefined, otras: undefined } },
-  '1331204WM7013S_part1': { al: 'no', vuelo: 0.3, limas: 1, f: { cu: 1, gi: 1, otras: [{ frente: [-19.6, -173.8, -7.8, -175.9], h: '_', c: '#e3c7b0' }] } }, '1331204WM7013S_part2': { al: 'no', vuelo: 0.3 }, '1231723WM7013S_part1': { pers: 0.55 }, '1231724WM7013S_part1': { f: { c: '#dcc79c', rc: '#5f5c66', zc: '#5f5c66' } }, '1231726WM7013S_part1': {}, '1229401WM7013S_part3': {}, '1229415WM7013S_part1': {},
+  '1331204WM7013S_part1': { al: 'no', vuelo: 0.3, limas: 1, f: { cu: 1, gi: 1, otras: [{ frente: [-19.6, -173.8, -7.8, -175.9], h: '_', c: '#e3c7b0' }] } }, '1331204WM7013S_part2': { al: 'no', vuelo: 0.3 }, '1231723WM7013S_part1': { pers: 0.55 }, '1231724WM7013S_part1': { f: { ub: -0.3, c: '#dcc79c', rc: '#5f5c66', zc: '#5f5c66' } }, '1231726WM7013S_part1': {}, '1229401WM7013S_part3': {}, '1229415WM7013S_part1': {},
 };
 /** Teja con relieve: el ancho de cada pieza viaja en el giro. */
 export const conTeja = (m: Malla, ancho: number, f: () => void) => { const g = m.giro; m.giro = ancho; m.con(MAT.tejaFina, f); m.giro = g; };
@@ -111,7 +111,7 @@ export function rematePlaza(id: string, m: Malla, d: Malla, P: Pared, o: { g: (s
   // Mayor 8: recercados dentados, buzón blanco y tapa en el zócalo (Street View, 2024; sitios estimados)
   if (id === '1231724WM7013S_part1' && Math.abs(P.L - 7.93) < 0.06) {
     m.con(MAT.enfoscado, () => { for (const h of o.cortes) for (let k = 0; h.y0 + k * 0.5 + 0.1 < h.y1; k++) for (const [e, f] of [[h.a, -1], [h.b, 1]]) { const s = e + f * 0.13, y0 = h.y0 + k * 0.5 + 0.08; P.caja(m, Math.min(s, s + f * 0.13), Math.max(s, s + f * 0.13), y0, Math.min(h.y1 + 0.1, y0 + 0.25), 0, 0.021, o.c); } });
-    const s = P.L - 6.0, g = o.g(s); d.con(MAT.plastico, () => { P.caja(d, s - 0.15, s + 0.15, g + 1.2, g + 1.55, 0, 0.1, '#eeede8'); P.caja(d, s - 0.1, s + 0.1, g + 1.46, g + 1.48, 0.1, 0.104, '#55565a'); P.caja(d, P.L - 3.85, P.L - 3.55, o.g(P.L - 3.7) + 0.16, o.g(P.L - 3.7) + 0.42, 0.03, 0.05, '#e4e2db'); });
+    const s = P.L - 6.0, g = o.g(s); d.con(MAT.plastico, () => { P.caja(d, s - 0.15, s + 0.15, g + 1.2, g + 1.55, 0, 0.1, '#eeede8'); P.caja(d, s - 0.1, s + 0.1, g + 1.46, g + 1.48, 0.1, 0.104, '#55565a'); P.caja(d, P.L - 3.85, P.L - 3.55, o.g(P.L - 3.7) + 0.38, o.g(P.L - 3.7) + 0.62, 0.03, 0.05, '#e4e2db'); });
   }
   // Mayor 4: poyo bajo de hormigón pegado a la pared, junto a Mayor 5 (Street View, 2024)
   if (id === '1130507WM8013S_part1' && Math.abs(P.L - 3.55) < 0.06) mayor3(m, d, P, o.g(P.L / 2), o.ale, o.cortes);

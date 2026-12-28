@@ -80,7 +80,7 @@ export function fuente(suelo: (x: number, z: number) => number, m: Malla, segs: 
   // ---------- escalones ----------
   // El primero queda a ras de la plaza y se mete bajo el pavimento.
   const YE = suelo(-99.15, PATIO.z0 - 0.4) + 0.166, peldano = hormigon(new Color('#a89f8f'), 0.7), e = (PATIO.zp - PATIO.z0) / PATIO.n;
-  tapa(XO, XM, PATIO.z0 - 0.7, PATIO.z0, YE, peldano, MAT.hormigon, 0.16);
+  tapa(XO, XM, PATIO.z0 - 0.7, PATIO.z0, YE, hormigon(new Color('#8c8271'), 0.5), MAT.plaza, 0.16); // el rellano es el mismo suelo de la plaza
   for (let k = 0; k < PATIO.n; k++) {
     const y1 = k ? G - (PATIO.hondo * k) / PATIO.n : YE, y0 = G - (PATIO.hondo * (k + 1)) / PATIO.n, z = PATIO.z0 + e * k, moja = k / PATIO.n;
     const t: Tono = (p) => { const c = peldano(p); c.lerp(pardo, moja * 0.7 * entre(0.42, 0.62, nube(p, 1.6, 61))); return c; }, can: Tono = (p) => t(p).multiplyScalar(0.62);

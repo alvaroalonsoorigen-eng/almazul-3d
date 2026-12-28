@@ -9,6 +9,7 @@ type P2 = [number, number];
 /** Sitio respecto a la puerta: `sobre` (alto sobre el dintel, desvío a la derecha), `izq` y `der` (separación de la jamba, alto desde el dintel) o `pared` (metros desde la esquina izquierda, alto sobre el suelo). `cual` elige la puerta contando desde la izquierda (-1, la más alta) y `resalte` es lo que sobresale de la pared el recerco en el que va. */
 export type Sitio = [no: number, donde: 'sobre' | 'izq' | 'der' | 'pared', a: number, b?: number, cual?: number, resalte?: number];
 export const SITIOS: Record<string, Sitio | null> = {
+  '1231724WM7013S_part1': [8, 'sobre', 0.26],
   '1130401WM7013S_part1': [4, 'sobre', 0.27],
   '1130501WM7013S_part1': [1, 'sobre', 0.27],
   '1130503WM7013S_part2': [3, 'sobre', 0.27],
