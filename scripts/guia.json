@@ -16,7 +16,8 @@
    "t": [
     "La iglesia parroquial es del siglo XVI. Tiene una sola nave, tres capillas laterales y un pórtico de tres arcos, con el del centro más alto que los otros dos.",
     "Dentro, lo más destacado es el retablo mayor, con tablas pintadas del siglo XVI sobre la infancia de Jesús. En el centro está la Virgen de la Blanca, patrona del pueblo."
-   ]
+   ],
+   "corto": "Iglesia"
   },
   {
    "id": "ayuntamiento-y-plaza-mayor",
@@ -26,7 +27,8 @@
    "tipo": "CityHall",
    "t": [
     "El Ayuntamiento se reconoce por el arco que atraviesa el edificio y comunica la plaza Mayor con la calle del Castillo. En el siglo XIX también albergaba la cárcel."
-   ]
+   ],
+   "corto": "Ayuntamiento"
   },
   {
    "id": "ermita-de-la-soledad",
@@ -37,7 +39,8 @@
    "t": [
     "Está a las afueras, en el camino hacia Mazaterón, y es del siglo XVII. Antes estaba dedicada a la Virgen de la Blanca. La planta es rectangular y el tejado cambia de dos aguas a cuatro sobre el presbiterio, la zona del altar.",
     "Cada Domingo de Ramos la imagen de la Soledad se lleva a la iglesia, y el Viernes Santo vuelve a la ermita."
-   ]
+   ],
+   "corto": "La Soledad"
   },
   {
    "id": "calle-del-hospital",
@@ -47,7 +50,8 @@
    "tipo": "TouristAttraction",
    "t": [
     "En la calle del Hospital sigue en pie la casa que acogía a peregrinos, pobres, enfermos y viajeros. Se fundó en 1702 y funcionó hasta 1869. Hoy es de uso particular, así que se ve solo desde la calle."
-   ]
+   ],
+   "corto": "Dos escudos"
   },
   {
    "id": "calle-real",
@@ -57,7 +61,8 @@
    "tipo": "TouristAttraction",
    "t": [
     "Sale de la plaza Mayor y sube hacia la parte alta del pueblo. Es un buen comienzo para recorrer Almazul a pie."
-   ]
+   ],
+   "corto": "Calle Real"
   },
   {
    "id": "calle-san-pedro",
@@ -67,7 +72,8 @@
    "tipo": "TouristAttraction",
    "t": [
     "Aquí se ven casas y corrales de piedra y de adobe, muy cerca de la iglesia."
-   ]
+   ],
+   "corto": "San Pedro"
   },
   {
    "id": "fronton",
@@ -77,7 +83,8 @@
    "tipo": "SportsActivityLocation",
    "t": [
     "El frontón está junto a la iglesia, a un paso del atrio."
-   ]
+   ],
+   "corto": "Frontón"
   },
   {
    "id": "centro-social",
@@ -87,7 +94,8 @@
    "tipo": "Place",
    "t": [
     "Está en la plaza Mayor, igual que el Ayuntamiento. Muy cerca queda la fuente de la plaza, con farol y pilón de piedra."
-   ]
+   ],
+   "corto": "Centro Social"
   },
   {
    "id": "parque-infantil",
@@ -97,7 +105,8 @@
    "tipo": "Playground",
    "t": [
     "También en la plaza Mayor, al lado del Centro Social."
-   ]
+   ],
+   "corto": "Parque"
   },
   {
    "id": "pista-deportiva",
@@ -107,7 +116,8 @@
    "tipo": "SportsActivityLocation",
    "t": [
     "La pista de la calle las Colmenas reúne tres campos marcados en el mismo suelo: fútbol sala, baloncesto y tenis."
-   ]
+   ],
+   "corto": "Pista"
   },
   {
    "id": "calle-las-colmenas",
@@ -117,7 +127,8 @@
    "tipo": "TouristAttraction",
    "t": [
     "Es la calle de la pista deportiva. El enlace te deja delante de una casa rosa de dos cuerpos, una de las más detalladas del paseo."
-   ]
+   ],
+   "corto": "Colmenas"
   },
   {
    "id": "torre-algarbe",
@@ -254,5 +265,24 @@
   "https://es.wikipedia.org/wiki/Almazul",
   "https://www.wikidata.org/wiki/Q829951",
   "https://www.almazul.es/"
- ]
+ ],
+ "datos": [
+  [
+   "Habitantes",
+   "64"
+  ],
+  [
+   "Altitud",
+   "981 m"
+  ],
+  [
+   "Fiesta patronal",
+   "27 de mayo"
+  ],
+  [
+   "Desde Soria",
+   "40 km"
+  ]
+ ],
+ "comarca": "Campo de Gómara, Soria"
 }
