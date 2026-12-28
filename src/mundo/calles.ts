@@ -219,7 +219,7 @@ export function mallaCalles(d: Datos): Malla {
     }
   }
   // En una parcela la lámina no avanza por su cuenta: cierra la rendija que la separa de la calle, sin comerse su suelo.
-  const L = new Lamina(d, { duro: COTA_FIRME, tierra: 0.09, y: yFirme, veda: (x, z) => { const o = orillaEn(d, x, z); return !!o && o[1] !== MAT.hormigon; }, orilla: (x, z) => orillaEn(d, x, z) ?? (Math.hypot(x + 79.5, z + 78.5) < 4.5 ? ORILLA_GARAJE : null), abierta: esMonumento, sinArcen: enCabezal });
+  const L = new Lamina(d, { duro: COTA_FIRME, tierra: 0.09, y: yFirme, veda: (x, z) => { const o = orillaEn(d, x, z); return !!o && o[1] !== MAT.hormigon; }, orilla: (x, z) => orillaEn(d, x, z) ?? (Math.hypot(x + 79.5, z + 78.5) < 4.5 ? ORILLA_GARAJE : null), abierta: esMonumento, sinArcen: (x, z) => enCabezal(x, z) || (x > PATIO.x0 - 0.3 && x < PATIO.x1 + 0.3 && z > PATIO.z0 - 0.3 && z < PATIO.z1 + 1.5) /* en el patio de la fuente, el arcén tapaba el murete con tierra */ });
   L.pinta(m); for (const f of rayas) f(L);
   return m;
 }

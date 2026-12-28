@@ -15,7 +15,8 @@ import LETRAS from './letras.json';
 import CALLE from './calle.json';
 import type { Segmento } from './edificios';
 import { ATRIO, cotaAtrio, HUELLA_ATRIO, PLACA_PARROQUIA, TABICA_ATRIO } from './monumentos';
-import { COTA_GRADA, PATIO } from './propio';
+import { COTA_GRADA } from './propio';
+import { barandaAzul, fuente } from './fuente';
 
 export type P2 = [number, number];
 /** Mobiliario leído en Street View (abril de 2024) y ajustado a las paredes del modelo. h: altura sobre el suelo; r: hacia dónde mira la pared, en grados; est: altura estimada. */
@@ -211,87 +212,16 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
       m.con(MAT.metal, () => { for (let k = 0; k < n; k++) { const c = y((k + 0.5) * t); for (const h of [0.62, 0.78]) P.caja(m, k * t + 0.1, (k + 1) * t - 0.1, c + h - 0.02, c + h + 0.02, -0.02, 0.02, GT); } }); }
     const P = frente(T[0][1], T[1][0]), h = suelo(-32.9, 31.05) + 0.17; segs.push([...T[0][1], ...T[1][0]]);
     m.con(MAT.metal, () => { for (const q of [0.05, 0.92]) P.caja(m, 0.03, P.L - 0.03, h + q, h + q + 0.035, -0.018, 0.018, GT); const n = 9; for (let k = 0; k <= n; k++) { const q = 0.045 + ((P.L - 0.09) * k) / n; P.caja(m, q - 0.011, q + 0.011, h + 0.05, h + 0.95, -0.011, 0.011, GT); } }); }
-  // fuente: cuerpo de piedra irregular con juntas en relieve, pilón y caños en un patio hundido, murete de hormigón y barandilla azul
-  const fuente = () => {
-    const G = suelo(-96.5, -52) + 0.17, B = G - PATIO.hondo, COR = G + 0.28, H = '#a69c8c', HO = '#8d8577', VE = '#2f62b8', x0 = PATIO.x1, zc = -52, J = '#b3a78f';
-    const PIEDRAS = ['#b09a78', '#bba786', '#a68a63', '#b5a283', '#c0ad8b', '#8d6656', '#ae9068', '#b9a585', '#aa8f6a', '#b8a27d'];
-    // solera y escalones que bajan desde la plaza
-    m.con(MAT.hormigon, () => m.quad([PATIO.x0, B, PATIO.zp], [x0, B, PATIO.zp], [x0, B, PATIO.z1], [PATIO.x0, B, PATIO.z1], '#b2a794', ARRIBA));
-    // El primer escalón queda a ras de la plaza y se mete bajo el pavimento: más alto, asomaba una lámina rota en la entrada.
-    const YE = suelo(-99.15, PATIO.z0 - 0.4) + 0.166; caja3((PATIO.x0 + x0) / 2, PATIO.z0 - 0.35, x0 - PATIO.x0, 0.7, B - 0.3, YE, H, MAT.hormigon);
-    for (let k = 0; k < PATIO.n; k++) { const e = (PATIO.zp - PATIO.z0) / PATIO.n, y1 = k ? G - (PATIO.hondo * k) / PATIO.n : YE; caja3((PATIO.x0 + x0) / 2, PATIO.z0 + e * (k + 0.5), x0 - PATIO.x0, e, B - 0.3, y1, k % 2 ? H : '#9c9282', MAT.hormigon); }
-    // murete de hormigón con su albardilla
-    const murete = (a: P2, b: P2) => { const P = frente(a, b); m.con(MAT.hormigon, () => { P.caja(m, 0, P.L, B - 0.3, COR - 0.05, -0.19, 0.19, HO); P.caja(m, -0.02, P.L + 0.02, COR - 0.05, COR, -0.23, 0.23, H); }); segs.push([...a, ...b]); };
-    murete([x0 + 0.02, PATIO.z0], [x0 + 0.02, zc - 1.62]); murete([x0 + 0.02, zc + 1.62], [x0 + 0.02, PATIO.z1 + 0.19]); murete([x0 - 0.18, PATIO.z1], [PATIO.x0, PATIO.z1]);
-    // barandilla azul de tres tubos
-    const tubos = (a: P2, b: P2) => { const P = frente(a, b), n = Math.max(1, Math.round(P.L / 1.7)); m.con(MAT.metal, () => { for (let i = 0; i <= n; i++) { const s = (P.L * i) / n; P.caja(m, s - 0.022, s + 0.022, COR - 0.02, COR + 0.92, -0.022, 0.022, VE); } for (const h of [0.28, 0.6, 0.9]) P.caja(m, 0, P.L, COR + h, COR + h + 0.042, -0.021, 0.021, VE); }); };
-    tubos([x0 + 0.02, PATIO.z0 + 0.1], [x0 + 0.02, zc - 1.8]); tubos([x0 + 0.02, zc + 1.8], [x0 + 0.02, PATIO.z1]); tubos([x0 + 0.02, PATIO.z1], [PATIO.x0 + 0.05, PATIO.z1]);
-    // plataforma baja delante, con un tramo del canto pintado de rojo apagado
-    { const q: P2[] = [[-97.4, -57], [-94.6, -57], [-94.6, -54.6], [-97.4, -54.6]], y = G + 0.02, v = (p: P2): V3 => [p[0], y + 0.1, p[1]];
+  // plataforma baja delante, con un tramo del canto pintado de rojo apagado
+  { const q: P2[] = [[-97.4, -57], [-94.6, -57], [-94.6, -54.6], [-97.4, -54.6]], y = suelo(-96.5, -52) + 0.19, v = (p: P2): V3 => [p[0], y + 0.1, p[1]];
       m.con(MAT.hormigon, () => { m.quad(v(q[0]), v(q[1]), v(q[2]), v(q[3]), '#b5a48f', ARRIBA); q.forEach((a, k) => { const P = frente(q[(k + 1) % 4], a); P.caja(m, 0, P.L, y - 0.6, y + 0.1, -0.12, 0.01, k === 0 ? '#9c6a55' : '#a1968a'); }); }); }
-    // basamento con losa de remate; d crece hacia el patio
-    const W = frente([x0 - 0.36, zc - 1.62], [x0 - 0.36, zc + 1.62]), oe = W.nx < 0 ? 1 : -1;
-    const bs = (s0: number, s1: number, y0: number, y1: number, d0: number, d1: number, c: string, mat: number) => m.con(mat, () => W.caja(m, s0, s1, y0, y1, oe > 0 ? d0 : -d1, oe > 0 ? d1 : -d0, c));
-    bs(0, 3.24, B - 0.3, COR - 0.1, -0.98, 0, '#a58a6d', MAT.piedra);
-    for (let f = 0; f < 2; f++) for (let k = 0; k < 4; k++) { const e = f ? 0.4 : 0, a = Math.max(0.01, k * 0.95 - e), b = Math.min(3.23, (k + 1) * 0.95 - e - 0.03); bs(a, b, B + 0.02 + f * 0.56, B + 0.55 + f * 0.55, 0, 0.02, ['#ad9071', '#9c7f63', '#b69a7b', '#a4876b'][(k + f * 2) % 4], MAT.piedra); }
-    bs(-0.05, 3.29, COR - 0.1, COR + 0.02, -1.05, 0.07, H, MAT.hormigon);
-    // pilón de hormigón con agua y cinco caños
-    { const a = 0.1, b = 3.14, w = 0.98, g = 0.17, h = 0.44;
-      for (const [s0, s1, d0, d1] of [[a, b, w - g, w], [a, a + g, 0, w], [b - g, b, 0, w]]) bs(s0, s1, B - 0.1, B + h, d0, d1, H, MAT.hormigon);
-      const q = (s: number, d: number): V3 => W.en(s, B + 0.3, d * oe); m.con(MAT.agua, () => m.quad(q(a + g, 0), q(b - g, 0), q(b - g, w - g), q(a + g, w - g), '#6f8574', ARRIBA));
-      for (let k = 0; k < 5; k++) { const s = 0.42 + k * 0.6; bs(s - 0.045, s + 0.045, B + 0.6, B + 0.69, 0.02, 0.05, '#6d5a42', MAT.metal); bs(s - 0.02, s + 0.02, B + 0.625, B + 0.665, 0.03, 0.2, '#8a6a43', MAT.metal);
-        const p = (t: number, v: number): V3 => W.en(s + v, B + 0.63 - 0.34 * t * t, (0.2 + 0.2 * t) * oe);
-        m.con(MAT.agua, () => { for (let i = 0; i < 5; i++) for (const v of [1, -1]) m.quad(p(i / 5, -0.014), p(i / 5, 0.014), p((i + 1) / 5, 0.014), p((i + 1) / 5, -0.014), '#cfe0e2', [W.nx * oe * v, 0.6 * v, W.nz * oe * v]); }); }
-      // losa inclinada junto al pilón, por el lado de los escalones
-      m.con(MAT.hormigon, () => { const z0 = zc - 2.5, z1 = zc - 1.56, xa = x0 - 0.17, xb = x0 - 1.32, A: V3 = [xa, B + 0.36, z0], C: V3 = [xb, B + 0.2, z0], D: V3 = [xb, B + 0.2, z1], E: V3 = [xa, B + 0.36, z1], f = (v: V3): V3 => [v[0], B - 0.05, v[2]]; m.quad(A, C, D, E, H, ARRIBA); m.quad(f(A), f(C), C, A, HO, [0, 0, -1]); m.quad(f(C), f(D), D, C, HO, [-1, 0, 0]); });
-      segs.push([x0, zc - 2.5, x0 - 1.32, zc - 2.5], [x0 - 1.32, zc - 2.5, x0 - 1.32, zc - 1.5]); }
-    // cuerpo: perfil acampanado de dos tramos (media anchura según la altura)
-    const PERFIL: P2[][] = [[[1.45, 0], [1.44, 0.3], [1.36, 0.55], [1.2, 0.78], [1.02, 0.98], [0.87, 1.18], [0.77, 1.36], [0.73, 1.5]], [[0.66, 1.5], [0.655, 1.9], [0.3, 2.28]]], Y0 = COR + 0.02, xm = x0 + 0.13;
-    /** Recorta un polígono con el semiplano a·x + b·y <= k. */
-    const rec = (q: P2[], a: number, b: number, k: number) => { const o: P2[] = []; q.forEach((p, i) => { const n = q[(i + 1) % q.length], f0 = a * p[0] + b * p[1] - k, f1 = a * n[0] + b * n[1] - k; if (f0 <= 0) o.push(p); if (f0 * f1 < 0) { const s = f0 / (f0 - f1); o.push([p[0] + (n[0] - p[0]) * s, p[1] + (n[1] - p[1]) * s]); } }); return o; };
-    PERFIL.forEach((pf, tr) => {
-      const gr = tr ? 0.33 : 0.4, base = pf[0][1], top = pf[pf.length - 1][1], con: P2[] = [...pf, ...[...pf].reverse().map(([w, h]): P2 => [-w, h])], v = (z: number, h: number, l: number): V3 => [xm + l, Y0 + h, zc + z];
-      m.con(MAT.hormigon, () => { for (let k = 0; k + 1 < pf.length; k++) for (const g of [1, -1]) { const [w0, h0] = pf[k], [w1, h1] = pf[k + 1]; m.quad(v(w0 * g, h0, -gr), v(w0 * g, h0, gr), v(w1 * g, h1, gr), v(w1 * g, h1, -gr), k % 2 ? '#8b8375' : '#958c7c', [0, w0 - w1, g * (h1 - h0)]); } const wt = pf[pf.length - 1][0]; m.quad(v(-wt, top, -gr), v(wt, top, -gr), v(wt, top, gr), v(-wt, top, gr), '#8b8375', ARRIBA); });
-      // piedras irregulares: celdas de Voronoi recortadas por el perfil, con junta de mortero en relieve
-      const med = (h: number) => { for (let k = 0; k + 1 < pf.length; k++) if (h <= pf[k + 1][1]) return pf[k][0] + ((pf[k + 1][0] - pf[k][0]) * (h - pf[k][1])) / (pf[k + 1][1] - pf[k][1]); return pf[pf.length - 1][0]; }, borde = tr ? 0.04 : 0.13;
-      for (const g of [1, -1]) {
-        const L_ = g * gr, sem: P2[] = [], paso = tr ? 0.36 : 0.44, N: V3 = [g, 0, 0], pt = (p: P2, e: number): V3 => v(p[0], p[1], L_ + g * e);
-        for (let h = base + 0.12, c = 0; h < top; h += paso * 0.82, c++) for (let z = -1.6 + (c % 2) * paso * 0.5; z < 1.6; z += paso) { const n = c * 31 + z * 17 + g * 5 + tr * 3, q: P2 = [z + (azar(n) - 0.5) * paso * 0.75, h + (azar(n + 9) - 0.5) * paso * 0.6]; if (Math.abs(q[0]) < med(Math.max(base, Math.min(top, q[1]))) + 0.1) sem.push(q); }
-        m.con(MAT.hormigon, () => { for (const [i, j, k] of ShapeUtils.triangulateShape(con.map((q) => new Vector2(...q)), [])) m.tri(v(...con[i], L_), v(...con[j], L_), v(...con[k], L_), J, N); });
-        const corte = (q: P2[], i: number, o: P2, menos: number) => { const s = sem[i], a = o[0] - s[0], b = o[1] - s[1], l = Math.hypot(a, b); return l > 1.4 ? q : rec(q, a / l, b / l, (a * (o[0] + s[0]) + b * (o[1] + s[1])) / 2 / l - menos); };
-        // tramos de altura: en cada uno el contorno es un trapecio
-        for (let k = 0; k + 1 < pf.length; k++) {
-          const [w0, h0] = pf[k], [w1, h1] = pf[k + 1], a0 = k === 0 && !tr ? h0 + 0.02 : h0, a1 = k === pf.length - 2 ? h1 - 0.03 : h1, tz: P2[] = [[borde - w0, a0], [w0 - borde, a0], [w1 - borde, a1], [borde - w1, a1]];
-          sem.forEach((_s, i) => {
-            let q = tz; sem.forEach((o, e) => { if (e !== i && q.length > 2) q = corte(q, i, o, 0.021); });
-            if (q.length > 2) { const c = matiz(PIEDRAS[Math.floor(azar(i * 13 + tr * 5 + g) * PIEDRAS.length)], azar(i * 3 + g), 0.08); m.con(MAT.piedra, () => { for (let e = 1; e + 1 < q.length; e++) m.tri(pt(q[0], 0.006), pt(q[e], 0.006), pt(q[e + 1], 0.006), c, N); }); }
-            for (let j = i + 1; j < sem.length; j++) {
-              const s = sem[i], o = sem[j], a = o[0] - s[0], b = o[1] - s[1], l = Math.hypot(a, b); if (l > 1.1) continue;
-              const nx = a / l, ny = b / l, c0 = (nx * (o[0] + s[0]) + ny * (o[1] + s[1])) / 2; let f = rec(rec(tz, nx, ny, c0 + 0.02), -nx, -ny, 0.02 - c0);
-              sem.forEach((p, e) => { if (e !== i && e !== j && f.length > 2) f = corte(f, i, p, -0.012); }); if (f.length < 3) continue;
-              m.con(MAT.hormigon, () => { for (let e = 1; e + 1 < f.length; e++) m.tri(pt(f[0], 0.026), pt(f[e], 0.026), pt(f[e + 1], 0.026), '#cfc5b0', N);
-                f.forEach((p, e) => { const n = f[(e + 1) % f.length], d = nx * (p[0] + n[0]) / 2 + ny * (p[1] + n[1]) / 2 - c0; if (Math.abs(d) > 0.012) m.quad(pt(p, 0), pt(n, 0), pt(n, 0.026), pt(p, 0.026), '#a59a84', [0, ny * Math.sign(d), nx * Math.sign(d)]); }); });
-            }
-          });
-        }
-      }
-    });
-    // farol: pie de fundición y globo troncocónico transparente con tapa gris (Street View, 2024)
-    { const y = Y0 + 2.28; caja3(xm, zc, 0.5, 0.5, y - 0.02, y + 0.05, '#8b8375', MAT.hormigon);
-      m.con(MAT.metal, () => { for (const [h0, h1, a, b] of [[0.05, 0.12, 0.15, 0.13], [0.12, 0.34, 0.12, 0.07], [0.34, 0.4, 0.085, 0.085], [0.4, 0.78, 0.045, 0.035], [0.78, 0.82, 0.07, 0.07]]) for (let k = 0; k < 8; k++) { const p = (q: number, w: number, h: number): V3 => [xm + Math.cos((q * Math.PI) / 4) * w, y + h, zc + Math.sin((q * Math.PI) / 4) * w], md = ((k + 0.5) * Math.PI) / 4; m.quad(p(k, a, h0), p(k + 1, a, h0), p(k + 1, b, h1), p(k, b, h1), NEGRO, [Math.cos(md), 0.2, Math.sin(md)]); } });
-      const an = (h0: number, h1: number, a: number, b: number, c: string, mat: number) => m.con(mat, () => { for (let k = 0; k < 16; k++) { const p = (t: number, r: number, h: number): V3 => [xm + Math.cos((t * Math.PI) / 8) * r, y + h, zc + Math.sin((t * Math.PI) / 8) * r], g = ((k + 0.5) * Math.PI) / 8; m.quad(p(k, a, h0), p(k + 1, a, h0), p(k + 1, b, h1), p(k, b, h1), c, [Math.cos(g), a > b ? 0.6 : 0, Math.sin(g)]); } });
-      an(0.82, 0.86, 0.12, 0.12, NEGRO, MAT.metal); an(0.86, 1.26, 0.12, 0.2, '#dfe3e2', MAT.vidrio); an(1.26, 1.29, 0.225, 0.225, '#8d9195', MAT.metal); an(1.29, 1.38, 0.225, 0.03, '#9a9ea1', MAT.metal);
-      // papelera azul colgada de la barandilla
-      caja3(x0 + 0.2, zc + 2.6, 0.26, 0.34, COR + 0.3, COR + 0.82, '#2c5cae', MAT.plastico); caja3(x0 + 0.2, zc + 2.6, 0.2, 0.28, COR + 0.82, COR + 0.825, '#14181f', MAT.plastico); }
-    segs.push([x0 - 1.36, zc - 1.55, x0 - 1.36, zc + 1.55], [x0 - 1.36, zc + 1.55, x0, zc + 1.62], [x0 + 0.66, zc - 1.62, x0 + 0.66, zc + 1.62], [x0, zc - 1.62, x0 + 0.66, zc - 1.62], [x0, zc + 1.62, x0 + 0.66, zc + 1.62]);
-  };
   // parque infantil
-  { const AZUL = '#2f63ad', MAD = '#a9794a', y = (x: number, z: number) => suelo(x, z);
+  { const MAD = '#a9794a', y = (x: number, z: number) => suelo(x, z);
     const junto = (x: number) => x > -101.2; // por el lado del patio de la fuente remata el murete, no un arcén
     firme([[-115.6, -55.5], [-100.3, -56.2], [-100.3, -47.6], [-116, -47.6]], 0.13, MAT.tierra, '#b7a386', 2, junto); firme([[-107.3, -55.4], [-100.6, -55.6], [-100.6, -47.8], [-107.3, -47.8]], 0.2, MAT.asfalto, '#35353a', 1.5, junto);
     // la plaza sigue hasta el murete del parque: va en la lámina de calles.ts (MURETE)
     const l: P2[] = [[-115.5, -55.4], [-102.2, -56]], l2: P2[] = [[-100.2, -57.6], [-100.2, -47.4], [-110, -47.4]];
-    for (const t of [l, l2]) { for (let k = 0; k + 1 < t.length; k++) { const P = frente(t[k], t[k + 1]), [mx, , mz] = P.en(P.L / 2, 0, 0); caja(P, 0, P.L, y(mx, mz) - 1.6, y(mx, mz) + 0.42, -0.1, 0.1, '#a59c8e', MAT.hormigon); const n = Math.round(P.L / 1.8), b = y(mx, mz) + 0.42; m.con(MAT.metal, () => { for (let i = 0; i <= n; i++) { const s = (P.L * i) / n; P.caja(m, s - 0.025, s + 0.025, b, b + 0.72, -0.025, 0.025, AZUL); } for (const h of [0.34, 0.7]) P.caja(m, 0, P.L, b + h, b + h + 0.045, -0.022, 0.022, AZUL); }); segs.push([...t[k], ...t[k + 1]]); } }
+    for (const t of [l, l2]) { for (let k = 0; k + 1 < t.length; k++) { const P = frente(t[k], t[k + 1]), [mx, , mz] = P.en(P.L / 2, 0, 0); caja(P, 0, P.L, y(mx, mz) - 1.6, y(mx, mz) + 0.42, -0.1, 0.1, '#a59c8e', MAT.hormigon); barandaAzul(m, t[k], t[k + 1], y(mx, mz) + 0.42, 0.74, 1.8); segs.push([...t[k], ...t[k + 1]]); } }
     // losetas de caucho: juntas cada medio metro largo
     m.con(MAT.asfalto, () => { for (let x_ = -107.3; x_ < -100.7; x_ += 1) for (let z_ = -55.4; z_ < -48; z_ += 1) { const b = y(x_, z_) + 0.203, v = (a: number, c: number): V3 => [x_ + a, y(x_ + a, z_ + c) + 0.203, z_ + c]; void b; m.quad(v(0, 0), v(0.015, 0), v(0.015, 1), v(0, 1), '#222226', ARRIBA); m.quad(v(0, 0), v(1, 0), v(1, 0.015), v(0, 0.015), '#222226', ARRIBA); } });
     // columpio de dos plazas: patas en A con travesaños blancos (sitio según la ortofoto)
@@ -309,7 +239,7 @@ export function detalles(suelo: Suelo, m: Malla, segs: Segmento[]) {
         const r_ = (t: number, v: number, e = 0) => P.en(-1.25 * t, b + H * (1 - t) + e, v); m.quad(r_(0, -1.05), r_(0, -0.2), r_(1, -0.2), r_(1, -1.05), BL, [-P.ux, 1, -P.uz]); m.quad(r_(0, -1.05, -0.05), r_(0, -0.2, -0.05), r_(1, -0.2, -0.05), r_(1, -1.05, -0.05), '#cfcdc6', [P.ux, -1, P.uz]); for (const v of [-1.05, -0.2]) m.quad(r_(0, v, -0.05), r_(1, v, -0.05), r_(1, v), r_(0, v), '#dddbd4', [P.nx * (v > -0.5 ? 1 : -1), 0, P.nz * (v > -0.5 ? 1 : -1)]); for (let k = 1; k < 5; k++) { const o = r_(k / 5, -0.95, 0), e = r_(k / 5, -0.3, 0); barra([o[0], o[1] + 0.02, o[2]], [e[0], e[1] + 0.02, e[2]], 0.022, '#2f63ad'); } });
       m.con(MAT.metal, () => { for (const v of [-0.8, -0.46]) P.caja(m, W + 2.1, W + 2.14, b - 0.1, b + 0.25, v, v + 0.03, GRIS); });
       segs.push([-107.5, -48.1, -106.2, -48.1], [-106.2, -48.1, -106.2, -52.9], [-106.2, -52.9, -107.5, -52.9], [-107.5, -52.9, -107.5, -48.1]); }
-    fuente(); }
+    fuente(suelo, m, segs); }
 
   // ==================== frontón ====================
   { const F: P2[] = [[-35.8, 8.9], [-27.3, 5.4], [-24.5, 14.1], [-21.1, 22.3], [-30.2, 24.15], [-32.3, 20.4]]; firme([[-36, 8.8], [-32, 20.4], [-34.9, 19.2]], 0.175, MAT.hormigon, '#a0998c', 1.8, () => true); firme(F, 0.18, MAT.hormigon, '#a0998c', 1.8, () => true);
