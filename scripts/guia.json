@@ -206,8 +206,12 @@
    "El Ayuntamiento cita como restos más antiguos los de un poblado celta en Los Bardalones. El pueblo actual viene de un núcleo medieval situado al norte del despoblado de Algarbe."
   ],
   [
-   "¿Se puede visitar Almazul por internet?",
-   "Sí. Almazul 3D permite recorrer sus calles a pie y verlas desde el aire, gratis y sin instalar nada."
+   "¿Cómo se ve Almazul en 3D?",
+   "Entra en Almazul 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes andar por las calles, mirar alrededor, ver el pueblo desde el aire y elegir dónde bajar. Es gratis y no hay que instalar nada."
+  ],
+  [
+   "¿Qué se puede visitar en el paseo virtual?",
+   "La plaza Mayor con el Ayuntamiento, la fuente y el Centro Social, la iglesia de Nuestra Señora de la Blanca, la ermita de la Soledad, el antiguo hospital, las calles Real, San Pedro y las Colmenas, el frontón, el parque infantil y la pista deportiva."
   ],
   [
    "¿Es una web oficial?",
@@ -296,5 +300,63 @@
    "40 km"
   ]
  ],
- "comarca": "Campo de Gómara, Soria"
+ "comarca": "Campo de Gómara, Soria",
+ "autor": {
+  "@type": "Person",
+  "@id": "https://alvaroalonsoorigen-eng.github.io/#alvaro-alonso",
+  "name": "Álvaro Alonso Candial",
+  "url": "https://www.linkedin.com/in/alvaroalonso227",
+  "sameAs": [
+   "https://www.linkedin.com/in/alvaroalonso227",
+   "https://github.com/alvaroalonsoorigen-eng"
+  ]
+ },
+ "seo": {
+  "titulo": "Almazul en 3D: paseo virtual por el pueblo (Soria)",
+  "h1": "Almazul en 3D: un paseo virtual por el pueblo, en Soria",
+  "descripcion": "Almazul en 3D: pasea a pie por sus calles desde el móvil o el ordenador y visita la plaza Mayor, la iglesia y la ermita de la Soledad. Gratis y sin instalar.",
+  "publicado": "2026-12-24",
+  "menciones": [
+   {
+    "@type": "BlogPosting",
+    "headline": "Almazul en 3D: un paseo virtual por nuestro pueblo",
+    "url": "https://almazul-soria.blogspot.com/2026/12/almazul-en-3d-un-paseo-virtual-por.html",
+    "datePublished": "2026-12-25"
+   }
+  ]
+ },
+ "proyecto": {
+  "id": "almazul-en-3d",
+  "h": "Almazul en 3D: así es el paseo virtual",
+  "t": [
+   "Almazul 3D es un paseo virtual gratuito por Almazul (Soria). Se recorre a pie, a la altura de los ojos, o se ve desde el aire, en el navegador del móvil o del ordenador y sin instalar nada.",
+   "Las plantas de los edificios son las del Catastro, y las alturas y el relieve salen del Instituto Geográfico Nacional. Los materiales, colores, puertas y ventanas se han leído en fotos del Catastro y en vistas de calle de abril de 2024. Los lados que no salen en ninguna imagen se dejan sin huecos."
+  ],
+  "ficha": [
+   [
+    "Qué es",
+    "Recreación en 3D del pueblo, para recorrer a pie"
+   ],
+   [
+    "Precio",
+    "Gratis, sin registro"
+   ],
+   [
+    "Funciona en",
+    "Navegador de móvil, tableta y ordenador"
+   ],
+   [
+    "Publicado",
+    "24 de diciembre de 2026"
+   ],
+   [
+    "Autor",
+    "Álvaro Alonso Candial"
+   ],
+   [
+    "Datos",
+    "Catastro, Instituto Geográfico Nacional y OpenStreetMap"
+   ]
+  ]
+ }
 }

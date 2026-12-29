@@ -1,8 +1,10 @@
-# Almazul 3D
+# Almazul en 3D (Almazul 3D)
 
 Paseo virtual en 3D por Almazul (Campo de Gómara, Soria), desde el navegador del móvil o del ordenador.
 
 **Pruébalo:** https://alvaroalonsoorigen-eng.github.io/almazul-3d/
+
+**Guía:** [qué ver en Almazul](https://alvaroalonsoorigen-eng.github.io/almazul-3d/que-ver-en-almazul/)
 
 ![Ayuntamiento de Almazul en 3D](public/og.jpg)
 
