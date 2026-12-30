@@ -3,7 +3,7 @@
 > Paseo virtual gratuito en 3D por Almazul (Campo de Gómara, Soria, España). Se recorre a pie o se ve desde el aire, en el navegador del móvil o del ordenador, sin instalar nada.
 
 - Autor: Álvaro Alonso Candial. Proyecto personal, no oficial.
-- Publicado: 24 de diciembre de 2026. Última revisión: 29 de diciembre de 2026.
+- Publicado: 24 de diciembre de 2026. Última revisión: 30 de diciembre de 2026.
 - Datos: Catastro, Instituto Geográfico Nacional y OpenStreetMap. Las fachadas son orientativas.
 
 ## Páginas
@@ -26,6 +26,7 @@
 - Torre Algarbe: https://alvaroalonsoorigen-eng.github.io/almazul-3d/que-ver-en-almazul/#torre-algarbe
 - Manantiales y río Henar: https://alvaroalonsoorigen-eng.github.io/almazul-3d/que-ver-en-almazul/#rio-henar
 - Los escoberos de Almazul: https://alvaroalonsoorigen-eng.github.io/almazul-3d/que-ver-en-almazul/#escoberos
+- Los sellos de Almazul en 1876: https://alvaroalonsoorigen-eng.github.io/almazul-3d/que-ver-en-almazul/#sellos-de-almazul
 - Cómo llegar a Almazul: https://alvaroalonsoorigen-eng.github.io/almazul-3d/que-ver-en-almazul/#como-llegar
 
 ## Preguntas frecuentes
@@ -49,6 +50,9 @@ Entra en Almazul 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes a
 
 ### ¿Qué se puede visitar en el paseo virtual?
 La plaza Mayor con el Ayuntamiento, la fuente y el Centro Social, la iglesia de Nuestra Señora de la Blanca, la ermita de la Soledad, el antiguo hospital, las calles Real, San Pedro y las Colmenas, el frontón, el parque infantil y la pista deportiva.
+
+### ¿Tiene Almazul escudo o bandera?
+No hemos encontrado ningún escudo ni bandera oficiales. Sí se conservan dos sellos del Ayuntamiento de 1876, en el Archivo Histórico Nacional, y dos pendones de procesión, uno rojo y otro celeste.
 
 ### ¿Es una web oficial?
 No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. Para horarios y visitas, consulta con el Ayuntamiento.
