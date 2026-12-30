@@ -181,17 +181,31 @@
    "corto": "Sellos",
    "figuras": [
     [
+     "tinta-antiguo-1876",
+     1028,
+     "Trazado de la tinta de 1876: el antiguo",
+     "El antiguo, en tinta",
+     "Trazado del original"
+    ],
+    [
      "sello-antiguo-1876",
      1037,
      "Interpretación digital del sello antiguo de la Alcaldía de Almazul",
-     "El antiguo, sin corona",
+     "El antiguo, redibujado",
      "Interpretación digital"
+    ],
+    [
+     "tinta-corona-1876",
+     1057,
+     "Trazado de la tinta de 1876: el de la corona",
+     "El de la corona, en tinta",
+     "Trazado del original"
     ],
     [
      "sello-corona-1876",
      1052,
      "Interpretación digital del sello con corona de la Alcaldía de Almazul",
-     "El nuevo, con corona",
+     "El de la corona, redibujado",
      "Interpretación digital"
     ]
    ],
@@ -230,9 +244,9 @@
      ]
     ],
     "t": [
-     "No hemos encontrado una bandera oficial de Almazul, pero sí pendones que salen en procesión. El rojo, o «colorado», acompaña a la Virgen de la Blanca en mayo.",
+     "No he encontrado una bandera oficial de Almazul, pero sí pendones que salen en procesión. El rojo, o «colorado», acompaña a la Virgen de la Blanca en mayo.",
      "El celeste lleva tres franjas blancas y dos celestes. Parece ser la «bandera azul» que, según el blog de Almazul, donó un argentino con raíces en el pueblo.",
-     "Hubo otro morado, para los entierros. No hemos encontrado ninguna foto. Las proporciones y los tonos de los dibujos son aproximados."
+     "Hubo otro morado, para los entierros. No he encontrado ninguna foto. Las proporciones y los tonos de los dibujos son aproximados."
     ]
    }
   },
@@ -279,11 +293,11 @@
   ],
   [
    "¿Tiene Almazul escudo o bandera?",
-   "No hemos encontrado ningún escudo ni bandera oficiales. Sí se conservan dos sellos del Ayuntamiento de 1876, en el Archivo Histórico Nacional, y dos pendones de procesión, uno rojo y otro celeste."
+   "No he encontrado ningún escudo ni bandera oficiales. Sí se conservan dos sellos del Ayuntamiento de 1876, en el Archivo Histórico Nacional, y dos pendones de procesión, uno rojo y otro celeste."
   ],
   [
    "¿Es una web oficial?",
-   "No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. Para horarios y visitas, consulta con el Ayuntamiento."
+   "No. Es un proyecto personal de Álvaro Alonso, hecho con datos abiertos y la ayuda de la inteligencia artificial. Las fachadas son una recreación orientativa. Para horarios y visitas, consulta con el Ayuntamiento."
   ]
  ],
  "fuentes": [
