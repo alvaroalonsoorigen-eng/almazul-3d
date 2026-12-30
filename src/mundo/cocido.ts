@@ -32,7 +32,9 @@ async function trae(n: string, avisa?: (parte: number) => void): Promise<Abierto
     } catch { sinHilo = true; }
   }
   if (!hilo) return aqui();
-  return new Promise<Abierto>((ok, mal) => { esperan.set(n, { ok, mal, avisa }); hilo!.postMessage({ k: n, url, cuenta: !!avisa }); }).catch((e) => { if (sinHilo) return aqui(); throw e; });
+  return new Promise<Abierto>((ok, mal) => { esperan.set(n, { ok, mal, avisa }); if (!avisa) return hilo!.postMessage({ k: n, url, cuenta: false });
+    // El de inicio lo baja la página, que ya lo tiene pedido desde el principio, y se lo pasa al otro hilo.
+    baja(url, avisa).then((b) => { const u = URL.createObjectURL(new Blob([b])); setTimeout(() => URL.revokeObjectURL(u), 60000); hilo ? hilo.postMessage({ k: n, url: u, cuenta: false }) : mal(new Error('Sin hilo de carga')); }, mal); }).catch((e) => { if (sinHilo) return aqui(); throw e; });
 }
 
 function monta({ f, l }: { f: Ficha; l: Listas }): Pieza {

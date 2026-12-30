@@ -163,6 +163,8 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
     const cables = new BufferGeometry(); cables.setAttribute('position', new Float32BufferAttribute(pueblo.cables, 3));
     return { fijas, M, cables, fino: M.urbano, paredes, libre, suelo, montaje: performance.now() - t0 };
   }, [datos, mats, pueblo]);
+  // Con la primera imagen puesta se quita el aviso de carga.
+  useEffect(() => { let r = requestAnimationFrame(() => { r = requestAnimationFrame(() => { dispatchEvent(new Event('pintado')); }); }); return () => { cancelAnimationFrame(r); }; }, [fijas, M, pueblo, invalidate]);
   const [masMatas, setMasMatas] = useState<Float32Array | null>(null);
   // El resto del pueblo, por cercanía: primero lo que rodea a quien pasea, después los sitios del menú y al final lo demás. Mientras llega un cuadro se ve su silueta.
   useEffect(() => {
